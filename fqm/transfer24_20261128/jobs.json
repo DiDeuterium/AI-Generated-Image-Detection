@@ -1,0 +1,9 @@
+{
+  "smoke": "7625",
+  "train_array": "7626",
+  "evaluate": "7627",
+  "train_arms": {
+    "0": "condition_rank",
+    "1": "band_rank"
+  }
+}

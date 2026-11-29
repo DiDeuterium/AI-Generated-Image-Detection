@@ -1,0 +1,24 @@
+{
+  "arm": "history_mix",
+  "epoch": 24,
+  "checkpoint": "history_mix/epoch-24.pt",
+  "checkpoint_sha256": "947325c792bd4e1edf596d5040e4f4109939aa122e39e1b52fa370f1edab55c8",
+  "thresholds": {
+    "primary": 0.5847983956336975,
+    "real_80": 0.21750059723854068,
+    "real_90": 0.36443921923637396
+  },
+  "inference": {
+    "profile": "native",
+    "patches": "fixed 3x3 grid of 128px raw RGB patches",
+    "aggregation": "NativeTextureBase mean/learned-attention feature pool",
+    "tta": false,
+    "ensemble": false
+  },
+  "protocol_sha256": "5701700746743dd15e81606443fad84034b629294b1c1cfae32206174865c746",
+  "initial_weights_sha256": "68aac46a5032baefc0bc703631dad95d29e22e1298936e09331071de04ee0918",
+  "selected_on": "select_only",
+  "calibrated_on": "calibrate_only",
+  "test_accessed": false,
+  "lock_created_utc": "2026-11-27T07:36:05Z"
+}

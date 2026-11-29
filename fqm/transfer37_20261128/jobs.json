@@ -1,0 +1,7 @@
+{
+  "smoke": "7689",
+  "train": "7694",
+  "calibrate": "7695",
+  "evaluate": "7696",
+  "evaluate_retry": "7698"
+}

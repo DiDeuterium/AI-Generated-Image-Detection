@@ -1,0 +1,92 @@
+{
+  "source_plan_sha256": "39a1d53bbac70af2df0a4015912fb3c9c727ece101b657c33a50ee5fc23e6da1",
+  "code_sha256": "4c0c7e15d1fb226df4f933d6620f6a6e6170fd1c091c3fdfb23730e075aa723c",
+  "job_sha256": "04a083f16328c0b13f6193b6a5c98d939727d2fa6c3ba168bd91d46f084b5725",
+  "settings": {
+    "seed": 42,
+    "epochs": 24,
+    "batch_images": 32,
+    "patches_per_image": 4,
+    "updates_per_epoch": 200,
+    "lr": 0.001,
+    "min_lr": 3e-05,
+    "weight_decay": 0.02,
+    "stress_profiles": {
+      "jpeg_resize": {
+        "branch": "jpeg_resize",
+        "side": 374,
+        "kernel": 1,
+        "quality": 81,
+        "subsampling": 2
+      },
+      "resize_jpeg": {
+        "branch": "resize_jpeg",
+        "side": 579,
+        "kernel": 0,
+        "quality": 89,
+        "subsampling": 0
+      },
+      "canvas_chain": {
+        "branch": "canvas_chain",
+        "side": 421,
+        "kernel": 1,
+        "quality": 86,
+        "subsampling": 2
+      },
+      "soft_chain": {
+        "branch": "soft_chain",
+        "side": 457,
+        "kernel": 2,
+        "quality": 83,
+        "subsampling": 0
+      }
+    },
+    "selection": "maximize worst AUROC of five profiles plus native sharp-reversal diagnostic; tie native AUROC then earlier epoch",
+    "calibration": "primary maximizes worst-profile balanced accuracy on calibration only, ties mean accuracy, nearest .5 then larger threshold",
+    "amp": false,
+    "augmentation": {
+      "mixture": {
+        "light": 0.2,
+        "jpeg_resize": 0.5,
+        "resize_jpeg": 0.3
+      },
+      "scale_uniform": [
+        0.55,
+        1.25
+      ],
+      "quality_uniform_integer": [
+        65,
+        95
+      ],
+      "subsampling": [
+        0,
+        2
+      ],
+      "kernels": [
+        "bilinear",
+        "bicubic",
+        "lanczos"
+      ],
+      "parameters_exactly_paired_across_labels": true
+    }
+  },
+  "anchor": {
+    "path": "fqm/transfer16_20261127/protocol/delayed_stride/epoch-22.pt",
+    "epoch": 22,
+    "sha256": "c33fa3887357676a12889d014f41776af824a4016826b9e512a89d9aeff0c0ea",
+    "init": "feea09d01c521cd9c53a210898dacffda7d27657acffcb168b4677f209474b30",
+    "protocol_sha256": "5effbdf04bb31ba41a790296216e30be2e72f7591acf1fa2335a027926bb6b69"
+  },
+  "anchor_thresholds": {
+    "primary": 0.41601669788360596,
+    "native_only": 0.7153742909431458,
+    "real_80": 0.5260204076766969,
+    "real_90": 0.6649562716484071
+  },
+  "grid_select": 3,
+  "grid_deployment": 4,
+  "noise_code_sha256": "d3085ac2e3149381de42dec61d8c2fedae8fb9fc59cc96b93375c0f2ef801ea0",
+  "contrast_bins": 4,
+  "tile_side": 16,
+  "test_accessed": false
+}

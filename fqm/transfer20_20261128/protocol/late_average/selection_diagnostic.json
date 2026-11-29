@@ -1,0 +1,13 @@
+{
+  "used_for_weight_selection": false,
+  "aurocs": {
+    "native": 0.9927250000000001,
+    "jpeg_resize": 0.94455,
+    "resize_jpeg": 0.96230625,
+    "canvas_chain": 0.92706875,
+    "soft_chain": 0.9541625,
+    "sharp_reverse": 0.9891
+  },
+  "selection_min_auroc": 0.92706875,
+  "native_operating_band": 0.9960714285714287
+}

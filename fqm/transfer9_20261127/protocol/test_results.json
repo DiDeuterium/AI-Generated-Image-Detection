@@ -1,0 +1,101 @@
+{
+  "reference_is_offline_not_official_ground_truth": true,
+  "target_accuracy": 0.8,
+  "arms": {
+    "history_control": {
+      "primary": {
+        "n": 1000,
+        "accuracy": 0.724,
+        "real_recall": 0.774,
+        "fake_recall": 0.674,
+        "auroc": 0.805844,
+        "threshold": 0.3607880473136902,
+        "predicted_fake": 450
+      },
+      "native_only": {
+        "n": 1000,
+        "accuracy": 0.684,
+        "real_recall": 0.894,
+        "fake_recall": 0.474,
+        "auroc": 0.805844,
+        "threshold": 0.5687331557273865,
+        "predicted_fake": 290
+      },
+      "real_80": {
+        "n": 1000,
+        "accuracy": 0.708,
+        "real_recall": 0.87,
+        "fake_recall": 0.546,
+        "auroc": 0.805844,
+        "threshold": 0.5005938410758973,
+        "predicted_fake": 338
+      },
+      "real_90": {
+        "n": 1000,
+        "accuracy": 0.651,
+        "real_recall": 0.92,
+        "fake_recall": 0.382,
+        "auroc": 0.805844,
+        "threshold": 0.6602885127067567,
+        "predicted_fake": 231
+      },
+      "roc_fake_recall_at_real_recall": {
+        "0.8": 0.652,
+        "0.9": 0.466
+      },
+      "gap_to_target_percentage_points": 7.600000000000007,
+      "lock_sha256": "1f81293da11f88ad4b8f63277b6f01d6580c8259cb369f34f6dfefec1cf99a71"
+    },
+    "candidate": {
+      "primary": {
+        "n": 1000,
+        "accuracy": 0.736,
+        "real_recall": 0.762,
+        "fake_recall": 0.71,
+        "auroc": 0.80394,
+        "threshold": 0.34389546513557434,
+        "predicted_fake": 474
+      },
+      "native_only": {
+        "n": 1000,
+        "accuracy": 0.683,
+        "real_recall": 0.914,
+        "fake_recall": 0.452,
+        "auroc": 0.80394,
+        "threshold": 0.5825943946838379,
+        "predicted_fake": 269
+      },
+      "real_80": {
+        "n": 1000,
+        "accuracy": 0.711,
+        "real_recall": 0.862,
+        "fake_recall": 0.56,
+        "auroc": 0.80394,
+        "threshold": 0.47912475466728216,
+        "predicted_fake": 349
+      },
+      "real_90": {
+        "n": 1000,
+        "accuracy": 0.651,
+        "real_recall": 0.94,
+        "fake_recall": 0.362,
+        "auroc": 0.80394,
+        "threshold": 0.6656494736671449,
+        "predicted_fake": 211
+      },
+      "roc_fake_recall_at_real_recall": {
+        "0.8": 0.65,
+        "0.9": 0.494
+      },
+      "gap_to_target_percentage_points": 6.400000000000006,
+      "lock_sha256": "bc09611e1982226899b90d54b319959be814cedb73e679cdff76dc3b44ba195e"
+    }
+  },
+  "paired_accuracy_gain": {
+    "estimate": 0.012,
+    "bootstrap_95_interval": [
+      -0.009,
+      0.033
+    ]
+  }
+}

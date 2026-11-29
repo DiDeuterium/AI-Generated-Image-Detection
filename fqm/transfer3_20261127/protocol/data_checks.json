@@ -1,0 +1,57 @@
+{
+  "reference_check": {
+    "n": 1000,
+    "id_order_unique_binary": true,
+    "label_counts": {
+      "0": 500,
+      "1": 500
+    },
+    "reference_sha256": "058c2081a84f6049226a74bae09fc8ae15aaf98f6f78609a4addfd54f76e9beb",
+    "template_sha256": "d93b03eb5946dc298b711340559911633ef36d8932b9b152aaa794f6fd05b934"
+  },
+  "roles": {
+    "train": 6400,
+    "select": 800,
+    "review": 400,
+    "calibrate": 400
+  },
+  "by_role_class_source": {
+    "train/1/fake_native_512": 1186,
+    "select/1/fake_native_512": 158,
+    "train/1/fake_native_256": 1191,
+    "train/0/real_w500": 1625,
+    "train/1/fake_native_1024": 416,
+    "train/0/real_small": 442,
+    "train/0/real_large": 45,
+    "select/0/real_w500": 201,
+    "train/0/real_mid": 1088,
+    "review/1/fake_native_128": 23,
+    "select/0/real_small": 64,
+    "review/1/fake_native_1024": 20,
+    "train/1/fake_native_128": 407,
+    "review/0/real_w500": 101,
+    "select/1/fake_native_1024": 41,
+    "select/1/fake_native_256": 154,
+    "select/0/real_mid": 129,
+    "calibrate/0/real_w500": 100,
+    "review/0/real_mid": 65,
+    "calibrate/1/fake_native_512": 79,
+    "calibrate/1/fake_native_256": 77,
+    "calibrate/1/fake_native_1024": 21,
+    "calibrate/1/fake_native_128": 23,
+    "select/1/fake_native_128": 47,
+    "calibrate/0/real_mid": 65,
+    "review/1/fake_native_512": 79,
+    "review/1/fake_native_256": 78,
+    "calibrate/0/real_large": 3,
+    "calibrate/0/real_small": 32,
+    "review/0/real_small": 32,
+    "review/0/real_large": 2,
+    "select/0/real_large": 6
+  },
+  "original_split_sha256": "71b2b8cca2cfd57a4a217403e74a6a4362d941ec36ab2f0a9a8bacc3bd1cd759",
+  "mapping_sha256": "cb4def7125acdbb1a9092512b07b79bfb5f2fbada49783b61d6c4f3d37b19543",
+  "manifest_sha256": "efc3b0000dcc265e96662b029356e9a2ed4ae67599e70d3d0b2319fd1a4027f5",
+  "unseen_source_claim": false,
+  "test_used_for_augmentation_design": false
+}

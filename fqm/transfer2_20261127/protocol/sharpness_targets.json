@@ -1,0 +1,11 @@
+{
+  "range": [
+    0.012714356184005737,
+    0.07803704589605333
+  ],
+  "distribution": "log uniform, exact paired target across labels",
+  "source": "only 6400 training images, pooled class-balanced raw sharpness",
+  "blur_radius": 1.5,
+  "max_gain": 6.0,
+  "solver_steps": 9
+}

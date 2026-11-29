@@ -1,0 +1,24 @@
+{
+  "epoch": 10,
+  "plan_sha256": "d6f50ee96b696e857cf0c17662ddd2bfccd01c8bdf5208b995320cb3b8d98767",
+  "checkpoint_sha256": "8fae8c16a82bbe961d8ba379d6a4dd4ec3bc9949607d8331fd146cdc30721e23",
+  "base_sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836",
+  "thresholds": {
+    "primary": 0.3436720669269562,
+    "native_only": 0.8615382313728333,
+    "real_80": 0.045692034065723426,
+    "real_90": 0.33611309528350836
+  },
+  "calibration_objective": {
+    "worst_profile_balanced_accuracy": 0.94,
+    "mean_profile_balanced_accuracy": 0.9504999999999999,
+    "by_profile": {
+      "native": 0.9650000000000001,
+      "jpeg_resize": 0.94,
+      "resize_jpeg": 0.9475,
+      "canvas_chain": 0.9424999999999999,
+      "soft_chain": 0.9575
+    }
+  },
+  "test_accessed": false
+}

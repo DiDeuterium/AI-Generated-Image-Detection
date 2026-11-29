@@ -1,0 +1,118 @@
+{
+  "seed": 42,
+  "epochs": 24,
+  "batch_images": 32,
+  "patches_per_image": 4,
+  "patch_side": 128,
+  "updates_per_epoch": 200,
+  "lr": 0.001,
+  "min_lr": 3e-05,
+  "weight_decay": 0.02,
+  "amp": false,
+  "inference": {
+    "profile": "native",
+    "patches": "fixed 3x3 grid of 128px raw RGB patches",
+    "aggregation": "NativeTextureBase mean/learned-attention feature pool",
+    "tta": false,
+    "ensemble": false
+  },
+  "additional_operating_points": [
+    0.8,
+    0.9
+  ],
+  "stress_profiles": {
+    "jpeg_resize": {
+      "branch": "jpeg_resize",
+      "side": 374,
+      "kernel": 1,
+      "quality": 81,
+      "subsampling": 2
+    },
+    "resize_jpeg": {
+      "branch": "resize_jpeg",
+      "side": 579,
+      "kernel": 0,
+      "quality": 89,
+      "subsampling": 0
+    },
+    "canvas_chain": {
+      "branch": "canvas_chain",
+      "side": 421,
+      "kernel": 1,
+      "quality": 86,
+      "subsampling": 2
+    },
+    "soft_chain": {
+      "branch": "soft_chain",
+      "side": 457,
+      "kernel": 2,
+      "quality": 83,
+      "subsampling": 0
+    }
+  },
+  "selection": "maximize worst AUROC of five profiles plus native sharp-reversal diagnostic; tie native AUROC then earlier epoch",
+  "calibration": "primary maximizes worst-profile balanced accuracy on calibration only, ties mean accuracy, nearest .5 then larger threshold",
+  "auxiliary_calibration": "native_only; real_80 and real_90 use maximum per-profile real quantile threshold",
+  "augmentation": {
+    "mixture": {
+      "light": 0.2,
+      "jpeg_resize": 0.5,
+      "resize_jpeg": 0.3
+    },
+    "scale_uniform": [
+      0.55,
+      1.25
+    ],
+    "quality_uniform_integer": [
+      65,
+      95
+    ],
+    "subsampling": [
+      0,
+      2
+    ],
+    "kernels": [
+      "bilinear",
+      "bicubic",
+      "lanczos"
+    ],
+    "parameters_exactly_paired_across_labels": true
+  },
+  "source_probe": {
+    "normalizations": [
+      "batch",
+      "group1",
+      "group8"
+    ],
+    "candidates": [
+      "group1",
+      "group8"
+    ],
+    "epochs_per_fold": 6,
+    "updates_per_epoch": 100,
+    "pairs_per_epoch": 1600,
+    "checkpoint_selection": "fixed last epoch; no heldout epoch search",
+    "selection_metric": "source-heldout native AUROC; maximize worst fold, tie mean then group1",
+    "gate": {
+      "max_fold_auc_drop": 0.05,
+      "mean_gain_option": 0.02,
+      "worst_drop_allowance": 0.01,
+      "worst_gain_option": 0.02,
+      "mean_drop_allowance": 0.005
+    },
+    "gate_logic": "(mean gain >=.02 and worst drop <=.01) OR (worst gain >=.02 and mean drop <=.005), with every fold drop <=.05",
+    "no_gate_pass": "skip full training and skip all new test evaluation"
+  },
+  "initial_parameter_sha256": "fdf6fb00b7438f5651cb3109d7cddaaa7a717c0cb9f7d4ae976a1bea365326ed",
+  "data_sha256": "efc3b0000dcc265e96662b029356e9a2ed4ae67599e70d3d0b2319fd1a4027f5",
+  "preflight_sha256": "4bf9e7573a7ac84d9a7217d2723dc88104f2b2ed2a5b2f4627481f53c581a4ea",
+  "source_folds_sha256": "6dca301ec6fa3075c3cdd10a0aeecd34bbb029d8d1287f022f03114598ef1aa8",
+  "code_sha256": {
+    "experiment.py": "d752a5874cb606dd57a6c9eeb572b6670074677ae30138b30d2519aff8024fbd",
+    "model.py": "6a70204da110810f7b41941591242120c2add4e96514b5c3be253fec320b16b2",
+    "source_probe.py": "9830f957947a14587a41dd6ce38d7963e848d5434e526a1dc462d1e4e041fc8b"
+  },
+  "parent_protocol_sha256": "510b800fee550116c16451946b678f7df37eac4d1b45d91bd7757c5fbad37ccf",
+  "parent_model_sha256": "af793774a2128d2041213ab9054c254781f8d752d98c90810403863b63b32564",
+  "control_reuse": "parent history_control; no reselection; batch variant must match old model exactly"
+}

@@ -1,0 +1,3262 @@
+[
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "delayed_two": 0.3,
+      "wide_deep": 0.3
+    },
+    "band": {
+      "native": 0.9974999999999997,
+      "jpeg_resize": 0.9357142857142858,
+      "resize_jpeg": 0.9776190476190477,
+      "canvas_chain": 0.9170238095238097,
+      "soft_chain": 0.9603571428571429
+    },
+    "mean": 0.9576428571428572
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "delayed_two": 0.3,
+      "phase_projection": 0.3
+    },
+    "band": {
+      "native": 0.9974999999999997,
+      "jpeg_resize": 0.9367857142857144,
+      "resize_jpeg": 0.9749999999999999,
+      "canvas_chain": 0.917142857142857,
+      "soft_chain": 0.9605952380952381
+    },
+    "mean": 0.9574047619047619
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "delayed_two": 0.25,
+      "wide_deep": 0.25
+    },
+    "band": {
+      "native": 0.9973809523809523,
+      "jpeg_resize": 0.9363095238095239,
+      "resize_jpeg": 0.9771428571428571,
+      "canvas_chain": 0.9119047619047619,
+      "soft_chain": 0.9597619047619045
+    },
+    "mean": 0.9564999999999999
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "delayed_two": 0.3,
+      "canonical_crop": 0.3
+    },
+    "band": {
+      "native": 0.9970238095238099,
+      "jpeg_resize": 0.9279761904761903,
+      "resize_jpeg": 0.970952380952381,
+      "canvas_chain": 0.9208333333333334,
+      "soft_chain": 0.9651190476190479
+    },
+    "mean": 0.9563809523809524
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "delayed_two": 0.25,
+      "phase_projection": 0.25
+    },
+    "band": {
+      "native": 0.9973809523809523,
+      "jpeg_resize": 0.9365476190476192,
+      "resize_jpeg": 0.9753571428571428,
+      "canvas_chain": 0.9123809523809524,
+      "soft_chain": 0.9596428571428571
+    },
+    "mean": 0.9562619047619048
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "delayed_two": 0.5
+    },
+    "band": {
+      "native": 0.9974999999999997,
+      "jpeg_resize": 0.9330952380952381,
+      "resize_jpeg": 0.9717857142857144,
+      "canvas_chain": 0.9145238095238094,
+      "soft_chain": 0.9623809523809526
+    },
+    "mean": 0.9558571428571427
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "delayed_two": 0.25,
+      "canonical_crop": 0.25
+    },
+    "band": {
+      "native": 0.9967857142857145,
+      "jpeg_resize": 0.930952380952381,
+      "resize_jpeg": 0.9721428571428573,
+      "canvas_chain": 0.9149999999999998,
+      "soft_chain": 0.9639285714285715
+    },
+    "mean": 0.9557619047619047
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "delayed_two": 0.6
+    },
+    "band": {
+      "native": 0.9974999999999997,
+      "jpeg_resize": 0.9311904761904761,
+      "resize_jpeg": 0.9701190476190475,
+      "canvas_chain": 0.9158333333333334,
+      "soft_chain": 0.9636904761904762
+    },
+    "mean": 0.9556666666666667
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "wide_deep": 0.3,
+      "canonical_crop": 0.3
+    },
+    "band": {
+      "native": 0.9960714285714287,
+      "jpeg_resize": 0.9313095238095238,
+      "resize_jpeg": 0.9808333333333332,
+      "canvas_chain": 0.9099999999999999,
+      "soft_chain": 0.9577380952380954
+    },
+    "mean": 0.9551904761904764
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "delayed_two": 0.3,
+      "eight_patches": 0.3
+    },
+    "band": {
+      "native": 0.9971428571428572,
+      "jpeg_resize": 0.9322619047619047,
+      "resize_jpeg": 0.9714285714285715,
+      "canvas_chain": 0.913690476190476,
+      "soft_chain": 0.9611904761904762
+    },
+    "mean": 0.955142857142857
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "delayed_two": 0.375
+    },
+    "band": {
+      "native": 0.9974999999999997,
+      "jpeg_resize": 0.9346428571428572,
+      "resize_jpeg": 0.972857142857143,
+      "canvas_chain": 0.9082142857142856,
+      "soft_chain": 0.9604761904761907
+    },
+    "mean": 0.9547380952380952
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "delayed_two": 0.1875,
+      "wide_deep": 0.1875
+    },
+    "band": {
+      "native": 0.9972619047619047,
+      "jpeg_resize": 0.9348809523809524,
+      "resize_jpeg": 0.9763095238095235,
+      "canvas_chain": 0.9050000000000001,
+      "soft_chain": 0.9595238095238097
+    },
+    "mean": 0.954595238095238
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "phase_projection": 0.3,
+      "canonical_crop": 0.3
+    },
+    "band": {
+      "native": 0.9959523809523813,
+      "jpeg_resize": 0.9298809523809526,
+      "resize_jpeg": 0.9735714285714285,
+      "canvas_chain": 0.9140476190476191,
+      "soft_chain": 0.9588095238095239
+    },
+    "mean": 0.9544523809523809
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "wide_deep": 0.3,
+      "phase_projection": 0.3
+    },
+    "band": {
+      "native": 0.996666666666667,
+      "jpeg_resize": 0.9355952380952379,
+      "resize_jpeg": 0.9783333333333334,
+      "canvas_chain": 0.9097619047619048,
+      "soft_chain": 0.951547619047619
+    },
+    "mean": 0.9543809523809526
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "delayed_two": 0.1875,
+      "canonical_crop": 0.1875
+    },
+    "band": {
+      "native": 0.996666666666667,
+      "jpeg_resize": 0.9327380952380951,
+      "resize_jpeg": 0.9729761904761905,
+      "canvas_chain": 0.9076190476190478,
+      "soft_chain": 0.9614285714285713
+    },
+    "mean": 0.9542857142857144
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "delayed_two": 0.25,
+      "eight_patches": 0.25
+    },
+    "band": {
+      "native": 0.9971428571428572,
+      "jpeg_resize": 0.9327380952380954,
+      "resize_jpeg": 0.9721428571428571,
+      "canvas_chain": 0.9098809523809525,
+      "soft_chain": 0.9591666666666666
+    },
+    "mean": 0.9542142857142858
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "wide_deep": 0.25,
+      "canonical_crop": 0.25
+    },
+    "band": {
+      "native": 0.9960714285714287,
+      "jpeg_resize": 0.9296428571428572,
+      "resize_jpeg": 0.9802380952380951,
+      "canvas_chain": 0.906904761904762,
+      "soft_chain": 0.957857142857143
+    },
+    "mean": 0.9541428571428572
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "delayed_two": 0.1875,
+      "phase_projection": 0.1875
+    },
+    "band": {
+      "native": 0.9972619047619047,
+      "jpeg_resize": 0.9342857142857142,
+      "resize_jpeg": 0.9741666666666666,
+      "canvas_chain": 0.9058333333333334,
+      "soft_chain": 0.9583333333333331
+    },
+    "mean": 0.9539761904761905
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "baseline17": 0.25,
+      "delayed_two": 0.25
+    },
+    "band": {
+      "native": 0.9964285714285717,
+      "jpeg_resize": 0.9325,
+      "resize_jpeg": 0.9732142857142859,
+      "canvas_chain": 0.9058333333333334,
+      "soft_chain": 0.9604761904761907
+    },
+    "mean": 0.9536904761904763
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "delayed17": 0.3,
+      "delayed_two": 0.3
+    },
+    "band": {
+      "native": 0.9971428571428572,
+      "jpeg_resize": 0.937261904761905,
+      "resize_jpeg": 0.9710714285714288,
+      "canvas_chain": 0.9038095238095238,
+      "soft_chain": 0.9583333333333334
+    },
+    "mean": 0.9535238095238097
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "baseline17": 0.3,
+      "delayed_two": 0.3
+    },
+    "band": {
+      "native": 0.9970238095238096,
+      "jpeg_resize": 0.9307142857142858,
+      "resize_jpeg": 0.9725000000000001,
+      "canvas_chain": 0.9063095238095239,
+      "soft_chain": 0.9609523809523811
+    },
+    "mean": 0.9535000000000002
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "wide_deep": 0.25,
+      "phase_projection": 0.25
+    },
+    "band": {
+      "native": 0.996666666666667,
+      "jpeg_resize": 0.9327380952380954,
+      "resize_jpeg": 0.9778571428571429,
+      "canvas_chain": 0.9079761904761906,
+      "soft_chain": 0.9522619047619045
+    },
+    "mean": 0.9535
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "delayed_two": 0.3,
+      "band_rank": 0.3
+    },
+    "band": {
+      "native": 0.9971428571428572,
+      "jpeg_resize": 0.9319047619047618,
+      "resize_jpeg": 0.9726190476190475,
+      "canvas_chain": 0.9076190476190478,
+      "soft_chain": 0.9582142857142855
+    },
+    "mean": 0.9535
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "delayed_two": 0.3,
+      "condition_rank": 0.3
+    },
+    "band": {
+      "native": 0.9967857142857145,
+      "jpeg_resize": 0.9326190476190477,
+      "resize_jpeg": 0.9729761904761907,
+      "canvas_chain": 0.9057142857142859,
+      "soft_chain": 0.9592857142857146
+    },
+    "mean": 0.9534761904761906
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "eight_patches": 0.3,
+      "canonical_crop": 0.3
+    },
+    "band": {
+      "native": 0.9957142857142859,
+      "jpeg_resize": 0.9265476190476191,
+      "resize_jpeg": 0.9735714285714285,
+      "canvas_chain": 0.9123809523809524,
+      "soft_chain": 0.959047619047619
+    },
+    "mean": 0.9534523809523809
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "delayed17": 0.25,
+      "delayed_two": 0.25
+    },
+    "band": {
+      "native": 0.9971428571428572,
+      "jpeg_resize": 0.9372619047619049,
+      "resize_jpeg": 0.9726190476190475,
+      "canvas_chain": 0.901547619047619,
+      "soft_chain": 0.9579761904761904
+    },
+    "mean": 0.9533095238095239
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "wide_deep": 0.3,
+      "eight_patches": 0.3
+    },
+    "band": {
+      "native": 0.996666666666667,
+      "jpeg_resize": 0.9308333333333333,
+      "resize_jpeg": 0.9758333333333333,
+      "canvas_chain": 0.9083333333333333,
+      "soft_chain": 0.9546428571428571
+    },
+    "mean": 0.9532619047619046
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "phase_projection": 0.25,
+      "canonical_crop": 0.25
+    },
+    "band": {
+      "native": 0.9960714285714287,
+      "jpeg_resize": 0.9284523809523809,
+      "resize_jpeg": 0.9740476190476189,
+      "canvas_chain": 0.9083333333333333,
+      "soft_chain": 0.9584523809523811
+    },
+    "mean": 0.9530714285714286
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "delayed_two": 0.1875,
+      "eight_patches": 0.1875
+    },
+    "band": {
+      "native": 0.9971428571428572,
+      "jpeg_resize": 0.9327380952380954,
+      "resize_jpeg": 0.9736904761904762,
+      "canvas_chain": 0.9041666666666667,
+      "soft_chain": 0.9574999999999999
+    },
+    "mean": 0.9530476190476191
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "baseline17": 0.3,
+      "canonical_crop": 0.3
+    },
+    "band": {
+      "native": 0.9957142857142859,
+      "jpeg_resize": 0.9248809523809521,
+      "resize_jpeg": 0.9760714285714285,
+      "canvas_chain": 0.9086904761904764,
+      "soft_chain": 0.9597619047619048
+    },
+    "mean": 0.9530238095238095
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "eight_patches": 0.25,
+      "canonical_crop": 0.25
+    },
+    "band": {
+      "native": 0.9958333333333336,
+      "jpeg_resize": 0.9259523809523811,
+      "resize_jpeg": 0.9740476190476189,
+      "canvas_chain": 0.908690476190476,
+      "soft_chain": 0.9592857142857144
+    },
+    "mean": 0.9527619047619048
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "delayed_two": 0.25
+    },
+    "band": {
+      "native": 0.9973809523809523,
+      "jpeg_resize": 0.9335714285714284,
+      "resize_jpeg": 0.9729761904761902,
+      "canvas_chain": 0.9011904761904762,
+      "soft_chain": 0.9586904761904764
+    },
+    "mean": 0.9527619047619046
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "wide_deep": 0.1875,
+      "canonical_crop": 0.1875
+    },
+    "band": {
+      "native": 0.9961904761904764,
+      "jpeg_resize": 0.9284523809523809,
+      "resize_jpeg": 0.9777380952380954,
+      "canvas_chain": 0.903452380952381,
+      "soft_chain": 0.9576190476190474
+    },
+    "mean": 0.9526904761904762
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "wide_deep": 0.1875,
+      "phase_projection": 0.1875
+    },
+    "band": {
+      "native": 0.996666666666667,
+      "jpeg_resize": 0.9319047619047619,
+      "resize_jpeg": 0.9766666666666668,
+      "canvas_chain": 0.9047619047619048,
+      "soft_chain": 0.9533333333333334
+    },
+    "mean": 0.9526666666666668
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "delayed_two": 0.25,
+      "condition_rank": 0.25
+    },
+    "band": {
+      "native": 0.9967857142857145,
+      "jpeg_resize": 0.9321428571428573,
+      "resize_jpeg": 0.9724999999999999,
+      "canvas_chain": 0.9029761904761906,
+      "soft_chain": 0.958809523809524
+    },
+    "mean": 0.9526428571428573
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "delayed_two": 0.25,
+      "band_rank": 0.25
+    },
+    "band": {
+      "native": 0.9971428571428572,
+      "jpeg_resize": 0.9332142857142859,
+      "resize_jpeg": 0.9726190476190476,
+      "canvas_chain": 0.9023809523809524,
+      "soft_chain": 0.9576190476190474
+    },
+    "mean": 0.952595238095238
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "baseline17": 0.1875,
+      "delayed_two": 0.1875
+    },
+    "band": {
+      "native": 0.9965476190476193,
+      "jpeg_resize": 0.9325000000000001,
+      "resize_jpeg": 0.9724999999999999,
+      "canvas_chain": 0.9022619047619048,
+      "soft_chain": 0.9590476190476193
+    },
+    "mean": 0.9525714285714286
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "wide_deep": 0.25,
+      "eight_patches": 0.25
+    },
+    "band": {
+      "native": 0.9969047619047622,
+      "jpeg_resize": 0.9298809523809523,
+      "resize_jpeg": 0.9763095238095238,
+      "canvas_chain": 0.9048809523809525,
+      "soft_chain": 0.9548809523809523
+    },
+    "mean": 0.9525714285714285
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "baseline17": 0.25,
+      "wide_deep": 0.25
+    },
+    "band": {
+      "native": 0.9959523809523813,
+      "jpeg_resize": 0.9319047619047619,
+      "resize_jpeg": 0.9766666666666668,
+      "canvas_chain": 0.9022619047619048,
+      "soft_chain": 0.9554761904761907
+    },
+    "mean": 0.952452380952381
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "delayed_two": 0.125,
+      "canonical_crop": 0.125
+    },
+    "band": {
+      "native": 0.9965476190476193,
+      "jpeg_resize": 0.9320238095238096,
+      "resize_jpeg": 0.9730952380952383,
+      "canvas_chain": 0.9011904761904762,
+      "soft_chain": 0.9594047619047621
+    },
+    "mean": 0.952452380952381
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "delayed_two": 0.125,
+      "wide_deep": 0.125
+    },
+    "band": {
+      "native": 0.9967857142857145,
+      "jpeg_resize": 0.9317857142857142,
+      "resize_jpeg": 0.9745238095238096,
+      "canvas_chain": 0.9011904761904762,
+      "soft_chain": 0.9578571428571427
+    },
+    "mean": 0.9524285714285714
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "baseline17": 0.3,
+      "wide_deep": 0.3
+    },
+    "band": {
+      "native": 0.9955952380952384,
+      "jpeg_resize": 0.9315476190476191,
+      "resize_jpeg": 0.977142857142857,
+      "canvas_chain": 0.9023809523809525,
+      "soft_chain": 0.9553571428571429
+    },
+    "mean": 0.952404761904762
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "baseline17": 0.25,
+      "canonical_crop": 0.25
+    },
+    "band": {
+      "native": 0.995357142857143,
+      "jpeg_resize": 0.9265476190476191,
+      "resize_jpeg": 0.9747619047619045,
+      "canvas_chain": 0.9054761904761903,
+      "soft_chain": 0.9597619047619048
+    },
+    "mean": 0.9523809523809523
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "baseline17": 0.3,
+      "phase_projection": 0.3
+    },
+    "band": {
+      "native": 0.9957142857142859,
+      "jpeg_resize": 0.9321428571428573,
+      "resize_jpeg": 0.9725000000000001,
+      "canvas_chain": 0.9077380952380952,
+      "soft_chain": 0.9533333333333334
+    },
+    "mean": 0.9522857142857145
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "wide_deep": 0.6
+    },
+    "band": {
+      "native": 0.9965476190476193,
+      "jpeg_resize": 0.9342857142857142,
+      "resize_jpeg": 0.975595238095238,
+      "canvas_chain": 0.9047619047619048,
+      "soft_chain": 0.9501190476190476
+    },
+    "mean": 0.9522619047619048
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "wide_deep": 0.5
+    },
+    "band": {
+      "native": 0.996666666666667,
+      "jpeg_resize": 0.933452380952381,
+      "resize_jpeg": 0.9767857142857144,
+      "canvas_chain": 0.9028571428571429,
+      "soft_chain": 0.9513095238095237
+    },
+    "mean": 0.9522142857142859
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "phase_projection": 0.1875,
+      "canonical_crop": 0.1875
+    },
+    "band": {
+      "native": 0.9961904761904764,
+      "jpeg_resize": 0.9282142857142857,
+      "resize_jpeg": 0.9732142857142856,
+      "canvas_chain": 0.9057142857142857,
+      "soft_chain": 0.9577380952380953
+    },
+    "mean": 0.9522142857142857
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "phase_projection": 0.3,
+      "eight_patches": 0.3
+    },
+    "band": {
+      "native": 0.9964285714285717,
+      "jpeg_resize": 0.928214285714286,
+      "resize_jpeg": 0.9714285714285713,
+      "canvas_chain": 0.9108333333333333,
+      "soft_chain": 0.9539285714285713
+    },
+    "mean": 0.9521666666666666
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "mid_readout": 0.3,
+      "delayed_two": 0.3
+    },
+    "band": {
+      "native": 0.9973809523809523,
+      "jpeg_resize": 0.9258333333333335,
+      "resize_jpeg": 0.9703571428571427,
+      "canvas_chain": 0.9102380952380952,
+      "soft_chain": 0.9566666666666668
+    },
+    "mean": 0.9520952380952382
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "wide_deep": 0.375
+    },
+    "band": {
+      "native": 0.9967857142857145,
+      "jpeg_resize": 0.9315476190476188,
+      "resize_jpeg": 0.9778571428571429,
+      "canvas_chain": 0.9010714285714285,
+      "soft_chain": 0.9530952380952378
+    },
+    "mean": 0.9520714285714285
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "canonical_crop": 0.5
+    },
+    "band": {
+      "native": 0.9955952380952384,
+      "jpeg_resize": 0.9248809523809524,
+      "resize_jpeg": 0.9711904761904762,
+      "canvas_chain": 0.9083333333333333,
+      "soft_chain": 0.9601190476190476
+    },
+    "mean": 0.9520238095238096
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "baseline17": 0.25,
+      "phase_projection": 0.25
+    },
+    "band": {
+      "native": 0.9958333333333336,
+      "jpeg_resize": 0.932261904761905,
+      "resize_jpeg": 0.9714285714285712,
+      "canvas_chain": 0.9053571428571426,
+      "soft_chain": 0.9545238095238096
+    },
+    "mean": 0.9518809523809523
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "canonical_crop": 0.6
+    },
+    "band": {
+      "native": 0.9957142857142859,
+      "jpeg_resize": 0.9210714285714284,
+      "resize_jpeg": 0.971547619047619,
+      "canvas_chain": 0.9117857142857143,
+      "soft_chain": 0.9589285714285716
+    },
+    "mean": 0.9518095238095239
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "phase_projection": 0.25,
+      "eight_patches": 0.25
+    },
+    "band": {
+      "native": 0.996666666666667,
+      "jpeg_resize": 0.9275,
+      "resize_jpeg": 0.9732142857142857,
+      "canvas_chain": 0.9072619047619048,
+      "soft_chain": 0.9540476190476193
+    },
+    "mean": 0.9517380952380954
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "delayed17": 0.1875,
+      "delayed_two": 0.1875
+    },
+    "band": {
+      "native": 0.9970238095238096,
+      "jpeg_resize": 0.9355952380952378,
+      "resize_jpeg": 0.9727380952380952,
+      "canvas_chain": 0.8961904761904762,
+      "soft_chain": 0.9571428571428571
+    },
+    "mean": 0.9517380952380952
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "phase_projection": 0.6
+    },
+    "band": {
+      "native": 0.996666666666667,
+      "jpeg_resize": 0.9326190476190477,
+      "resize_jpeg": 0.9672619047619045,
+      "canvas_chain": 0.9103571428571429,
+      "soft_chain": 0.9516666666666667
+    },
+    "mean": 0.9517142857142857
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "baseline17": 0.3,
+      "eight_patches": 0.3
+    },
+    "band": {
+      "native": 0.9952380952380955,
+      "jpeg_resize": 0.9288095238095238,
+      "resize_jpeg": 0.9763095238095237,
+      "canvas_chain": 0.9014285714285716,
+      "soft_chain": 0.9566666666666667
+    },
+    "mean": 0.9516904761904763
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "delayed_two": 0.125,
+      "phase_projection": 0.125
+    },
+    "band": {
+      "native": 0.9967857142857145,
+      "jpeg_resize": 0.931309523809524,
+      "resize_jpeg": 0.9723809523809521,
+      "canvas_chain": 0.9010714285714284,
+      "soft_chain": 0.9566666666666667
+    },
+    "mean": 0.9516428571428571
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "wide_deep": 0.1875,
+      "eight_patches": 0.1875
+    },
+    "band": {
+      "native": 0.9965476190476193,
+      "jpeg_resize": 0.9285714285714284,
+      "resize_jpeg": 0.9760714285714287,
+      "canvas_chain": 0.9020238095238095,
+      "soft_chain": 0.9548809523809523
+    },
+    "mean": 0.9516190476190477
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "baseline17": 0.1875,
+      "wide_deep": 0.1875
+    },
+    "band": {
+      "native": 0.9960714285714287,
+      "jpeg_resize": 0.9321428571428573,
+      "resize_jpeg": 0.975595238095238,
+      "canvas_chain": 0.8986904761904762,
+      "soft_chain": 0.955595238095238
+    },
+    "mean": 0.9516190476190477
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "delayed_two": 0.125,
+      "eight_patches": 0.125
+    },
+    "band": {
+      "native": 0.9967857142857145,
+      "jpeg_resize": 0.9303571428571429,
+      "resize_jpeg": 0.9735714285714285,
+      "canvas_chain": 0.9004761904761903,
+      "soft_chain": 0.956904761904762
+    },
+    "mean": 0.9516190476190476
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "eight_patches": 0.1875,
+      "canonical_crop": 0.1875
+    },
+    "band": {
+      "native": 0.9961904761904764,
+      "jpeg_resize": 0.9261904761904761,
+      "resize_jpeg": 0.9749999999999998,
+      "canvas_chain": 0.9030952380952381,
+      "soft_chain": 0.9574999999999999
+    },
+    "mean": 0.9515952380952382
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "delayed_two": 0.1875,
+      "condition_rank": 0.1875
+    },
+    "band": {
+      "native": 0.9967857142857145,
+      "jpeg_resize": 0.9311904761904761,
+      "resize_jpeg": 0.9719047619047619,
+      "canvas_chain": 0.8998809523809524,
+      "soft_chain": 0.9577380952380953
+    },
+    "mean": 0.9515
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "delayed_two": 0.1875,
+      "band_rank": 0.1875
+    },
+    "band": {
+      "native": 0.9967857142857145,
+      "jpeg_resize": 0.9320238095238095,
+      "resize_jpeg": 0.9715476190476189,
+      "canvas_chain": 0.8994047619047623,
+      "soft_chain": 0.9576190476190474
+    },
+    "mean": 0.9514761904761905
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "baseline17": 0.25,
+      "eight_patches": 0.25
+    },
+    "band": {
+      "native": 0.9957142857142859,
+      "jpeg_resize": 0.9285714285714287,
+      "resize_jpeg": 0.9752380952380951,
+      "canvas_chain": 0.9010714285714284,
+      "soft_chain": 0.9566666666666667
+    },
+    "mean": 0.951452380952381
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "mid_readout": 0.25,
+      "delayed_two": 0.25
+    },
+    "band": {
+      "native": 0.9973809523809523,
+      "jpeg_resize": 0.9258333333333331,
+      "resize_jpeg": 0.9717857142857143,
+      "canvas_chain": 0.9058333333333332,
+      "soft_chain": 0.9564285714285716
+    },
+    "mean": 0.9514523809523808
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "phase_projection": 0.5
+    },
+    "band": {
+      "native": 0.996666666666667,
+      "jpeg_resize": 0.9309523809523812,
+      "resize_jpeg": 0.9682142857142859,
+      "canvas_chain": 0.9092857142857143,
+      "soft_chain": 0.9520238095238095
+    },
+    "mean": 0.9514285714285716
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "canonical_crop": 0.375
+    },
+    "band": {
+      "native": 0.9958333333333336,
+      "jpeg_resize": 0.9270238095238096,
+      "resize_jpeg": 0.971904761904762,
+      "canvas_chain": 0.9028571428571427,
+      "soft_chain": 0.9592857142857143
+    },
+    "mean": 0.9513809523809524
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "eight_patches": 0.5
+    },
+    "band": {
+      "native": 0.9964285714285717,
+      "jpeg_resize": 0.9265476190476191,
+      "resize_jpeg": 0.9728571428571426,
+      "canvas_chain": 0.9061904761904762,
+      "soft_chain": 0.9545238095238094
+    },
+    "mean": 0.9513095238095237
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "baseline17": 0.125,
+      "delayed_two": 0.125
+    },
+    "band": {
+      "native": 0.9965476190476193,
+      "jpeg_resize": 0.931309523809524,
+      "resize_jpeg": 0.9722619047619048,
+      "canvas_chain": 0.8984523809523809,
+      "soft_chain": 0.9578571428571427
+    },
+    "mean": 0.9512857142857143
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "eight_patches": 0.6
+    },
+    "band": {
+      "native": 0.9959523809523813,
+      "jpeg_resize": 0.928095238095238,
+      "resize_jpeg": 0.9705952380952381,
+      "canvas_chain": 0.9073809523809525,
+      "soft_chain": 0.9541666666666666
+    },
+    "mean": 0.9512380952380953
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "band_rank": 0.3,
+      "canonical_crop": 0.3
+    },
+    "band": {
+      "native": 0.9958333333333336,
+      "jpeg_resize": 0.9253571428571429,
+      "resize_jpeg": 0.9726190476190476,
+      "canvas_chain": 0.9035714285714287,
+      "soft_chain": 0.9586904761904762
+    },
+    "mean": 0.9512142857142859
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "baseline17": 0.1875,
+      "canonical_crop": 0.1875
+    },
+    "band": {
+      "native": 0.995357142857143,
+      "jpeg_resize": 0.9282142857142859,
+      "resize_jpeg": 0.9735714285714284,
+      "canvas_chain": 0.9008333333333332,
+      "soft_chain": 0.9579761904761906
+    },
+    "mean": 0.9511904761904763
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "wide_deep": 0.125,
+      "phase_projection": 0.125
+    },
+    "band": {
+      "native": 0.9967857142857145,
+      "jpeg_resize": 0.9297619047619049,
+      "resize_jpeg": 0.9736904761904762,
+      "canvas_chain": 0.9011904761904761,
+      "soft_chain": 0.9540476190476193
+    },
+    "mean": 0.9510952380952382
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "wide_deep": 0.125,
+      "canonical_crop": 0.125
+    },
+    "band": {
+      "native": 0.9965476190476193,
+      "jpeg_resize": 0.9269047619047619,
+      "resize_jpeg": 0.9752380952380952,
+      "canvas_chain": 0.8994047619047617,
+      "soft_chain": 0.9573809523809524
+    },
+    "mean": 0.9510952380952382
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "mid_readout": 0.3,
+      "canonical_crop": 0.3
+    },
+    "band": {
+      "native": 0.9959523809523813,
+      "jpeg_resize": 0.9232142857142855,
+      "resize_jpeg": 0.9705952380952383,
+      "canvas_chain": 0.9097619047619048,
+      "soft_chain": 0.9557142857142857
+    },
+    "mean": 0.9510476190476191
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "phase_projection": 0.375
+    },
+    "band": {
+      "native": 0.996666666666667,
+      "jpeg_resize": 0.9304761904761905,
+      "resize_jpeg": 0.9686904761904759,
+      "canvas_chain": 0.9063095238095238,
+      "soft_chain": 0.9530952380952383
+    },
+    "mean": 0.951047619047619
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "phase_projection": 0.1875,
+      "eight_patches": 0.1875
+    },
+    "band": {
+      "native": 0.996666666666667,
+      "jpeg_resize": 0.9279761904761907,
+      "resize_jpeg": 0.9739285714285715,
+      "canvas_chain": 0.9025000000000001,
+      "soft_chain": 0.9540476190476193
+    },
+    "mean": 0.9510238095238097
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "mid_readout": 0.1875,
+      "delayed_two": 0.1875
+    },
+    "band": {
+      "native": 0.9971428571428572,
+      "jpeg_resize": 0.9278571428571428,
+      "resize_jpeg": 0.9725000000000001,
+      "canvas_chain": 0.9014285714285715,
+      "soft_chain": 0.9561904761904761
+    },
+    "mean": 0.9510238095238094
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "wide_deep": 0.25
+    },
+    "band": {
+      "native": 0.9965476190476193,
+      "jpeg_resize": 0.9297619047619049,
+      "resize_jpeg": 0.9761904761904762,
+      "canvas_chain": 0.8989285714285715,
+      "soft_chain": 0.9535714285714283
+    },
+    "mean": 0.951
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "delayed17": 0.3,
+      "phase_projection": 0.3
+    },
+    "band": {
+      "native": 0.9965476190476193,
+      "jpeg_resize": 0.9370238095238093,
+      "resize_jpeg": 0.9682142857142855,
+      "canvas_chain": 0.9014285714285715,
+      "soft_chain": 0.9514285714285714
+    },
+    "mean": 0.9509285714285713
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "phase_projection": 0.125,
+      "canonical_crop": 0.125
+    },
+    "band": {
+      "native": 0.9964285714285717,
+      "jpeg_resize": 0.9286904761904761,
+      "resize_jpeg": 0.9717857142857144,
+      "canvas_chain": 0.9008333333333334,
+      "soft_chain": 0.9567857142857145
+    },
+    "mean": 0.9509047619047619
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "baseline17": 0.1875,
+      "phase_projection": 0.1875
+    },
+    "band": {
+      "native": 0.9960714285714287,
+      "jpeg_resize": 0.9303571428571428,
+      "resize_jpeg": 0.9716666666666667,
+      "canvas_chain": 0.9020238095238095,
+      "soft_chain": 0.9541666666666669
+    },
+    "mean": 0.9508571428571428
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "mid_readout": 0.25,
+      "canonical_crop": 0.25
+    },
+    "band": {
+      "native": 0.9960714285714287,
+      "jpeg_resize": 0.9239285714285714,
+      "resize_jpeg": 0.9719047619047619,
+      "canvas_chain": 0.9058333333333332,
+      "soft_chain": 0.9563095238095239
+    },
+    "mean": 0.9508095238095239
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "band_rank": 0.25,
+      "canonical_crop": 0.25
+    },
+    "band": {
+      "native": 0.9959523809523813,
+      "jpeg_resize": 0.926190476190476,
+      "resize_jpeg": 0.9723809523809523,
+      "canvas_chain": 0.9005952380952381,
+      "soft_chain": 0.958690476190476
+    },
+    "mean": 0.9507619047619047
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "canonical_crop": 0.25
+    },
+    "band": {
+      "native": 0.9961904761904764,
+      "jpeg_resize": 0.9265476190476191,
+      "resize_jpeg": 0.973452380952381,
+      "canvas_chain": 0.8991666666666669,
+      "soft_chain": 0.9582142857142858
+    },
+    "mean": 0.9507142857142858
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "baseline17": 0.1875,
+      "eight_patches": 0.1875
+    },
+    "band": {
+      "native": 0.9959523809523813,
+      "jpeg_resize": 0.9285714285714286,
+      "resize_jpeg": 0.9742857142857142,
+      "canvas_chain": 0.8978571428571429,
+      "soft_chain": 0.9567857142857145
+    },
+    "mean": 0.9506904761904762
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "eight_patches": 0.375
+    },
+    "band": {
+      "native": 0.996666666666667,
+      "jpeg_resize": 0.9252380952380952,
+      "resize_jpeg": 0.9739285714285713,
+      "canvas_chain": 0.9026190476190475,
+      "soft_chain": 0.9548809523809525
+    },
+    "mean": 0.9506666666666668
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "wide_deep": 0.125,
+      "eight_patches": 0.125
+    },
+    "band": {
+      "native": 0.9965476190476193,
+      "jpeg_resize": 0.9288095238095238,
+      "resize_jpeg": 0.9748809523809525,
+      "canvas_chain": 0.8976190476190476,
+      "soft_chain": 0.955
+    },
+    "mean": 0.9505714285714285
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "delayed17": 0.25,
+      "phase_projection": 0.25
+    },
+    "band": {
+      "native": 0.9964285714285717,
+      "jpeg_resize": 0.9352380952380953,
+      "resize_jpeg": 0.9686904761904759,
+      "canvas_chain": 0.9001190476190478,
+      "soft_chain": 0.9521428571428574
+    },
+    "mean": 0.9505238095238097
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "delayed17": 0.3,
+      "canonical_crop": 0.3
+    },
+    "band": {
+      "native": 0.9954761904761907,
+      "jpeg_resize": 0.9303571428571431,
+      "resize_jpeg": 0.9689285714285715,
+      "canvas_chain": 0.9017857142857141,
+      "soft_chain": 0.9555952380952384
+    },
+    "mean": 0.9504285714285714
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "mid_readout": 0.125,
+      "delayed_two": 0.125
+    },
+    "band": {
+      "native": 0.9967857142857145,
+      "jpeg_resize": 0.9277380952380951,
+      "resize_jpeg": 0.9732142857142857,
+      "canvas_chain": 0.8985714285714286,
+      "soft_chain": 0.955595238095238
+    },
+    "mean": 0.9503809523809524
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "eight_patches": 0.3,
+      "band_rank": 0.3
+    },
+    "band": {
+      "native": 0.9961904761904764,
+      "jpeg_resize": 0.9255952380952379,
+      "resize_jpeg": 0.9720238095238096,
+      "canvas_chain": 0.9025000000000001,
+      "soft_chain": 0.9553571428571429
+    },
+    "mean": 0.9503333333333334
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "phase_projection": 0.25
+    },
+    "band": {
+      "native": 0.9965476190476193,
+      "jpeg_resize": 0.9295238095238096,
+      "resize_jpeg": 0.9692857142857143,
+      "canvas_chain": 0.9026190476190477,
+      "soft_chain": 0.9534523809523808
+    },
+    "mean": 0.9502857142857144
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "delayed17": 0.25,
+      "canonical_crop": 0.25
+    },
+    "band": {
+      "native": 0.9958333333333336,
+      "jpeg_resize": 0.9298809523809524,
+      "resize_jpeg": 0.9703571428571427,
+      "canvas_chain": 0.8988095238095236,
+      "soft_chain": 0.9561904761904761
+    },
+    "mean": 0.9502142857142857
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "eight_patches": 0.125,
+      "canonical_crop": 0.125
+    },
+    "band": {
+      "native": 0.9963095238095241,
+      "jpeg_resize": 0.925952380952381,
+      "resize_jpeg": 0.9739285714285711,
+      "canvas_chain": 0.8979761904761906,
+      "soft_chain": 0.9561904761904761
+    },
+    "mean": 0.9500714285714287
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "delayed17": 0.125,
+      "delayed_two": 0.125
+    },
+    "band": {
+      "native": 0.9967857142857145,
+      "jpeg_resize": 0.9308333333333333,
+      "resize_jpeg": 0.9726190476190475,
+      "canvas_chain": 0.8939285714285715,
+      "soft_chain": 0.9561904761904763
+    },
+    "mean": 0.9500714285714287
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "baseline17": 0.125,
+      "wide_deep": 0.125
+    },
+    "band": {
+      "native": 0.9961904761904764,
+      "jpeg_resize": 0.929642857142857,
+      "resize_jpeg": 0.9732142857142857,
+      "canvas_chain": 0.8963095238095239,
+      "soft_chain": 0.9548809523809523
+    },
+    "mean": 0.950047619047619
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "delayed17": 0.1875,
+      "phase_projection": 0.1875
+    },
+    "band": {
+      "native": 0.9964285714285717,
+      "jpeg_resize": 0.9332142857142856,
+      "resize_jpeg": 0.9697619047619045,
+      "canvas_chain": 0.8979761904761904,
+      "soft_chain": 0.9526190476190476
+    },
+    "mean": 0.9499999999999998
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "phase_projection": 0.125,
+      "eight_patches": 0.125
+    },
+    "band": {
+      "native": 0.996666666666667,
+      "jpeg_resize": 0.9275000000000001,
+      "resize_jpeg": 0.9728571428571426,
+      "canvas_chain": 0.8980952380952381,
+      "soft_chain": 0.9542857142857143
+    },
+    "mean": 0.9498809523809525
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "delayed_two": 0.125,
+      "band_rank": 0.125
+    },
+    "band": {
+      "native": 0.996666666666667,
+      "jpeg_resize": 0.9284523809523809,
+      "resize_jpeg": 0.970714285714286,
+      "canvas_chain": 0.8964285714285714,
+      "soft_chain": 0.9569047619047618
+    },
+    "mean": 0.9498333333333335
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "eight_patches": 0.3,
+      "condition_rank": 0.3
+    },
+    "band": {
+      "native": 0.9959523809523813,
+      "jpeg_resize": 0.9242857142857143,
+      "resize_jpeg": 0.9716666666666666,
+      "canvas_chain": 0.9032142857142856,
+      "soft_chain": 0.9539285714285716
+    },
+    "mean": 0.9498095238095239
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "condition_rank": 0.3,
+      "canonical_crop": 0.3
+    },
+    "band": {
+      "native": 0.9954761904761907,
+      "jpeg_resize": 0.9254761904761902,
+      "resize_jpeg": 0.9710714285714287,
+      "canvas_chain": 0.9003571428571429,
+      "soft_chain": 0.9565476190476192
+    },
+    "mean": 0.9497857142857142
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "baseline17": 0.125,
+      "canonical_crop": 0.125
+    },
+    "band": {
+      "native": 0.9960714285714287,
+      "jpeg_resize": 0.9273809523809523,
+      "resize_jpeg": 0.972142857142857,
+      "canvas_chain": 0.8960714285714285,
+      "soft_chain": 0.9572619047619049
+    },
+    "mean": 0.9497857142857142
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "eight_patches": 0.25,
+      "band_rank": 0.25
+    },
+    "band": {
+      "native": 0.9963095238095241,
+      "jpeg_resize": 0.9251190476190477,
+      "resize_jpeg": 0.9726190476190476,
+      "canvas_chain": 0.9001190476190478,
+      "soft_chain": 0.9546428571428571
+    },
+    "mean": 0.9497619047619048
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "wide_deep": 0.3,
+      "band_rank": 0.3
+    },
+    "band": {
+      "native": 0.9963095238095241,
+      "jpeg_resize": 0.9288095238095238,
+      "resize_jpeg": 0.9749999999999999,
+      "canvas_chain": 0.8950000000000001,
+      "soft_chain": 0.9536904761904763
+    },
+    "mean": 0.9497619047619047
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "band_rank": 0.1875,
+      "canonical_crop": 0.1875
+    },
+    "band": {
+      "native": 0.9960714285714287,
+      "jpeg_resize": 0.9254761904761906,
+      "resize_jpeg": 0.9714285714285713,
+      "canvas_chain": 0.8984523809523809,
+      "soft_chain": 0.9572619047619045
+    },
+    "mean": 0.9497380952380953
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "delayed_two": 0.125,
+      "condition_rank": 0.125
+    },
+    "band": {
+      "native": 0.9965476190476193,
+      "jpeg_resize": 0.9282142857142857,
+      "resize_jpeg": 0.9711904761904762,
+      "canvas_chain": 0.8961904761904762,
+      "soft_chain": 0.956547619047619
+    },
+    "mean": 0.9497380952380953
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "baseline17": 0.125,
+      "phase_projection": 0.125
+    },
+    "band": {
+      "native": 0.9961904761904764,
+      "jpeg_resize": 0.9289285714285713,
+      "resize_jpeg": 0.971190476190476,
+      "canvas_chain": 0.8977380952380952,
+      "soft_chain": 0.9544047619047621
+    },
+    "mean": 0.9496904761904762
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "delayed17": 0.25,
+      "wide_deep": 0.25
+    },
+    "band": {
+      "native": 0.9964285714285717,
+      "jpeg_resize": 0.9338095238095236,
+      "resize_jpeg": 0.9745238095238096,
+      "canvas_chain": 0.8935714285714286,
+      "soft_chain": 0.9501190476190476
+    },
+    "mean": 0.9496904761904762
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "wide_deep": 0.25,
+      "band_rank": 0.25
+    },
+    "band": {
+      "native": 0.9963095238095241,
+      "jpeg_resize": 0.927857142857143,
+      "resize_jpeg": 0.974761904761905,
+      "canvas_chain": 0.8951190476190476,
+      "soft_chain": 0.9542857142857144
+    },
+    "mean": 0.9496666666666668
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "delayed17": 0.1875,
+      "canonical_crop": 0.1875
+    },
+    "band": {
+      "native": 0.9960714285714287,
+      "jpeg_resize": 0.9284523809523807,
+      "resize_jpeg": 0.9716666666666666,
+      "canvas_chain": 0.8958333333333335,
+      "soft_chain": 0.9563095238095238
+    },
+    "mean": 0.9496666666666667
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "delayed17": 0.3,
+      "wide_deep": 0.3
+    },
+    "band": {
+      "native": 0.9963095238095241,
+      "jpeg_resize": 0.9360714285714286,
+      "resize_jpeg": 0.9740476190476189,
+      "canvas_chain": 0.8936904761904763,
+      "soft_chain": 0.9480952380952383
+    },
+    "mean": 0.9496428571428572
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "mid_readout": 0.1875,
+      "canonical_crop": 0.1875
+    },
+    "band": {
+      "native": 0.9961904761904764,
+      "jpeg_resize": 0.9236904761904763,
+      "resize_jpeg": 0.9724999999999999,
+      "canvas_chain": 0.9001190476190476,
+      "soft_chain": 0.955595238095238
+    },
+    "mean": 0.9496190476190478
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "eight_patches": 0.25
+    },
+    "band": {
+      "native": 0.9965476190476193,
+      "jpeg_resize": 0.9252380952380952,
+      "resize_jpeg": 0.9740476190476192,
+      "canvas_chain": 0.8973809523809526,
+      "soft_chain": 0.9545238095238096
+    },
+    "mean": 0.9495476190476191
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "wide_deep": 0.1875,
+      "band_rank": 0.1875
+    },
+    "band": {
+      "native": 0.9963095238095241,
+      "jpeg_resize": 0.9283333333333336,
+      "resize_jpeg": 0.9729761904761903,
+      "canvas_chain": 0.8948809523809524,
+      "soft_chain": 0.9550000000000002
+    },
+    "mean": 0.9495000000000001
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "delayed17": 0.3,
+      "eight_patches": 0.3
+    },
+    "band": {
+      "native": 0.9965476190476193,
+      "jpeg_resize": 0.9288095238095238,
+      "resize_jpeg": 0.9710714285714287,
+      "canvas_chain": 0.897857142857143,
+      "soft_chain": 0.952857142857143
+    },
+    "mean": 0.9494285714285716
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "phase_projection": 0.3,
+      "band_rank": 0.3
+    },
+    "band": {
+      "native": 0.9964285714285717,
+      "jpeg_resize": 0.9286904761904761,
+      "resize_jpeg": 0.9682142857142859,
+      "canvas_chain": 0.9008333333333334,
+      "soft_chain": 0.952857142857143
+    },
+    "mean": 0.9494047619047621
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "mid_readout": 0.3,
+      "phase_projection": 0.3
+    },
+    "band": {
+      "native": 0.996666666666667,
+      "jpeg_resize": 0.9232142857142857,
+      "resize_jpeg": 0.969404761904762,
+      "canvas_chain": 0.9067857142857145,
+      "soft_chain": 0.950595238095238
+    },
+    "mean": 0.9493333333333336
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "mid_readout": 0.25,
+      "phase_projection": 0.25
+    },
+    "band": {
+      "native": 0.996666666666667,
+      "jpeg_resize": 0.9238095238095237,
+      "resize_jpeg": 0.9700000000000001,
+      "canvas_chain": 0.9046428571428569,
+      "soft_chain": 0.951547619047619
+    },
+    "mean": 0.9493333333333334
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "eight_patches": 0.25,
+      "condition_rank": 0.25
+    },
+    "band": {
+      "native": 0.9960714285714287,
+      "jpeg_resize": 0.9236904761904761,
+      "resize_jpeg": 0.9729761904761903,
+      "canvas_chain": 0.9005952380952381,
+      "soft_chain": 0.9533333333333334
+    },
+    "mean": 0.9493333333333334
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "phase_projection": 0.25,
+      "band_rank": 0.25
+    },
+    "band": {
+      "native": 0.9965476190476193,
+      "jpeg_resize": 0.9289285714285714,
+      "resize_jpeg": 0.9679761904761905,
+      "canvas_chain": 0.8998809523809522,
+      "soft_chain": 0.9533333333333335
+    },
+    "mean": 0.9493333333333334
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "condition_rank": 0.25,
+      "canonical_crop": 0.25
+    },
+    "band": {
+      "native": 0.9957142857142859,
+      "jpeg_resize": 0.9245238095238095,
+      "resize_jpeg": 0.9714285714285713,
+      "canvas_chain": 0.8986904761904763,
+      "soft_chain": 0.9563095238095236
+    },
+    "mean": 0.9493333333333333
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "mid_readout": 0.3,
+      "eight_patches": 0.3
+    },
+    "band": {
+      "native": 0.996666666666667,
+      "jpeg_resize": 0.9213095238095238,
+      "resize_jpeg": 0.9728571428571429,
+      "canvas_chain": 0.9039285714285715,
+      "soft_chain": 0.951666666666667
+    },
+    "mean": 0.9492857142857144
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "mid_readout": 0.25,
+      "wide_deep": 0.25
+    },
+    "band": {
+      "native": 0.996666666666667,
+      "jpeg_resize": 0.9232142857142859,
+      "resize_jpeg": 0.9739285714285715,
+      "canvas_chain": 0.9003571428571429,
+      "soft_chain": 0.9521428571428574
+    },
+    "mean": 0.949261904761905
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "phase_projection": 0.3,
+      "condition_rank": 0.3
+    },
+    "band": {
+      "native": 0.9963095238095241,
+      "jpeg_resize": 0.9271428571428573,
+      "resize_jpeg": 0.9669047619047616,
+      "canvas_chain": 0.9029761904761906,
+      "soft_chain": 0.9528571428571431
+    },
+    "mean": 0.9492380952380953
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "phase_projection": 0.25,
+      "condition_rank": 0.25
+    },
+    "band": {
+      "native": 0.9964285714285717,
+      "jpeg_resize": 0.9270238095238096,
+      "resize_jpeg": 0.9676190476190476,
+      "canvas_chain": 0.9020238095238095,
+      "soft_chain": 0.9530952380952381
+    },
+    "mean": 0.9492380952380953
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "baseline17": 0.375
+    },
+    "band": {
+      "native": 0.995357142857143,
+      "jpeg_resize": 0.9294047619047618,
+      "resize_jpeg": 0.9728571428571429,
+      "canvas_chain": 0.8929761904761907,
+      "soft_chain": 0.955595238095238
+    },
+    "mean": 0.9492380952380953
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "wide_deep": 0.3,
+      "condition_rank": 0.3
+    },
+    "band": {
+      "native": 0.9964285714285717,
+      "jpeg_resize": 0.9272619047619046,
+      "resize_jpeg": 0.9738095238095238,
+      "canvas_chain": 0.8970238095238094,
+      "soft_chain": 0.9511904761904761
+    },
+    "mean": 0.9491428571428571
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "baseline17": 0.125,
+      "eight_patches": 0.125
+    },
+    "band": {
+      "native": 0.9960714285714287,
+      "jpeg_resize": 0.9271428571428573,
+      "resize_jpeg": 0.9729761904761902,
+      "canvas_chain": 0.8935714285714285,
+      "soft_chain": 0.9559523809523809
+    },
+    "mean": 0.9491428571428571
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "mid_readout": 0.3,
+      "wide_deep": 0.3
+    },
+    "band": {
+      "native": 0.9967857142857145,
+      "jpeg_resize": 0.9238095238095239,
+      "resize_jpeg": 0.9738095238095239,
+      "canvas_chain": 0.8997619047619045,
+      "soft_chain": 0.9514285714285716
+    },
+    "mean": 0.9491190476190476
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "condition_rank": 0.1875,
+      "canonical_crop": 0.1875
+    },
+    "band": {
+      "native": 0.9959523809523813,
+      "jpeg_resize": 0.924404761904762,
+      "resize_jpeg": 0.971190476190476,
+      "canvas_chain": 0.897857142857143,
+      "soft_chain": 0.9561904761904763
+    },
+    "mean": 0.9491190476190476
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "wide_deep": 0.25,
+      "condition_rank": 0.25
+    },
+    "band": {
+      "native": 0.9964285714285717,
+      "jpeg_resize": 0.9265476190476191,
+      "resize_jpeg": 0.9735714285714285,
+      "canvas_chain": 0.8966666666666666,
+      "soft_chain": 0.9523809523809523
+    },
+    "mean": 0.9491190476190476
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "wide_deep": 0.1875,
+      "condition_rank": 0.1875
+    },
+    "band": {
+      "native": 0.9961904761904764,
+      "jpeg_resize": 0.9275000000000001,
+      "resize_jpeg": 0.9724999999999999,
+      "canvas_chain": 0.8963095238095237,
+      "soft_chain": 0.9529761904761904
+    },
+    "mean": 0.9490952380952381
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "delayed17": 0.1875,
+      "wide_deep": 0.1875
+    },
+    "band": {
+      "native": 0.9965476190476193,
+      "jpeg_resize": 0.9301190476190474,
+      "resize_jpeg": 0.9736904761904761,
+      "canvas_chain": 0.8930952380952382,
+      "soft_chain": 0.9520238095238095
+    },
+    "mean": 0.9490952380952381
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "mid_readout": 0.1875,
+      "phase_projection": 0.1875
+    },
+    "band": {
+      "native": 0.996666666666667,
+      "jpeg_resize": 0.9246428571428573,
+      "resize_jpeg": 0.9711904761904762,
+      "canvas_chain": 0.900595238095238,
+      "soft_chain": 0.9520238095238095
+    },
+    "mean": 0.9490238095238096
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "mid_readout": 0.1875,
+      "eight_patches": 0.1875
+    },
+    "band": {
+      "native": 0.996666666666667,
+      "jpeg_resize": 0.9225000000000001,
+      "resize_jpeg": 0.973452380952381,
+      "canvas_chain": 0.8992857142857146,
+      "soft_chain": 0.9532142857142858
+    },
+    "mean": 0.9490238095238096
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "phase_projection": 0.1875,
+      "band_rank": 0.1875
+    },
+    "band": {
+      "native": 0.9964285714285717,
+      "jpeg_resize": 0.9288095238095236,
+      "resize_jpeg": 0.9677380952380952,
+      "canvas_chain": 0.8979761904761903,
+      "soft_chain": 0.9541666666666667
+    },
+    "mean": 0.9490238095238095
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "mid_readout": 0.125,
+      "canonical_crop": 0.125
+    },
+    "band": {
+      "native": 0.9961904761904764,
+      "jpeg_resize": 0.9242857142857143,
+      "resize_jpeg": 0.9714285714285713,
+      "canvas_chain": 0.8973809523809522,
+      "soft_chain": 0.9557142857142855
+    },
+    "mean": 0.9489999999999998
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "mid_readout": 0.25,
+      "eight_patches": 0.25
+    },
+    "band": {
+      "native": 0.996666666666667,
+      "jpeg_resize": 0.9207142857142857,
+      "resize_jpeg": 0.9730952380952382,
+      "canvas_chain": 0.9019047619047618,
+      "soft_chain": 0.9524999999999999
+    },
+    "mean": 0.9489761904761904
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "mid_readout": 0.125,
+      "wide_deep": 0.125
+    },
+    "band": {
+      "native": 0.996666666666667,
+      "jpeg_resize": 0.9260714285714284,
+      "resize_jpeg": 0.9732142857142857,
+      "canvas_chain": 0.8963095238095237,
+      "soft_chain": 0.9525
+    },
+    "mean": 0.948952380952381
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "baseline17": 0.5
+    },
+    "band": {
+      "native": 0.9954761904761907,
+      "jpeg_resize": 0.9289285714285713,
+      "resize_jpeg": 0.9721428571428571,
+      "canvas_chain": 0.8935714285714286,
+      "soft_chain": 0.9546428571428571
+    },
+    "mean": 0.948952380952381
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "eight_patches": 0.1875,
+      "band_rank": 0.1875
+    },
+    "band": {
+      "native": 0.9964285714285717,
+      "jpeg_resize": 0.924404761904762,
+      "resize_jpeg": 0.9719047619047617,
+      "canvas_chain": 0.8973809523809526,
+      "soft_chain": 0.9541666666666666
+    },
+    "mean": 0.948857142857143
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "delayed17": 0.25,
+      "eight_patches": 0.25
+    },
+    "band": {
+      "native": 0.9965476190476193,
+      "jpeg_resize": 0.9265476190476191,
+      "resize_jpeg": 0.9728571428571429,
+      "canvas_chain": 0.8953571428571431,
+      "soft_chain": 0.9529761904761906
+    },
+    "mean": 0.948857142857143
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "delayed17": 0.125,
+      "canonical_crop": 0.125
+    },
+    "band": {
+      "native": 0.9961904761904764,
+      "jpeg_resize": 0.9273809523809524,
+      "resize_jpeg": 0.9710714285714285,
+      "canvas_chain": 0.8940476190476192,
+      "soft_chain": 0.9555952380952382
+    },
+    "mean": 0.948857142857143
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "phase_projection": 0.1875,
+      "condition_rank": 0.1875
+    },
+    "band": {
+      "native": 0.9964285714285717,
+      "jpeg_resize": 0.9269047619047621,
+      "resize_jpeg": 0.9679761904761903,
+      "canvas_chain": 0.8997619047619048,
+      "soft_chain": 0.9530952380952381
+    },
+    "mean": 0.9488333333333335
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "mid_readout": 0.1875,
+      "wide_deep": 0.1875
+    },
+    "band": {
+      "native": 0.996666666666667,
+      "jpeg_resize": 0.9236904761904763,
+      "resize_jpeg": 0.9736904761904762,
+      "canvas_chain": 0.8983333333333334,
+      "soft_chain": 0.9517857142857143
+    },
+    "mean": 0.9488333333333335
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "delayed17": 0.1875,
+      "eight_patches": 0.1875
+    },
+    "band": {
+      "native": 0.9964285714285717,
+      "jpeg_resize": 0.927142857142857,
+      "resize_jpeg": 0.9730952380952379,
+      "canvas_chain": 0.894404761904762,
+      "soft_chain": 0.9530952380952381
+    },
+    "mean": 0.9488333333333333
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "delayed17": 0.125,
+      "phase_projection": 0.125
+    },
+    "band": {
+      "native": 0.9964285714285717,
+      "jpeg_resize": 0.9289285714285717,
+      "resize_jpeg": 0.9702380952380951,
+      "canvas_chain": 0.8947619047619049,
+      "soft_chain": 0.9535714285714285
+    },
+    "mean": 0.9487857142857145
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "wide_deep": 0.125,
+      "band_rank": 0.125
+    },
+    "band": {
+      "native": 0.9964285714285717,
+      "jpeg_resize": 0.9279761904761907,
+      "resize_jpeg": 0.9714285714285713,
+      "canvas_chain": 0.8935714285714286,
+      "soft_chain": 0.9545238095238096
+    },
+    "mean": 0.9487857142857145
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "baseline17": 0.3,
+      "band_rank": 0.3
+    },
+    "band": {
+      "native": 0.9952380952380955,
+      "jpeg_resize": 0.9307142857142858,
+      "resize_jpeg": 0.9688095238095238,
+      "canvas_chain": 0.8928571428571429,
+      "soft_chain": 0.9559523809523809
+    },
+    "mean": 0.9487142857142858
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "mid_readout": 0.125,
+      "phase_projection": 0.125
+    },
+    "band": {
+      "native": 0.9965476190476193,
+      "jpeg_resize": 0.9257142857142856,
+      "resize_jpeg": 0.9708333333333333,
+      "canvas_chain": 0.8976190476190475,
+      "soft_chain": 0.9528571428571427
+    },
+    "mean": 0.9487142857142856
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "delayed17": 0.125,
+      "wide_deep": 0.125
+    },
+    "band": {
+      "native": 0.9965476190476193,
+      "jpeg_resize": 0.9286904761904763,
+      "resize_jpeg": 0.9723809523809525,
+      "canvas_chain": 0.8922619047619049,
+      "soft_chain": 0.9534523809523812
+    },
+    "mean": 0.9486666666666668
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "eight_patches": 0.1875,
+      "condition_rank": 0.1875
+    },
+    "band": {
+      "native": 0.9960714285714287,
+      "jpeg_resize": 0.9240476190476191,
+      "resize_jpeg": 0.9726190476190478,
+      "canvas_chain": 0.8969047619047618,
+      "soft_chain": 0.9535714285714286
+    },
+    "mean": 0.9486428571428572
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "condition_rank": 0.125,
+      "canonical_crop": 0.125
+    },
+    "band": {
+      "native": 0.9960714285714287,
+      "jpeg_resize": 0.9251190476190475,
+      "resize_jpeg": 0.9708333333333333,
+      "canvas_chain": 0.8954761904761906,
+      "soft_chain": 0.9555952380952382
+    },
+    "mean": 0.9486190476190476
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "baseline17": 0.25
+    },
+    "band": {
+      "native": 0.9959523809523813,
+      "jpeg_resize": 0.9280952380952382,
+      "resize_jpeg": 0.9707142857142854,
+      "canvas_chain": 0.8926190476190479,
+      "soft_chain": 0.9554761904761906
+    },
+    "mean": 0.9485714285714286
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "band_rank": 0.125,
+      "canonical_crop": 0.125
+    },
+    "band": {
+      "native": 0.9961904761904764,
+      "jpeg_resize": 0.9248809523809527,
+      "resize_jpeg": 0.9705952380952381,
+      "canvas_chain": 0.8947619047619048,
+      "soft_chain": 0.9561904761904761
+    },
+    "mean": 0.9485238095238095
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "baseline17": 0.25,
+      "band_rank": 0.25
+    },
+    "band": {
+      "native": 0.9955952380952384,
+      "jpeg_resize": 0.93,
+      "resize_jpeg": 0.9689285714285713,
+      "canvas_chain": 0.8920238095238096,
+      "soft_chain": 0.9557142857142855
+    },
+    "mean": 0.9484523809523809
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "mid_readout": 0.125,
+      "eight_patches": 0.125
+    },
+    "band": {
+      "native": 0.9964285714285717,
+      "jpeg_resize": 0.923452380952381,
+      "resize_jpeg": 0.9727380952380953,
+      "canvas_chain": 0.8954761904761906,
+      "soft_chain": 0.9535714285714283
+    },
+    "mean": 0.9483333333333335
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "wide_deep": 0.125,
+      "condition_rank": 0.125
+    },
+    "band": {
+      "native": 0.9964285714285717,
+      "jpeg_resize": 0.9267857142857144,
+      "resize_jpeg": 0.9705952380952377,
+      "canvas_chain": 0.8942857142857145,
+      "soft_chain": 0.9533333333333331
+    },
+    "mean": 0.9482857142857142
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "delayed17": 0.125,
+      "eight_patches": 0.125
+    },
+    "band": {
+      "native": 0.9964285714285717,
+      "jpeg_resize": 0.9260714285714287,
+      "resize_jpeg": 0.9724999999999998,
+      "canvas_chain": 0.8917857142857143,
+      "soft_chain": 0.9540476190476193
+    },
+    "mean": 0.9481666666666667
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "baseline17": 0.3,
+      "condition_rank": 0.3
+    },
+    "band": {
+      "native": 0.9951190476190478,
+      "jpeg_resize": 0.9266666666666667,
+      "resize_jpeg": 0.9709523809523808,
+      "canvas_chain": 0.8939285714285715,
+      "soft_chain": 0.954047619047619
+    },
+    "mean": 0.9481428571428572
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "baseline17": 0.25,
+      "condition_rank": 0.25
+    },
+    "band": {
+      "native": 0.9954761904761907,
+      "jpeg_resize": 0.9270238095238097,
+      "resize_jpeg": 0.9707142857142858,
+      "canvas_chain": 0.8933333333333332,
+      "soft_chain": 0.9541666666666667
+    },
+    "mean": 0.9481428571428572
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "phase_projection": 0.125,
+      "condition_rank": 0.125
+    },
+    "band": {
+      "native": 0.9963095238095241,
+      "jpeg_resize": 0.9261904761904761,
+      "resize_jpeg": 0.9686904761904759,
+      "canvas_chain": 0.8957142857142858,
+      "soft_chain": 0.9536904761904763
+    },
+    "mean": 0.9481190476190478
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "phase_projection": 0.125,
+      "band_rank": 0.125
+    },
+    "band": {
+      "native": 0.9964285714285717,
+      "jpeg_resize": 0.9271428571428574,
+      "resize_jpeg": 0.968095238095238,
+      "canvas_chain": 0.8950000000000001,
+      "soft_chain": 0.9538095238095237
+    },
+    "mean": 0.9480952380952381
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "eight_patches": 0.125,
+      "band_rank": 0.125
+    },
+    "band": {
+      "native": 0.9963095238095241,
+      "jpeg_resize": 0.9253571428571428,
+      "resize_jpeg": 0.9714285714285715,
+      "canvas_chain": 0.8926190476190476,
+      "soft_chain": 0.954404761904762
+    },
+    "mean": 0.9480238095238096
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "baseline17": 0.1875,
+      "band_rank": 0.1875
+    },
+    "band": {
+      "native": 0.9959523809523813,
+      "jpeg_resize": 0.9277380952380955,
+      "resize_jpeg": 0.9678571428571426,
+      "canvas_chain": 0.8925000000000002,
+      "soft_chain": 0.9552380952380952
+    },
+    "mean": 0.947857142857143
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "eight_patches": 0.125,
+      "condition_rank": 0.125
+    },
+    "band": {
+      "native": 0.9960714285714287,
+      "jpeg_resize": 0.9246428571428573,
+      "resize_jpeg": 0.9716666666666666,
+      "canvas_chain": 0.8921428571428572,
+      "soft_chain": 0.954404761904762
+    },
+    "mean": 0.9477857142857143
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "mid_readout": 0.125,
+      "baseline17": 0.125
+    },
+    "band": {
+      "native": 0.9961904761904764,
+      "jpeg_resize": 0.9255952380952382,
+      "resize_jpeg": 0.9691666666666665,
+      "canvas_chain": 0.8938095238095239,
+      "soft_chain": 0.9538095238095237
+    },
+    "mean": 0.9477142857142857
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "delayed17": 0.125,
+      "baseline17": 0.125
+    },
+    "band": {
+      "native": 0.9961904761904764,
+      "jpeg_resize": 0.9289285714285714,
+      "resize_jpeg": 0.969642857142857,
+      "canvas_chain": 0.8898809523809526,
+      "soft_chain": 0.9538095238095237
+    },
+    "mean": 0.9476904761904763
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "delayed17": 0.1875,
+      "baseline17": 0.1875
+    },
+    "band": {
+      "native": 0.9958333333333336,
+      "jpeg_resize": 0.9302380952380951,
+      "resize_jpeg": 0.9709523809523808,
+      "canvas_chain": 0.8880952380952382,
+      "soft_chain": 0.9526190476190474
+    },
+    "mean": 0.947547619047619
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "baseline17": 0.1875,
+      "condition_rank": 0.1875
+    },
+    "band": {
+      "native": 0.9959523809523813,
+      "jpeg_resize": 0.9259523809523811,
+      "resize_jpeg": 0.9692857142857143,
+      "canvas_chain": 0.8920238095238096,
+      "soft_chain": 0.954404761904762
+    },
+    "mean": 0.9475238095238095
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "baseline17": 0.6
+    },
+    "band": {
+      "native": 0.9951190476190477,
+      "jpeg_resize": 0.9275000000000001,
+      "resize_jpeg": 0.969404761904762,
+      "canvas_chain": 0.8938095238095238,
+      "soft_chain": 0.951547619047619
+    },
+    "mean": 0.9474761904761906
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "mid_readout": 0.1875,
+      "baseline17": 0.1875
+    },
+    "band": {
+      "native": 0.9961904761904764,
+      "jpeg_resize": 0.9246428571428573,
+      "resize_jpeg": 0.9691666666666666,
+      "canvas_chain": 0.8933333333333332,
+      "soft_chain": 0.9539285714285712
+    },
+    "mean": 0.9474523809523809
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "baseline17": 0.125,
+      "band_rank": 0.125
+    },
+    "band": {
+      "native": 0.9960714285714287,
+      "jpeg_resize": 0.9266666666666667,
+      "resize_jpeg": 0.9679761904761902,
+      "canvas_chain": 0.8910714285714285,
+      "soft_chain": 0.9552380952380953
+    },
+    "mean": 0.9474047619047619
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "delayed17": 0.25,
+      "baseline17": 0.25
+    },
+    "band": {
+      "native": 0.9954761904761907,
+      "jpeg_resize": 0.9303571428571428,
+      "resize_jpeg": 0.970595238095238,
+      "canvas_chain": 0.8885714285714288,
+      "soft_chain": 0.9511904761904763
+    },
+    "mean": 0.9472380952380952
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "baseline17": 0.125,
+      "condition_rank": 0.125
+    },
+    "band": {
+      "native": 0.9960714285714287,
+      "jpeg_resize": 0.9258333333333333,
+      "resize_jpeg": 0.9684523809523808,
+      "canvas_chain": 0.8916666666666666,
+      "soft_chain": 0.9538095238095237
+    },
+    "mean": 0.9471666666666666
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "mid_readout": 0.25,
+      "baseline17": 0.25
+    },
+    "band": {
+      "native": 0.9957142857142859,
+      "jpeg_resize": 0.9232142857142855,
+      "resize_jpeg": 0.9694047619047617,
+      "canvas_chain": 0.8941666666666668,
+      "soft_chain": 0.9530952380952378
+    },
+    "mean": 0.9471190476190475
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "delayed17": 0.3,
+      "baseline17": 0.3
+    },
+    "band": {
+      "native": 0.9951190476190478,
+      "jpeg_resize": 0.93,
+      "resize_jpeg": 0.9707142857142858,
+      "canvas_chain": 0.8897619047619045,
+      "soft_chain": 0.9498809523809523
+    },
+    "mean": 0.9470952380952381
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "mid_readout": 0.1875,
+      "condition_rank": 0.1875
+    },
+    "band": {
+      "native": 0.9960714285714287,
+      "jpeg_resize": 0.9215476190476188,
+      "resize_jpeg": 0.9692857142857143,
+      "canvas_chain": 0.8929761904761906,
+      "soft_chain": 0.9523809523809522
+    },
+    "mean": 0.9464523809523809
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "mid_readout": 0.3,
+      "baseline17": 0.3
+    },
+    "band": {
+      "native": 0.9954761904761907,
+      "jpeg_resize": 0.9228571428571429,
+      "resize_jpeg": 0.9686904761904761,
+      "canvas_chain": 0.8932142857142857,
+      "soft_chain": 0.9516666666666664
+    },
+    "mean": 0.9463809523809523
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "mid_readout": 0.125,
+      "delayed17": 0.125
+    },
+    "band": {
+      "native": 0.9965476190476193,
+      "jpeg_resize": 0.9239285714285712,
+      "resize_jpeg": 0.9697619047619047,
+      "canvas_chain": 0.8895238095238097,
+      "soft_chain": 0.9517857142857143
+    },
+    "mean": 0.9463095238095238
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "mid_readout": 0.125,
+      "band_rank": 0.125
+    },
+    "band": {
+      "native": 0.9961904761904764,
+      "jpeg_resize": 0.9227380952380951,
+      "resize_jpeg": 0.9684523809523808,
+      "canvas_chain": 0.8913095238095239,
+      "soft_chain": 0.952738095238095
+    },
+    "mean": 0.9462857142857143
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "delayed17": 0.25
+    },
+    "band": {
+      "native": 0.9963095238095241,
+      "jpeg_resize": 0.9282142857142855,
+      "resize_jpeg": 0.9688095238095236,
+      "canvas_chain": 0.8855952380952381,
+      "soft_chain": 0.9520238095238095
+    },
+    "mean": 0.9461904761904762
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "mid_readout": 0.25
+    },
+    "band": {
+      "native": 0.9964285714285717,
+      "jpeg_resize": 0.9205952380952379,
+      "resize_jpeg": 0.9695238095238093,
+      "canvas_chain": 0.8928571428571429,
+      "soft_chain": 0.9514285714285714
+    },
+    "mean": 0.9461666666666666
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "mid_readout": 0.1875,
+      "band_rank": 0.1875
+    },
+    "band": {
+      "native": 0.9961904761904764,
+      "jpeg_resize": 0.9222619047619047,
+      "resize_jpeg": 0.9683333333333332,
+      "canvas_chain": 0.891547619047619,
+      "soft_chain": 0.9523809523809526
+    },
+    "mean": 0.9461428571428572
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "mid_readout": 0.125,
+      "condition_rank": 0.125
+    },
+    "band": {
+      "native": 0.9961904761904764,
+      "jpeg_resize": 0.9226190476190477,
+      "resize_jpeg": 0.9684523809523808,
+      "canvas_chain": 0.8913095238095237,
+      "soft_chain": 0.9520238095238094
+    },
+    "mean": 0.9461190476190475
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "mid_readout": 0.25,
+      "condition_rank": 0.25
+    },
+    "band": {
+      "native": 0.9960714285714287,
+      "jpeg_resize": 0.9202380952380952,
+      "resize_jpeg": 0.9692857142857143,
+      "canvas_chain": 0.8936904761904763,
+      "soft_chain": 0.9508333333333334
+    },
+    "mean": 0.9460238095238095
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "band_rank": 0.25
+    },
+    "band": {
+      "native": 0.9963095238095241,
+      "jpeg_resize": 0.924404761904762,
+      "resize_jpeg": 0.966785714285714,
+      "canvas_chain": 0.889047619047619,
+      "soft_chain": 0.9534523809523809
+    },
+    "mean": 0.9460000000000001
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "delayed17": 0.375
+    },
+    "band": {
+      "native": 0.9964285714285717,
+      "jpeg_resize": 0.9309523809523809,
+      "resize_jpeg": 0.9676190476190476,
+      "canvas_chain": 0.8842857142857143,
+      "soft_chain": 0.9507142857142857
+    },
+    "mean": 0.9460000000000001
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "delayed17": 0.125,
+      "band_rank": 0.125
+    },
+    "band": {
+      "native": 0.9961904761904764,
+      "jpeg_resize": 0.9255952380952381,
+      "resize_jpeg": 0.9682142857142855,
+      "canvas_chain": 0.886547619047619,
+      "soft_chain": 0.9532142857142858
+    },
+    "mean": 0.9459523809523809
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "delayed17": 0.125,
+      "condition_rank": 0.125
+    },
+    "band": {
+      "native": 0.9961904761904764,
+      "jpeg_resize": 0.9242857142857145,
+      "resize_jpeg": 0.9675000000000001,
+      "canvas_chain": 0.8879761904761905,
+      "soft_chain": 0.953095238095238
+    },
+    "mean": 0.945809523809524
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "delayed17": 0.5
+    },
+    "band": {
+      "native": 0.9960714285714287,
+      "jpeg_resize": 0.9336904761904761,
+      "resize_jpeg": 0.965357142857143,
+      "canvas_chain": 0.8857142857142858,
+      "soft_chain": 0.9480952380952381
+    },
+    "mean": 0.9457857142857143
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "delayed17": 0.1875,
+      "band_rank": 0.1875
+    },
+    "band": {
+      "native": 0.9961904761904764,
+      "jpeg_resize": 0.9269047619047619,
+      "resize_jpeg": 0.9678571428571425,
+      "canvas_chain": 0.8854761904761906,
+      "soft_chain": 0.9525
+    },
+    "mean": 0.9457857142857142
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "mid_readout": 0.375
+    },
+    "band": {
+      "native": 0.9965476190476193,
+      "jpeg_resize": 0.9179761904761905,
+      "resize_jpeg": 0.9692857142857141,
+      "canvas_chain": 0.8942857142857141,
+      "soft_chain": 0.9501190476190479
+    },
+    "mean": 0.9456428571428572
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "band_rank": 0.375
+    },
+    "band": {
+      "native": 0.9960714285714287,
+      "jpeg_resize": 0.924642857142857,
+      "resize_jpeg": 0.9657142857142856,
+      "canvas_chain": 0.8879761904761905,
+      "soft_chain": 0.9536904761904762
+    },
+    "mean": 0.9456190476190477
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "condition_rank": 0.1875,
+      "band_rank": 0.1875
+    },
+    "band": {
+      "native": 0.9960714285714287,
+      "jpeg_resize": 0.9235714285714286,
+      "resize_jpeg": 0.9657142857142857,
+      "canvas_chain": 0.8892857142857143,
+      "soft_chain": 0.9533333333333334
+    },
+    "mean": 0.945595238095238
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "condition_rank": 0.125,
+      "band_rank": 0.125
+    },
+    "band": {
+      "native": 0.9961904761904764,
+      "jpeg_resize": 0.9232142857142859,
+      "resize_jpeg": 0.9667857142857144,
+      "canvas_chain": 0.8888095238095239,
+      "soft_chain": 0.9529761904761903
+    },
+    "mean": 0.945595238095238
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "mid_readout": 0.1875,
+      "delayed17": 0.1875
+    },
+    "band": {
+      "native": 0.9964285714285717,
+      "jpeg_resize": 0.9242857142857143,
+      "resize_jpeg": 0.9686904761904762,
+      "canvas_chain": 0.8883333333333334,
+      "soft_chain": 0.95
+    },
+    "mean": 0.9455476190476192
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "delayed17": 0.1875,
+      "condition_rank": 0.1875
+    },
+    "band": {
+      "native": 0.9960714285714287,
+      "jpeg_resize": 0.9251190476190477,
+      "resize_jpeg": 0.9674999999999999,
+      "canvas_chain": 0.8877380952380953,
+      "soft_chain": 0.9513095238095236
+    },
+    "mean": 0.9455476190476191
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "delayed17": 0.25,
+      "band_rank": 0.25
+    },
+    "band": {
+      "native": 0.9960714285714287,
+      "jpeg_resize": 0.9280952380952382,
+      "resize_jpeg": 0.9672619047619045,
+      "canvas_chain": 0.8841666666666667,
+      "soft_chain": 0.951547619047619
+    },
+    "mean": 0.9454285714285714
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "mid_readout": 0.25,
+      "band_rank": 0.25
+    },
+    "band": {
+      "native": 0.9960714285714287,
+      "jpeg_resize": 0.9202380952380951,
+      "resize_jpeg": 0.9677380952380952,
+      "canvas_chain": 0.8914285714285713,
+      "soft_chain": 0.9513095238095239
+    },
+    "mean": 0.9453571428571429
+  },
+  {
+    "weights": {
+      "delayed42": 0.75,
+      "condition_rank": 0.25
+    },
+    "band": {
+      "native": 0.9961904761904764,
+      "jpeg_resize": 0.9227380952380952,
+      "resize_jpeg": 0.9658333333333333,
+      "canvas_chain": 0.8895238095238094,
+      "soft_chain": 0.9523809523809526
+    },
+    "mean": 0.9453333333333334
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "delayed17": 0.25,
+      "condition_rank": 0.25
+    },
+    "band": {
+      "native": 0.9959523809523813,
+      "jpeg_resize": 0.9254761904761906,
+      "resize_jpeg": 0.966547619047619,
+      "canvas_chain": 0.8873809523809523,
+      "soft_chain": 0.9511904761904759
+    },
+    "mean": 0.9453095238095237
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "mid_readout": 0.3,
+      "condition_rank": 0.3
+    },
+    "band": {
+      "native": 0.9959523809523813,
+      "jpeg_resize": 0.9182142857142856,
+      "resize_jpeg": 0.9690476190476189,
+      "canvas_chain": 0.8936904761904763,
+      "soft_chain": 0.9495238095238098
+    },
+    "mean": 0.9452857142857143
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "condition_rank": 0.25,
+      "band_rank": 0.25
+    },
+    "band": {
+      "native": 0.9960714285714287,
+      "jpeg_resize": 0.9229761904761905,
+      "resize_jpeg": 0.9647619047619048,
+      "canvas_chain": 0.8883333333333332,
+      "soft_chain": 0.952738095238095
+    },
+    "mean": 0.9449761904761905
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "mid_readout": 0.3,
+      "band_rank": 0.3
+    },
+    "band": {
+      "native": 0.9961904761904764,
+      "jpeg_resize": 0.9183333333333333,
+      "resize_jpeg": 0.9669047619047619,
+      "canvas_chain": 0.8917857142857144,
+      "soft_chain": 0.9507142857142861
+    },
+    "mean": 0.9447857142857146
+  },
+  {
+    "weights": {
+      "delayed42": 0.625,
+      "condition_rank": 0.375
+    },
+    "band": {
+      "native": 0.9960714285714287,
+      "jpeg_resize": 0.9220238095238094,
+      "resize_jpeg": 0.9644047619047618,
+      "canvas_chain": 0.8886904761904761,
+      "soft_chain": 0.9525
+    },
+    "mean": 0.9447380952380952
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "condition_rank": 0.3,
+      "band_rank": 0.3
+    },
+    "band": {
+      "native": 0.9958333333333336,
+      "jpeg_resize": 0.9232142857142857,
+      "resize_jpeg": 0.9633333333333332,
+      "canvas_chain": 0.8883333333333332,
+      "soft_chain": 0.952738095238095
+    },
+    "mean": 0.9446904761904762
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "mid_readout": 0.25,
+      "delayed17": 0.25
+    },
+    "band": {
+      "native": 0.9961904761904764,
+      "jpeg_resize": 0.9241666666666666,
+      "resize_jpeg": 0.9682142857142857,
+      "canvas_chain": 0.8872619047619046,
+      "soft_chain": 0.9474999999999997
+    },
+    "mean": 0.9446666666666665
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "band_rank": 0.5
+    },
+    "band": {
+      "native": 0.9960714285714287,
+      "jpeg_resize": 0.9245238095238095,
+      "resize_jpeg": 0.9642857142857141,
+      "canvas_chain": 0.8858333333333333,
+      "soft_chain": 0.9526190476190476
+    },
+    "mean": 0.9446666666666665
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "condition_rank": 0.5
+    },
+    "band": {
+      "native": 0.9958333333333336,
+      "jpeg_resize": 0.9216666666666665,
+      "resize_jpeg": 0.9633333333333332,
+      "canvas_chain": 0.8896428571428571,
+      "soft_chain": 0.9521428571428571
+    },
+    "mean": 0.9445238095238094
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "delayed17": 0.3,
+      "band_rank": 0.3
+    },
+    "band": {
+      "native": 0.9959523809523813,
+      "jpeg_resize": 0.9285714285714286,
+      "resize_jpeg": 0.9660714285714287,
+      "canvas_chain": 0.8819047619047621,
+      "soft_chain": 0.95
+    },
+    "mean": 0.9445000000000002
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "delayed17": 0.3,
+      "condition_rank": 0.3
+    },
+    "band": {
+      "native": 0.9957142857142859,
+      "jpeg_resize": 0.9257142857142856,
+      "resize_jpeg": 0.9658333333333331,
+      "canvas_chain": 0.885,
+      "soft_chain": 0.9497619047619046
+    },
+    "mean": 0.944404761904762
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "mid_readout": 0.3,
+      "delayed17": 0.3
+    },
+    "band": {
+      "native": 0.9963095238095241,
+      "jpeg_resize": 0.925,
+      "resize_jpeg": 0.9665476190476189,
+      "canvas_chain": 0.8875,
+      "soft_chain": 0.9464285714285711
+    },
+    "mean": 0.9443571428571428
+  },
+  {
+    "weights": {
+      "delayed42": 0.5,
+      "mid_readout": 0.5
+    },
+    "band": {
+      "native": 0.9965476190476193,
+      "jpeg_resize": 0.9129761904761906,
+      "resize_jpeg": 0.9669047619047619,
+      "canvas_chain": 0.8948809523809522,
+      "soft_chain": 0.950357142857143
+    },
+    "mean": 0.9443333333333335
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "delayed17": 0.6
+    },
+    "band": {
+      "native": 0.9959523809523813,
+      "jpeg_resize": 0.9330952380952381,
+      "resize_jpeg": 0.9623809523809524,
+      "canvas_chain": 0.8841666666666668,
+      "soft_chain": 0.9446428571428571
+    },
+    "mean": 0.9440476190476191
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "condition_rank": 0.6
+    },
+    "band": {
+      "native": 0.9957142857142859,
+      "jpeg_resize": 0.9214285714285714,
+      "resize_jpeg": 0.9620238095238095,
+      "canvas_chain": 0.8883333333333332,
+      "soft_chain": 0.9519047619047617
+    },
+    "mean": 0.9438809523809523
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "band_rank": 0.6
+    },
+    "band": {
+      "native": 0.9960714285714287,
+      "jpeg_resize": 0.9230952380952382,
+      "resize_jpeg": 0.9630952380952378,
+      "canvas_chain": 0.8833333333333332,
+      "soft_chain": 0.9520238095238095
+    },
+    "mean": 0.9435238095238094
+  },
+  {
+    "weights": {
+      "delayed42": 0.4,
+      "mid_readout": 0.6
+    },
+    "band": {
+      "native": 0.9965476190476193,
+      "jpeg_resize": 0.9100000000000001,
+      "resize_jpeg": 0.9653571428571429,
+      "canvas_chain": 0.8923809523809526,
+      "soft_chain": 0.948690476190476
+    },
+    "mean": 0.9425952380952382
+  }
+]

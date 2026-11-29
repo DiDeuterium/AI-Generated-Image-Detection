@@ -1,0 +1,41 @@
+{
+  "normalization": "batch",
+  "initial_parameter_sha256": "4daac30780f4593db9f0c2aac259f18802b69648cc3087c8140e0735bef9d331",
+  "objective": "patch_evidence",
+  "detail_family": "chroma",
+  "backbone": "convnext_blocks",
+  "arm": "convnext_blocks",
+  "epoch": 24,
+  "checkpoint": "convnext_blocks/epoch-24.pt",
+  "checkpoint_sha256": "770234055a99315cc33a43cb5b4ce579ad2e9b1b1391e8210f97fe56ae5857c6",
+  "thresholds": {
+    "primary": 0.31886452436447144,
+    "native_only": 0.7180341482162476,
+    "real_80": 0.49029275774955755,
+    "real_90": 0.6992552876472474
+  },
+  "inference": {
+    "profile": "native",
+    "patches": "fixed 3x3 grid of 128px raw RGB patches",
+    "aggregation": "NativeTextureBase mean/learned-attention feature pool",
+    "tta": false,
+    "ensemble": false
+  },
+  "protocol_sha256": "5effbdf04bb31ba41a790296216e30be2e72f7591acf1fa2335a027926bb6b69",
+  "initial_weights_sha256": "eddc78da2e6286c7dc37c3a22f02774c7229d37a48c5dc70dd9b7c41893579a5",
+  "selected_on": "select_only",
+  "calibrated_on": "calibrate_only",
+  "calibration_objective": {
+    "worst_profile_balanced_accuracy": 0.8200000000000001,
+    "mean_profile_balanced_accuracy": 0.8549999999999999,
+    "by_profile": {
+      "native": 0.925,
+      "jpeg_resize": 0.8525,
+      "resize_jpeg": 0.8275,
+      "canvas_chain": 0.8200000000000001,
+      "soft_chain": 0.85
+    }
+  },
+  "test_accessed": false,
+  "lock_created_utc": "2026-11-27T15:02:39Z"
+}

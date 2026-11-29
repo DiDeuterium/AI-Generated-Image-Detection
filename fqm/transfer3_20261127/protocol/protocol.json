@@ -1,0 +1,124 @@
+{
+  "seed": 42,
+  "epochs": 24,
+  "batch_images": 32,
+  "patches_per_image": 4,
+  "patch_side": 128,
+  "updates_per_epoch": 200,
+  "lr": 0.001,
+  "min_lr": 3e-05,
+  "weight_decay": 0.02,
+  "amp": false,
+  "inference": {
+    "profile": "native",
+    "patches": "fixed 3x3 grid of 128px raw RGB patches",
+    "aggregation": "NativeTextureBase mean/learned-attention feature pool",
+    "tta": false,
+    "ensemble": false
+  },
+  "additional_operating_points": [
+    0.8,
+    0.9
+  ],
+  "stress_profiles": {
+    "jpeg_resize": {
+      "branch": "jpeg_resize",
+      "side": 374,
+      "kernel": 1,
+      "quality": 81,
+      "subsampling": 2
+    },
+    "resize_jpeg": {
+      "branch": "resize_jpeg",
+      "side": 579,
+      "kernel": 0,
+      "quality": 89,
+      "subsampling": 0
+    },
+    "canvas_chain": {
+      "branch": "canvas_chain",
+      "side": 421,
+      "kernel": 1,
+      "quality": 86,
+      "subsampling": 2
+    },
+    "soft_chain": {
+      "branch": "soft_chain",
+      "side": 457,
+      "kernel": 2,
+      "quality": 83,
+      "subsampling": 0
+    }
+  },
+  "selection": "maximize worst AUROC of five profiles plus native sharp-reversal diagnostic; tie native AUROC then earlier epoch",
+  "calibration": "primary maximizes worst-profile balanced accuracy on calibration only, ties mean accuracy, nearest .5 then larger threshold",
+  "auxiliary_calibration": "native_only; real_80 and real_90 use maximum per-profile real quantile threshold",
+  "augmentation": {
+    "baseline": {
+      "mixture": {
+        "light": 0.2,
+        "jpeg_resize": 0.5,
+        "resize_jpeg": 0.3
+      },
+      "scale_uniform": [
+        0.55,
+        1.25
+      ],
+      "quality_uniform_integer": [
+        65,
+        95
+      ],
+      "subsampling": [
+        0,
+        2
+      ],
+      "kernels": [
+        "bilinear",
+        "bicubic",
+        "lanczos"
+      ],
+      "parameters_exactly_paired_across_labels": true
+    },
+    "conditional_multistage_probability_given_nonlight": 0.75,
+    "expected_mixture": {
+      "raw_light": 0.2,
+      "single_history": 0.2,
+      "multistage": 0.6
+    },
+    "optional_extra_jpeg_probability": 0.5,
+    "extra_jpeg_quality_inclusive": [
+      72,
+      98
+    ],
+    "extra_subsampling": [
+      0,
+      2
+    ],
+    "phase_crop_pixels_per_edge_inclusive": [
+      0,
+      7
+    ],
+    "final_side": 512,
+    "fractional_pixel_offsets_uniform": [
+      0.25,
+      0.75
+    ],
+    "fractional_resample": "bilinear with reflection padding",
+    "final_kernel_probabilities": {
+      "bilinear": 0.25,
+      "bicubic": 0.25,
+      "lanczos": 0.5
+    },
+    "all_draws_exactly_paired_across_labels": true,
+    "sharpness_matching": false,
+    "blur_augmentation": false
+  },
+  "data_sha256": "efc3b0000dcc265e96662b029356e9a2ed4ae67599e70d3d0b2319fd1a4027f5",
+  "preflight_sha256": "308dd42be594c29c20fb1d9ce28c155b2183666ae423f4d3986d59369a5423d0",
+  "code_sha256": {
+    "experiment.py": "3eebeda2daf69610aa0ac314ed3d2c34786798d6c9a8e02a52a614f728bddd5f",
+    "model.py": "af793774a2128d2041213ab9054c254781f8d752d98c90810403863b63b32564"
+  },
+  "parent_protocol_sha256": "510b800fee550116c16451946b678f7df37eac4d1b45d91bd7757c5fbad37ccf",
+  "control_reuse": "parent history_control lock; no new selection or calibration"
+}

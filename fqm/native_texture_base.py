@@ -192,10 +192,13 @@ def weighted_batch_view(view, ids, device):
 
 
 def fit(model, views, labels, output, device, epochs, deadline, *,
-        variant=MODEL, get_batch=batch_view, loss_fn=paired_loss, sample_count=None, backbone_lr_scale=1.0):
+        variant=MODEL, get_batch=batch_view, loss_fn=paired_loss, sample_count=None, backbone_lr_scale=1.0,
+        ema_decay=0.0, sample_order=None, seed=SEED):
     count = len(labels) if labels is not None else sample_count
     if not count:
         raise ValueError("Expected a positive training sample count")
+    if not 0 <= ema_decay < 1:
+        raise ValueError("EMA decay must be in [0, 1)")
     learning_rate, minimum_lr = .001, .00003
     if backbone_lr_scale == 1.0:
         parameters = (param for param in model.parameters() if param.requires_grad)
@@ -214,15 +217,25 @@ def fit(model, views, labels, output, device, epochs, deadline, *,
             return floor + (1 - floor) * .5 * (1 + math.cos(math.pi * epoch / epochs))
 
         schedule = torch.optim.lr_scheduler.LambdaLR(optimizer, cosine)
+    ema = None
+    if ema_decay:
+        from ssd.engine import ModelEma
+
+        ema = ModelEma(model, ema_decay)
+        # A skipped AMP step never calls the optimizer or advances EMA.
+        optimizer.register_step_post_hook(lambda *_: ema.update(model))
     scaler = torch.amp.GradScaler(device.type, init_scale=2048)
-    order = torch.Generator().manual_seed(SEED)
-    view_order = torch.Generator().manual_seed(SEED + 1)
+    order = torch.Generator().manual_seed(seed)
+    view_order = torch.Generator().manual_seed(seed + 1)
     log = []
     for epoch in range(1, epochs + 1):
         model.train()
         started = time.monotonic()
         running = torch.zeros((), device=device)
-        for ids in torch.randperm(count, generator=order).split(BATCH):
+        epoch_order = torch.randperm(count, generator=order)
+        if sample_order is not None:
+            epoch_order = sample_order(epoch_order, epoch)
+        for ids in epoch_order.split(BATCH):
             if time.monotonic() > deadline:
                 raise TimeoutError("Slurm training budget elapsed")
             pair = sample_view_pair(views, view_order)
@@ -243,7 +256,9 @@ def fit(model, views, labels, output, device, epochs, deadline, *,
         if backbone_lr_scale != 1.0:
             log[-1]["backbone_lr"] = schedule.get_last_lr()[1]
         schedule.step()
-        state = {"variant": variant, "seed": SEED, "epoch": epoch, "weights": model.state_dict()}
+        state = {"variant": variant, "seed": seed, "epoch": epoch, "weights": model.state_dict()}
+        if ema is not None:
+            state.update(ema_weights=ema.module.state_dict(), ema_updates=ema.updates)
         save_checkpoint(output / "last.pt", state)
         save_checkpoint(output / f"epoch-{epoch}.pt", state)
         (output / "epochs.json").write_text(json.dumps(log, indent=2) + "\n")

@@ -1,0 +1,50 @@
+{
+  "normalization": "batch",
+  "initial_parameter_sha256": "fdf6fb00b7438f5651cb3109d7cddaaa7a717c0cb9f7d4ae976a1bea365326ed",
+  "objective": "patch_evidence",
+  "detail_family": "chroma",
+  "backbone": "delayed_stride",
+  "training_seed": 42,
+  "arm": "bn_refresh",
+  "epoch": 22,
+  "checkpoint": "bn_refresh/derived.pt",
+  "checkpoint_sha256": "6da855af7c2473e35997bb8990aef4b9861c07d2878a966c0b37eaaf2c5ef8ec",
+  "thresholds": {
+    "primary": 0.4046502709388733,
+    "native_only": 0.6338931322097778,
+    "real_80": 0.5265504121780397,
+    "real_90": 0.6442425847053529
+  },
+  "inference": {
+    "profile": "native",
+    "patches": "fixed 3x3 grid of 128px raw RGB patches",
+    "aggregation": "NativeTextureBase mean/learned-attention feature pool",
+    "tta": false,
+    "ensemble": false
+  },
+  "protocol_sha256": "91ad75ab838c8e8d60a17d7bcdcc112247cc27821c349e2569c8d8432d5db134",
+  "initial_weights_sha256": "feea09d01c521cd9c53a210898dacffda7d27657acffcb168b4677f209474b30",
+  "selected_on": "prespecified_trajectory",
+  "sources": [
+    {
+      "path": "delayed_stride/epoch-22.pt",
+      "epoch": 22,
+      "sha256": "c33fa3887357676a12889d014f41776af824a4016826b9e512a89d9aeff0c0ea"
+    }
+  ],
+  "bn_images": 6400,
+  "calibrated_on": "calibrate_only",
+  "calibration_objective": {
+    "worst_profile_balanced_accuracy": 0.8300000000000001,
+    "mean_profile_balanced_accuracy": 0.8705,
+    "by_profile": {
+      "native": 0.94,
+      "jpeg_resize": 0.8575,
+      "resize_jpeg": 0.84,
+      "canvas_chain": 0.8300000000000001,
+      "soft_chain": 0.885
+    }
+  },
+  "test_accessed": false,
+  "lock_created_utc": "2026-11-28T02:24:25Z"
+}

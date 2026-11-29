@@ -1,0 +1,8 @@
+{
+  "arm": "block_residual",
+  "epoch": 23,
+  "sha256": "c3d3f2199c37e795987cc6dbb306dadc277ba0f48125c11cd0b0cbcc4759ff22",
+  "plan_sha256": "8995f09a4f18801ef87f2b5c5fd8a5ae5c892e863a386a5d4e91629187d464a1",
+  "initial_sha256": "feea09d01c521cd9c53a210898dacffda7d27657acffcb168b4677f209474b30",
+  "test_accessed": false
+}

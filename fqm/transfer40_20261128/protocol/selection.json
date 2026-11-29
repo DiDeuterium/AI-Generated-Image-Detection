@@ -1,0 +1,33 @@
+{
+  "operating_bands": {
+    "anchor": {
+      "native": 0.9964285714285717,
+      "jpeg_resize": 0.9240476190476191,
+      "resize_jpeg": 0.9684523809523807,
+      "canvas_chain": 0.8888095238095237,
+      "soft_chain": 0.9533333333333334
+    },
+    "quadrant_mean": {
+      "native": 0.9969047619047622,
+      "jpeg_resize": 0.9223809523809523,
+      "resize_jpeg": 0.9686904761904762,
+      "canvas_chain": 0.891904761904762,
+      "soft_chain": 0.9530952380952383
+    },
+    "quadrant_median": {
+      "native": 0.9960714285714287,
+      "jpeg_resize": 0.9220238095238094,
+      "resize_jpeg": 0.9689285714285713,
+      "canvas_chain": 0.8908333333333334,
+      "soft_chain": 0.9535714285714285
+    },
+    "interleaved_median": {
+      "native": 0.9965476190476193,
+      "jpeg_resize": 0.9251190476190475,
+      "resize_jpeg": 0.9657142857142857,
+      "canvas_chain": 0.8883333333333332,
+      "soft_chain": 0.9520238095238095
+    }
+  },
+  "chosen": "quadrant_mean"
+}

@@ -13,6 +13,9 @@ import sys
 from pathlib import Path
 
 import torch
+from torch.multiprocessing import set_sharing_strategy
+
+set_sharing_strategy('file_system')
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -32,6 +35,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument('--batch-size', type=int, default=64)
     parser.add_argument('--limit', type=int, default=None,
                         help='只推理前 N 张（调试用，正式提交不要使用）')
+    parser.add_argument('--template', type=Path, default=None,
+                        help='提交模板 CSV，默认用 ai-generated-image-detection-benchmark/')
     return parser.parse_args()
 
 
@@ -50,7 +55,9 @@ def main() -> None:
                                 stats['mean'], stats['std'], train=False,
                                 aug=data_cfg.get('aug', {}))
 
-    template = REPO_ROOT / 'ai-generated-image-detection-benchmark' / 'sample_submission.csv'
+    template = args.template or (REPO_ROOT / 'ai-generated-image-detection-benchmark'
+                                 / 'sample_submission.csv')
+    template = template if template.is_absolute() else REPO_ROOT / template
     rows = read_test_ids(template, REPO_ROOT / data_cfg['image_dir'] / 'dataset' / 'test')
     if args.limit:
         rows = rows[:args.limit]

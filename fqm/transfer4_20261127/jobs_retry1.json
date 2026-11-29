@@ -1,0 +1,25 @@
+{
+  "submitted_at": "2026-11-27T17:24:18.918939+08:00",
+  "job_name": "test",
+  "partitions": [
+    "fnlp-3090",
+    "fnlp-a800"
+  ],
+  "environment": "CV",
+  "protocol": "fqm/transfer4_20261127/protocol_retry1",
+  "replaces_failed_array": "7522",
+  "replaces_cancelled_jobs": [
+    "7523",
+    "7524"
+  ],
+  "probe_array_job": "7528",
+  "probe_tasks": {
+    "7528_0": "batch",
+    "7528_1": "group1",
+    "7528_2": "group8"
+  },
+  "conditional_full_training_job": "7529",
+  "conditional_evaluation_job": "7530",
+  "GPU_smoke_passed": true,
+  "GPU_smoke_device": "NVIDIA GeForce RTX 3090"
+}

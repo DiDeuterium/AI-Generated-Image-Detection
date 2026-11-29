@@ -1,0 +1,8 @@
+{
+  "arm": "patch_exchange",
+  "epoch": 22,
+  "sha256": "1091b7ab2df586634903e8af0ad2e1513d1f582e2c4c1f07a495465dcbf48ac4",
+  "plan_sha256": "5f27e534a9f41619ccb83dfbe88851ebdc5f48d363c0ef6852ce6cf790a3b401",
+  "initial_sha256": "feea09d01c521cd9c53a210898dacffda7d27657acffcb168b4677f209474b30",
+  "test_accessed": false
+}

@@ -1,0 +1,32 @@
+{
+  "status": "no_source_transfer_gain",
+  "selected_objective": null,
+  "candidates": {
+    "phase_grid": {
+      "passed": false,
+      "mean_gain": -0.010923833844670106,
+      "worst_gain": 0.018265922490213415,
+      "fold_gains": [
+        0.013626299812697806,
+        -0.06466372383692098,
+        0.018265922490213415
+      ],
+      "mean_auroc": 0.6804690614942812,
+      "worst_auroc": 0.5311189343339963
+    }
+  },
+  "source_fold_order": [
+    "w500_fake256",
+    "mid_fake512",
+    "small_large_fake128_1024"
+  ],
+  "baseline_aurocs": [
+    0.8561090227991991,
+    0.7052166513738716,
+    0.5128530118437828
+  ],
+  "protocol_sha256": "6b55586b0272ab9f9a7a536c0fe18cd4604771e7dd7d352bbe7a4e890db60b70",
+  "selection_scope": "only source holdouts within original training_6400",
+  "test_images_accessed": false,
+  "test_reference_labels_used": false
+}

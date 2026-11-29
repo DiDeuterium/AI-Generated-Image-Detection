@@ -1,0 +1,9 @@
+{
+  "smoke": "7607",
+  "derive_array": "7608",
+  "evaluate": "7609",
+  "derive_arms": {
+    "0": "bn_refresh",
+    "1": "late_average"
+  }
+}

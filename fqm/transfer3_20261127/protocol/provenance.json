@@ -1,0 +1,7 @@
+{
+  "parent_protocol_sha256": "510b800fee550116c16451946b678f7df37eac4d1b45d91bd7757c5fbad37ccf",
+  "roles_reused_without_resplitting": true,
+  "control_reused_without_reselection": true,
+  "review_role_previously_reported": true,
+  "test_inputs_used_for_recipe": false
+}

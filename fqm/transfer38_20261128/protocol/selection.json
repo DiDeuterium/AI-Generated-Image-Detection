@@ -1,0 +1,26 @@
+{
+  "operating_bands": {
+    "anchor": {
+      "native": 0.9964285714285717,
+      "jpeg_resize": 0.9240476190476191,
+      "resize_jpeg": 0.9684523809523807,
+      "canvas_chain": 0.8888095238095237,
+      "soft_chain": 0.9533333333333334
+    },
+    "flip_average": {
+      "native": 0.9972619047619047,
+      "jpeg_resize": 0.9198809523809521,
+      "resize_jpeg": 0.9739285714285713,
+      "canvas_chain": 0.9065476190476189,
+      "soft_chain": 0.958095238095238
+    },
+    "flip_phase_average": {
+      "native": 0.9971428571428572,
+      "jpeg_resize": 0.9197619047619047,
+      "resize_jpeg": 0.973333333333333,
+      "canvas_chain": 0.9038095238095238,
+      "soft_chain": 0.9564285714285716
+    }
+  },
+  "chosen": "flip_average"
+}

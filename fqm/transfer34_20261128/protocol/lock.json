@@ -1,0 +1,73 @@
+{
+  "plan_sha256": "5f27e534a9f41619ccb83dfbe88851ebdc5f48d363c0ef6852ce6cf790a3b401",
+  "checkpoints": {
+    "seed42": {
+      "path": "fqm/transfer16_20261127/protocol/delayed_stride/epoch-22.pt",
+      "epoch": 22,
+      "sha256": "c33fa3887357676a12889d014f41776af824a4016826b9e512a89d9aeff0c0ea",
+      "init": "feea09d01c521cd9c53a210898dacffda7d27657acffcb168b4677f209474b30",
+      "protocol_sha256": "5effbdf04bb31ba41a790296216e30be2e72f7591acf1fa2335a027926bb6b69"
+    },
+    "source_hierarchy": {
+      "arm": "source_hierarchy",
+      "epoch": 19,
+      "sha256": "17d6d88f86657255422cf5c624cb5508badb616069a6c0d4712c0b4c55d2d359",
+      "plan_sha256": "5f27e534a9f41619ccb83dfbe88851ebdc5f48d363c0ef6852ce6cf790a3b401",
+      "initial_sha256": "6307ad6895f50c71e1be1177f8afbdb0f5bb681046499b83bde71f1a8c08ff91",
+      "test_accessed": false
+    },
+    "patch_exchange": {
+      "arm": "patch_exchange",
+      "epoch": 22,
+      "sha256": "1091b7ab2df586634903e8af0ad2e1513d1f582e2c4c1f07a495465dcbf48ac4",
+      "plan_sha256": "5f27e534a9f41619ccb83dfbe88851ebdc5f48d363c0ef6852ce6cf790a3b401",
+      "initial_sha256": "feea09d01c521cd9c53a210898dacffda7d27657acffcb168b4677f209474b30",
+      "test_accessed": false
+    }
+  },
+  "thresholds": {
+    "seed42": {
+      "primary": 0.41601669788360596,
+      "native_only": 0.7153742909431458,
+      "real_80": 0.5260204076766969,
+      "real_90": 0.6649562716484071
+    },
+    "source_hierarchy": {
+      "primary": 0.411151260137558,
+      "native_only": 0.6173081398010254,
+      "real_80": 0.5971524119377137,
+      "real_90": 0.7357179522514344
+    },
+    "patch_exchange": {
+      "primary": 0.33829736709594727,
+      "native_only": 0.8150985836982727,
+      "real_80": 0.4806984961032868,
+      "real_90": 0.6860728263854982
+    }
+  },
+  "calibration_objectives": {
+    "source_hierarchy": {
+      "worst_profile_balanced_accuracy": 0.8200000000000001,
+      "mean_profile_balanced_accuracy": 0.8455,
+      "by_profile": {
+        "native": 0.94,
+        "jpeg_resize": 0.8225,
+        "resize_jpeg": 0.8200000000000001,
+        "canvas_chain": 0.825,
+        "soft_chain": 0.8200000000000001
+      }
+    },
+    "patch_exchange": {
+      "worst_profile_balanced_accuracy": 0.8400000000000001,
+      "mean_profile_balanced_accuracy": 0.8720000000000001,
+      "by_profile": {
+        "native": 0.9475,
+        "jpeg_resize": 0.8425,
+        "resize_jpeg": 0.8425,
+        "canvas_chain": 0.8400000000000001,
+        "soft_chain": 0.8875
+      }
+    }
+  },
+  "test_accessed": false
+}

@@ -1,0 +1,4 @@
+/weights/*.pt
+/weights/*.partial
+/protocol/full/*.pt
+/protocol/smoke/

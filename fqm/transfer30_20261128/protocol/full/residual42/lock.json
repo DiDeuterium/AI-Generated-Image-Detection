@@ -1,0 +1,8 @@
+{
+  "arm": "residual42",
+  "epoch": 22,
+  "sha256": "4fb6514ce25e9449825db87bd2105209b24b15126220c155879efb3caa7a339c",
+  "plan_sha256": "39a1d53bbac70af2df0a4015912fb3c9c727ece101b657c33a50ee5fc23e6da1",
+  "initial_sha256": "feea09d01c521cd9c53a210898dacffda7d27657acffcb168b4677f209474b30",
+  "test_accessed": false
+}

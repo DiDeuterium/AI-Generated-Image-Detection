@@ -1,0 +1,23 @@
+{
+  "epoch": 22,
+  "checkpoint_sha256": "c907e67d7a2fcf75f5a4c1999023681b6a062f424374db17afc68c3261168913",
+  "plan_sha256": "70e18ee6f52540b85abb2a506331f93af1c1dfda7c1a02f978201965333db52c",
+  "thresholds": {
+    "primary": 0.392103910446167,
+    "native_only": 0.6020514369010925,
+    "real_80": 0.502711594104767,
+    "real_90": 0.6899229884147645
+  },
+  "calibration_objective": {
+    "worst_profile_balanced_accuracy": 0.835,
+    "mean_profile_balanced_accuracy": 0.883,
+    "by_profile": {
+      "native": 0.985,
+      "jpeg_resize": 0.865,
+      "resize_jpeg": 0.8374999999999999,
+      "canvas_chain": 0.835,
+      "soft_chain": 0.8925000000000001
+    }
+  },
+  "test_accessed": false
+}

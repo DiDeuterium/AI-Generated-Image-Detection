@@ -1,0 +1,100 @@
+{
+  "seed": 42,
+  "epochs": 24,
+  "batch_images": 32,
+  "patches_per_image": 4,
+  "patch_side": 128,
+  "updates_per_epoch": 200,
+  "lr": 0.001,
+  "min_lr": 3e-05,
+  "weight_decay": 0.02,
+  "amp": false,
+  "inference": {
+    "profile": "native",
+    "patches": "fixed 3x3 grid of 128px raw RGB patches",
+    "aggregation": "NativeTextureBase mean/learned-attention feature pool",
+    "tta": false,
+    "ensemble": false
+  },
+  "additional_operating_points": [
+    0.8,
+    0.9
+  ],
+  "augmentation": {
+    "mixture": {
+      "light": 0.2,
+      "jpeg_resize": 0.5,
+      "resize_jpeg": 0.3
+    },
+    "scale_uniform": [
+      0.55,
+      1.25
+    ],
+    "quality_uniform_integer": [
+      65,
+      95
+    ],
+    "subsampling": [
+      0,
+      2
+    ],
+    "kernels": [
+      "bilinear",
+      "bicubic",
+      "lanczos"
+    ],
+    "parameters_exactly_paired_across_labels": true
+  },
+  "sharpness_match": {
+    "range": [
+      0.012714356184005737,
+      0.07803704589605333
+    ],
+    "distribution": "log uniform, exact paired target across labels",
+    "source": "only 6400 training images, pooled class-balanced raw sharpness",
+    "blur_radius": 1.5,
+    "max_gain": 6.0,
+    "solver_steps": 9,
+    "preserve_light_branch": true
+  },
+  "stress_profiles": {
+    "jpeg_resize": {
+      "branch": "jpeg_resize",
+      "side": 374,
+      "kernel": 1,
+      "quality": 81,
+      "subsampling": 2
+    },
+    "resize_jpeg": {
+      "branch": "resize_jpeg",
+      "side": 579,
+      "kernel": 0,
+      "quality": 89,
+      "subsampling": 0
+    },
+    "canvas_chain": {
+      "branch": "canvas_chain",
+      "side": 421,
+      "kernel": 1,
+      "quality": 86,
+      "subsampling": 2
+    },
+    "soft_chain": {
+      "branch": "soft_chain",
+      "side": 457,
+      "kernel": 2,
+      "quality": 83,
+      "subsampling": 0
+    }
+  },
+  "selection": "maximize worst AUROC of five profiles plus native sharp-reversal diagnostic; tie native AUROC then earlier epoch",
+  "calibration": "primary maximizes worst-profile balanced accuracy on calibration only, ties mean accuracy, nearest .5 then larger threshold",
+  "auxiliary_calibration": "native_only; real_80 and real_90 use maximum per-profile real quantile threshold",
+  "data_sha256": "efc3b0000dcc265e96662b029356e9a2ed4ae67599e70d3d0b2319fd1a4027f5",
+  "preflight_sha256": "2efcf3d1d7e980ff53fdb041a75de1d8e2e31b2a2a2cc7fc11cd141be1fb2b2a",
+  "code_sha256": {
+    "experiment.py": "00951190879ab693e0e7cdc96b4ad97c74368448a745f5eb1028270c84dc854d",
+    "model.py": "af793774a2128d2041213ab9054c254781f8d752d98c90810403863b63b32564"
+  },
+  "parent_protocol_sha256": "5701700746743dd15e81606443fad84034b629294b1c1cfae32206174865c746"
+}

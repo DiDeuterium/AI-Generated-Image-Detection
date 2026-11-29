@@ -1,0 +1,136 @@
+{
+  "seed": 42,
+  "epochs": 24,
+  "batch_images": 32,
+  "patches_per_image": 4,
+  "patch_side": 128,
+  "updates_per_epoch": 200,
+  "lr": 0.001,
+  "min_lr": 3e-05,
+  "weight_decay": 0.02,
+  "amp": false,
+  "inference": {
+    "profile": "native",
+    "patches": "fixed 3x3 grid of 128px raw RGB patches",
+    "aggregation": "NativeTextureBase mean/learned-attention feature pool",
+    "tta": false,
+    "ensemble": false
+  },
+  "additional_operating_points": [
+    0.8,
+    0.9
+  ],
+  "stress_profiles": {
+    "jpeg_resize": {
+      "branch": "jpeg_resize",
+      "side": 374,
+      "kernel": 1,
+      "quality": 81,
+      "subsampling": 2
+    },
+    "resize_jpeg": {
+      "branch": "resize_jpeg",
+      "side": 579,
+      "kernel": 0,
+      "quality": 89,
+      "subsampling": 0
+    },
+    "canvas_chain": {
+      "branch": "canvas_chain",
+      "side": 421,
+      "kernel": 1,
+      "quality": 86,
+      "subsampling": 2
+    },
+    "soft_chain": {
+      "branch": "soft_chain",
+      "side": 457,
+      "kernel": 2,
+      "quality": 83,
+      "subsampling": 0
+    }
+  },
+  "selection": "maximize worst AUROC of five profiles plus native sharp-reversal diagnostic; tie native AUROC then earlier epoch",
+  "calibration": "primary maximizes worst-profile balanced accuracy on calibration only, ties mean accuracy, nearest .5 then larger threshold",
+  "auxiliary_calibration": "native_only; real_80 and real_90 use maximum per-profile real quantile threshold",
+  "augmentation": {
+    "mixture": {
+      "light": 0.2,
+      "jpeg_resize": 0.5,
+      "resize_jpeg": 0.3
+    },
+    "scale_uniform": [
+      0.55,
+      1.25
+    ],
+    "quality_uniform_integer": [
+      65,
+      95
+    ],
+    "subsampling": [
+      0,
+      2
+    ],
+    "kernels": [
+      "bilinear",
+      "bicubic",
+      "lanczos"
+    ],
+    "parameters_exactly_paired_across_labels": true
+  },
+  "source_probe": {
+    "candidates": [
+      "phase_grid"
+    ],
+    "epochs_per_fold": 6,
+    "updates_per_epoch": 100,
+    "pairs_per_epoch": 1600,
+    "checkpoint_selection": "fixed last epoch; no heldout epoch search",
+    "selection_metric": "native AUROC in fixed training-only holdouts",
+    "gate": {
+      "max_fold_auc_drop": 0.05,
+      "mean_gain_option": 0.02,
+      "worst_drop_allowance": 0.01,
+      "worst_gain_option": 0.02,
+      "mean_drop_allowance": 0.005
+    },
+    "gate_logic": "(mean gain >=.02 and worst drop <=.01) OR (worst gain >=.02 and mean drop <=.005), with every fold drop <=.05",
+    "no_gate_pass": "skip full training and skip all new test evaluation",
+    "objectives": [
+      "cross_entropy",
+      "phase_grid"
+    ]
+  },
+  "initial_parameter_sha256": "fdf6fb00b7438f5651cb3109d7cddaaa7a717c0cb9f7d4ae976a1bea365326ed",
+  "data_sha256": "efc3b0000dcc265e96662b029356e9a2ed4ae67599e70d3d0b2319fd1a4027f5",
+  "source_folds_sha256": "6dca301ec6fa3075c3cdd10a0aeecd34bbb029d8d1287f022f03114598ef1aa8",
+  "code_sha256": {
+    "experiment.py": "82294f9c017f2170b5ae85af93134467d9e873ac5b816667175d2587edae2cb0",
+    "model.py": "da18244022eb16a901e22611c7ba4a95d63465f245c86ee439edbda874572929",
+    "source_probe.py": "29fdc1cef81d0349392faba625b7c634e44f5b7dc2aeb4ba1411c45044da8cf2",
+    "grid_statistics.py": "b38b324b5f9de3cea24f18a50a1c45720521f8481eca64ccb673c35439cfbd87",
+    "audit_features.py": "0411ec9a3c607996b646f8ade226509f5887f2cfe95c1c206f36f32745d449a1",
+    "job.sbatch": "57c8d5a43c2f5dc2a93600cde442c54ddfdadd78e58c4c1468a2d4ac98bccd3e"
+  },
+  "parent_protocol_sha256": "510b800fee550116c16451946b678f7df37eac4d1b45d91bd7757c5fbad37ccf",
+  "parent_model_sha256": "af793774a2128d2041213ab9054c254781f8d752d98c90810403863b63b32564",
+  "control_reuse": "round 2 locked history_control checkpoint, threshold and inference",
+  "data_checks_sha256": "4a86268e46405a3318f9d9c73c26546f9c904b2f042c7aa6a36606117372a616",
+  "round4_protocol_sha256": "39a8c7321de0358cb4c78ead9a87485d290a113cd46d412c6194fdb9568547c9",
+  "objective": {
+    "grid_periods": [
+      2,
+      8
+    ],
+    "gradient_energy_floor": 0.00392156862745098,
+    "projection": "12 -> 16 -> 248, zero final initialization, add to pooled CNN features",
+    "source_diagnostic_profiles": [
+      "jpeg_resize",
+      "resize_jpeg"
+    ]
+  },
+  "training_audit_sha256": {
+    "feature_audit.json": "76b63baa5744b70697914ed1eccfcef8c1844d12049307555d3a92d94d072ca5",
+    "spectral_audit.json": "eca1876bf3726d7f6b6e288c759f39eaf73316378a2a95546225a367c00d2fc9"
+  }
+}

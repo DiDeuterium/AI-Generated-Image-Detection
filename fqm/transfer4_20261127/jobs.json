@@ -1,0 +1,18 @@
+{
+  "submitted_at": "2026-11-27T17:17:03.711206+08:00",
+  "job_name": "test",
+  "partitions": [
+    "fnlp-3090",
+    "fnlp-a800"
+  ],
+  "environment": "CV",
+  "probe_array_job": "7522",
+  "probe_tasks": {
+    "7522_0": "batch",
+    "7522_1": "group1",
+    "7522_2": "group8"
+  },
+  "conditional_full_training_job": "7523",
+  "conditional_evaluation_job": "7524",
+  "control_reused_from_job": "7512_0"
+}

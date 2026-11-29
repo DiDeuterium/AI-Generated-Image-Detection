@@ -1,0 +1,8 @@
+{
+  "arm": "multisize",
+  "epoch": 24,
+  "sha256": "da20db7bdec9a3b3a08038c19fada88536ed7e6f203a95dfa5388ca8bb676eda",
+  "plan_sha256": "82c37781144c4585e3d7bc272d8ce24b61e12b1cc66b592881b69857c5955891",
+  "initial_sha256": "feea09d01c521cd9c53a210898dacffda7d27657acffcb168b4677f209474b30",
+  "test_accessed": false
+}

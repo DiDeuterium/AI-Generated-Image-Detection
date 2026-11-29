@@ -1,0 +1,28 @@
+{
+  "GPU_smoke": "PASS",
+  "device": "NVIDIA GeForce RTX 3090",
+  "batch_shape": [
+    32,
+    4,
+    3,
+    128,
+    128
+  ],
+  "models": [
+    {
+      "normalization": "batch",
+      "loss": 0.6944929361343384,
+      "GPU_update_and_checkpoint": "PASS"
+    },
+    {
+      "normalization": "group1",
+      "loss": 0.7113421559333801,
+      "GPU_update_and_checkpoint": "PASS"
+    },
+    {
+      "normalization": "group8",
+      "loss": 0.6949706077575684,
+      "GPU_update_and_checkpoint": "PASS"
+    }
+  ]
+}

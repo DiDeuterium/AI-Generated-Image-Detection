@@ -1,0 +1,200 @@
+{
+  "seed": 42,
+  "epochs": 24,
+  "batch_images": 32,
+  "patches_per_image": 4,
+  "patch_side": 128,
+  "updates_per_epoch": 200,
+  "lr": 0.001,
+  "min_lr": 3e-05,
+  "weight_decay": 0.02,
+  "amp": false,
+  "inference": {
+    "profile": "native",
+    "patches": "fixed 3x3 grid of 128px raw RGB patches",
+    "aggregation": "NativeTextureBase mean/learned-attention feature pool",
+    "tta": false,
+    "ensemble": false
+  },
+  "additional_operating_points": [
+    0.8,
+    0.9
+  ],
+  "stress_profiles": {
+    "jpeg_resize": {
+      "branch": "jpeg_resize",
+      "side": 374,
+      "kernel": 1,
+      "quality": 81,
+      "subsampling": 2
+    },
+    "resize_jpeg": {
+      "branch": "resize_jpeg",
+      "side": 579,
+      "kernel": 0,
+      "quality": 89,
+      "subsampling": 0
+    },
+    "canvas_chain": {
+      "branch": "canvas_chain",
+      "side": 421,
+      "kernel": 1,
+      "quality": 86,
+      "subsampling": 2
+    },
+    "soft_chain": {
+      "branch": "soft_chain",
+      "side": 457,
+      "kernel": 2,
+      "quality": 83,
+      "subsampling": 0
+    }
+  },
+  "selection": "maximize worst AUROC of five profiles plus native sharp-reversal diagnostic; tie native AUROC then earlier epoch",
+  "calibration": "primary maximizes worst-profile balanced accuracy on calibration only, ties mean accuracy, nearest .5 then larger threshold",
+  "auxiliary_calibration": "native_only; real_80 and real_90 use maximum per-profile real quantile threshold",
+  "augmentation": {
+    "mixture": {
+      "light": 0.2,
+      "jpeg_resize": 0.5,
+      "resize_jpeg": 0.3
+    },
+    "scale_uniform": [
+      0.55,
+      1.25
+    ],
+    "quality_uniform_integer": [
+      65,
+      95
+    ],
+    "subsampling": [
+      0,
+      2
+    ],
+    "kernels": [
+      "bilinear",
+      "bicubic",
+      "lanczos"
+    ],
+    "parameters_exactly_paired_across_labels": true
+  },
+  "initial_parameter_sha256": "fdf6fb00b7438f5651cb3109d7cddaaa7a717c0cb9f7d4ae976a1bea365326ed",
+  "data_sha256": "efc3b0000dcc265e96662b029356e9a2ed4ae67599e70d3d0b2319fd1a4027f5",
+  "code_sha256": {
+    "experiment.py": "7472108780d451ca9044741871634b5622acbb6cf472fee30efac68ff72986ed",
+    "model.py": "25009b116d96746a920f452e289f2b912b1651a369ac0cca2057d9c45e371bc3",
+    "grid_statistics.py": "66f3ab80b014d22706af9c6b311894d7fd509331dff1dca4b918ce6f7c71e346",
+    "texture_statistics.py": "415ed43926bf1d9ae687b8ec629ed80b1d2b26b2e568cefd5aa0ebb82e285137",
+    "average_weights.py": "4bdc6f46b5551a48a92cc716bfbfc4d65da02a6974f3afc150bef0622bce5e14",
+    "job.sbatch": "77849f0bafeb9ab6a4cdf927a06817cb7f34ad08a67704b2031ab20b9b79b114"
+  },
+  "parent_protocol_sha256": "510b800fee550116c16451946b678f7df37eac4d1b45d91bd7757c5fbad37ccf",
+  "parent_model_sha256": "af793774a2128d2041213ab9054c254781f8d752d98c90810403863b63b32564",
+  "control_reuse": "round 16 locked delayed-stride model and thresholds",
+  "data_checks_sha256": "4a86268e46405a3318f9d9c73c26546f9c904b2f042c7aa6a36606117372a616",
+  "round4_protocol_sha256": "39a8c7321de0358cb4c78ead9a87485d290a113cd46d412c6194fdb9568547c9",
+  "objective": {
+    "grid_periods": [
+      2,
+      8
+    ],
+    "gradient_energy_floor": 0.00392156862745098,
+    "projection": "12 -> 16 -> 248, zero final initialization, add to pooled CNN features",
+    "local_evidence": {
+      "patch_head": "LayerNorm -> linear on CNN embedding and six local grid statistics",
+      "pool": "temperature 0.5 log-mean-exp of centered patch margins",
+      "max_absolute_fake_logit_correction": 1.0,
+      "initial_gain": 0.0
+    }
+  },
+  "training_audit_sha256": {
+    "feature_audit.json": "76b63baa5744b70697914ed1eccfcef8c1844d12049307555d3a92d94d072ca5",
+    "spectral_audit.json": "eca1876bf3726d7f6b6e288c759f39eaf73316378a2a95546225a367c00d2fc9"
+  },
+  "candidate": "patch_evidence",
+  "launch_policy": "same-seed weight averaging and training-only BN refresh without gradients",
+  "previous_protocol_sha256": "5effbdf04bb31ba41a790296216e30be2e72f7591acf1fa2335a027926bb6b69",
+  "source_diagnostics_sha256": "8d7008dbae53a9d17875e768403608a022eb3dfc43a23eff42757494704a751c",
+  "detail_family": "chroma",
+  "detail_audit_mean_auroc_gains": {
+    "chroma": 0.0742866213151927,
+    "shape": 0.01575776643990929,
+    "chroma_shape": 0.052366496598639456
+  },
+  "detail_audit_sha256": "4e055ccce0fa2fbbfc18cd088b4dce1714567bb5e446a64460af59caafb29e8f",
+  "operating_band": {
+    "real_recall_range": [
+      0.75,
+      0.85
+    ],
+    "points": 21,
+    "role": "diagnostic"
+  },
+  "training_arms": {
+    "history_control": {
+      "initial_parameter_sha256": "fdf6fb00b7438f5651cb3109d7cddaaa7a717c0cb9f7d4ae976a1bea365326ed",
+      "initial_weights_sha256": "feea09d01c521cd9c53a210898dacffda7d27657acffcb168b4677f209474b30",
+      "parameters": 225816,
+      "backbone": "delayed_stride",
+      "seed": 42
+    },
+    "bn_refresh": {
+      "initial_parameter_sha256": "fdf6fb00b7438f5651cb3109d7cddaaa7a717c0cb9f7d4ae976a1bea365326ed",
+      "initial_weights_sha256": "feea09d01c521cd9c53a210898dacffda7d27657acffcb168b4677f209474b30",
+      "parameters": 225816,
+      "backbone": "delayed_stride",
+      "seed": 42,
+      "sources": [
+        {
+          "path": "delayed_stride/epoch-22.pt",
+          "epoch": 22,
+          "sha256": "c33fa3887357676a12889d014f41776af824a4016826b9e512a89d9aeff0c0ea"
+        }
+      ]
+    },
+    "late_average": {
+      "initial_parameter_sha256": "fdf6fb00b7438f5651cb3109d7cddaaa7a717c0cb9f7d4ae976a1bea365326ed",
+      "initial_weights_sha256": "feea09d01c521cd9c53a210898dacffda7d27657acffcb168b4677f209474b30",
+      "parameters": 225816,
+      "backbone": "delayed_stride",
+      "seed": 42,
+      "sources": [
+        {
+          "path": "delayed_stride/epoch-19.pt",
+          "epoch": 19,
+          "sha256": "1d1cdf82ea03c184b5a81cacb9e5484d791e2c0e1fcd924b6546d32ff4a4261f"
+        },
+        {
+          "path": "delayed_stride/epoch-20.pt",
+          "epoch": 20,
+          "sha256": "0d313a4b988e37128b226f0b280ef6804056a17e41433c0ae6f529a526476124"
+        },
+        {
+          "path": "delayed_stride/epoch-21.pt",
+          "epoch": 21,
+          "sha256": "cde13788ebda25b1184deb303311c891fb65145d64adc32d5a48272949ddf5a1"
+        },
+        {
+          "path": "delayed_stride/epoch-22.pt",
+          "epoch": 22,
+          "sha256": "c33fa3887357676a12889d014f41776af824a4016826b9e512a89d9aeff0c0ea"
+        },
+        {
+          "path": "delayed_stride/epoch-23.pt",
+          "epoch": 23,
+          "sha256": "866378ebe4f20e39c62a212fb273c815d09d83603ec8bcc1704777f079c6a126"
+        },
+        {
+          "path": "delayed_stride/epoch-24.pt",
+          "epoch": 24,
+          "sha256": "50e02ba358cc6c82dc234f8e35c73c0b2a00adc02fea070bf3a753267bd93cc1"
+        }
+      ]
+    }
+  },
+  "bn_refresh": {
+    "augmentation_epoch": 24,
+    "training_images": 6400,
+    "statistics": "cumulative mean of batch moments; all other layers eval"
+  }
+}

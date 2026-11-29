@@ -1,0 +1,104 @@
+{
+  "sharpness": {
+    "w500_fake256": {
+      "auroc": 0.35229115804430666,
+      "fake_native_256 vs real_w500": 0.35229115804430666
+    },
+    "mid_fake512": {
+      "auroc": 0.40852183253149493,
+      "fake_native_512 vs real_mid": 0.40852183253149493
+    },
+    "small_large_fake128_1024": {
+      "auroc": 0.4835267377077403,
+      "fake_native_1024 vs real_large": 0.45277777777777783,
+      "fake_native_128 vs real_large": 1.0,
+      "fake_native_1024 vs real_small": 0.07941122084928645,
+      "fake_native_128 vs real_small": 0.8471961266078913
+    }
+  },
+  "sampling": {
+    "w500_fake256": {
+      "auroc": 0.9488249047342247,
+      "fake_native_256 vs real_w500": 0.9488249047342247
+    },
+    "mid_fake512": {
+      "auroc": 0.8103583628856263,
+      "fake_native_512 vs real_mid": 0.8103583628856263
+    },
+    "small_large_fake128_1024": {
+      "auroc": 0.8009747979670708,
+      "fake_native_1024 vs real_large": 0.6338141025641026,
+      "fake_native_128 vs real_large": 0.7153699153699155,
+      "fake_native_1024 vs real_small": 0.7873248781761226,
+      "fake_native_128 vs real_small": 0.8410369439781203
+    }
+  },
+  "color": {
+    "w500_fake256": {
+      "auroc": 0.5275189562746239,
+      "fake_native_256 vs real_w500": 0.5275189562746239
+    },
+    "mid_fake512": {
+      "auroc": 0.5041309920890784,
+      "fake_native_512 vs real_mid": 0.5041309920890784
+    },
+    "small_large_fake128_1024": {
+      "auroc": 0.6053378110334057,
+      "fake_native_1024 vs real_large": 0.5485576923076924,
+      "fake_native_128 vs real_large": 0.5821457821457822,
+      "fake_native_1024 vs real_small": 0.5968826139923425,
+      "fake_native_128 vs real_small": 0.6222497693085929
+    }
+  },
+  "all": {
+    "w500_fake256": {
+      "auroc": 0.8741127688432474,
+      "fake_native_256 vs real_w500": 0.8741127688432474
+    },
+    "mid_fake512": {
+      "auroc": 0.8438639209899812,
+      "fake_native_512 vs real_mid": 0.8438639209899812
+    },
+    "small_large_fake128_1024": {
+      "auroc": 0.7964700686874533,
+      "fake_native_1024 vs real_large": 0.5238247863247862,
+      "fake_native_128 vs real_large": 0.69003549003549,
+      "fake_native_1024 vs real_small": 0.7406239122868082,
+      "fake_native_128 vs real_small": 0.8927590692296576
+    }
+  },
+  "color_sampling": {
+    "w500_fake256": {
+      "auroc": 0.9434331847833108,
+      "fake_native_256 vs real_w500": 0.9434331847833108
+    },
+    "mid_fake512": {
+      "auroc": 0.8183107454617597,
+      "fake_native_512 vs real_mid": 0.8183107454617597
+    },
+    "small_large_fake128_1024": {
+      "auroc": 0.7564701684876036,
+      "fake_native_1024 vs real_large": 0.5854700854700855,
+      "fake_native_128 vs real_large": 0.8387114387114387,
+      "fake_native_1024 vs real_small": 0.6434421771667247,
+      "fake_native_128 vs real_small": 0.8814190578896461
+    }
+  },
+  "sharpness_color": {
+    "w500_fake256": {
+      "auroc": 0.47693857779500093,
+      "fake_native_256 vs real_w500": 0.47693857779500093
+    },
+    "mid_fake512": {
+      "auroc": 0.4493811067850411,
+      "fake_native_512 vs real_mid": 0.4493811067850411
+    },
+    "small_large_fake128_1024": {
+      "auroc": 0.5396780447154572,
+      "fake_native_1024 vs real_large": 0.541826923076923,
+      "fake_native_128 vs real_large": 1.0,
+      "fake_native_1024 vs real_small": 0.1665995910198399,
+      "fake_native_128 vs real_small": 0.873917418035065
+    }
+  }
+}

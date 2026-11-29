@@ -1,0 +1,38 @@
+{
+  "n": 2816,
+  "accuracy": 0.7379261363636364,
+  "real_recall": 0.8904615384615384,
+  "fake_recall": 0.5298068849706129,
+  "auroc": 0.735107149777175,
+  "threshold": 0.5,
+  "predicted_fake": 809,
+  "balanced_accuracy": 0.7101342117160756,
+  "normalization": "group1",
+  "fold": "w500_fake256",
+  "fit_n": 3584,
+  "heldout_n": 2816,
+  "initial_parameter_sha256": "fdf6fb00b7438f5651cb3109d7cddaaa7a717c0cb9f7d4ae976a1bea365326ed",
+  "protocol_sha256": "39a8c7321de0358cb4c78ead9a87485d290a113cd46d412c6194fdb9568547c9",
+  "source_folds_sha256": "6dca301ec6fa3075c3cdd10a0aeecd34bbb029d8d1287f022f03114598ef1aa8",
+  "updates": 600,
+  "roc_diagnostics": {
+    "0.8": {
+      "n": 2816,
+      "accuracy": 0.7194602272727273,
+      "real_recall": 0.8,
+      "fake_recall": 0.6095717884130982,
+      "auroc": 0.735107149777175,
+      "threshold": 0.3579524159431458,
+      "predicted_fake": 1051
+    },
+    "0.9": {
+      "n": 2816,
+      "accuracy": 0.7400568181818182,
+      "real_recall": 0.9003076923076923,
+      "fake_recall": 0.5214105793450882,
+      "auroc": 0.735107149777175,
+      "threshold": 0.520209312438965,
+      "predicted_fake": 783
+    }
+  }
+}

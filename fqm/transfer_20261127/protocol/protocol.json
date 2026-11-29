@@ -1,0 +1,78 @@
+{
+  "seed": 42,
+  "epochs": 24,
+  "batch_images": 32,
+  "patches_per_image": 4,
+  "patch_side": 128,
+  "updates_per_epoch": 200,
+  "lr": 0.001,
+  "min_lr": 3e-05,
+  "weight_decay": 0.02,
+  "amp": false,
+  "augmentation": {
+    "mixture": {
+      "light": 0.2,
+      "jpeg_resize": 0.5,
+      "resize_jpeg": 0.3
+    },
+    "scale_uniform": [
+      0.55,
+      1.25
+    ],
+    "quality_uniform_integer": [
+      65,
+      95
+    ],
+    "subsampling": [
+      0,
+      2
+    ],
+    "kernels": [
+      "bilinear",
+      "bicubic",
+      "lanczos"
+    ],
+    "parameters_exactly_paired_across_labels": true
+  },
+  "selection": "maximize minimum AUROC over native, both order stresses, and native sharp-reversal subset; tie native AUROC, then earlier epoch",
+  "stress_profiles": {
+    "jpeg_resize": {
+      "branch": "jpeg_resize",
+      "side": 374,
+      "kernel": 1,
+      "quality": 81,
+      "subsampling": 2
+    },
+    "resize_jpeg": {
+      "branch": "resize_jpeg",
+      "side": 579,
+      "kernel": 0,
+      "quality": 89,
+      "subsampling": 0
+    }
+  },
+  "calibration": "native calibration only; maximize balanced accuracy; ties nearest 0.5 then larger threshold",
+  "additional_operating_points": [
+    0.8,
+    0.9
+  ],
+  "inference": {
+    "profile": "native",
+    "patches": "fixed 3x3 grid of 128px raw RGB patches",
+    "aggregation": "NativeTextureBase mean/learned-attention feature pool",
+    "tta": false,
+    "ensemble": false
+  },
+  "data_sha256": "efc3b0000dcc265e96662b029356e9a2ed4ae67599e70d3d0b2319fd1a4027f5",
+  "preflight_sha256": "e7f5342a9447c143f789e9a507ecd0dd36a5f106497519e3af456eb650a55d04",
+  "architecture_reference_sha256": {
+    "fqm/native_texture_base.py": "06bb7526c44421e6c62d3b9c2786932fb089a5367d551c5b73e0e92f79df30df",
+    "lqy/source_holdout.py": "223477195a4b3bccb42eebbdd4ac835a695eb621b0e31900fd2f48b0cbc387e8",
+    "lqy/canonical_augmentation.py": "392f0efd74b4c66a701cc60a539775f1f1e18fe0ad8acaeef9f10c7f30def9f9",
+    "lqy/codec_scale.py": "f43defe7babe002622ce12dd10b92314bf27a1f0aa8f4bef51478953584cb223"
+  },
+  "code_sha256": {
+    "experiment.py": "6fe07bcb7ea2298e63428e5bd50d323de8ace3bf7589249d3ac4c23924490e96",
+    "model.py": "af793774a2128d2041213ab9054c254781f8d752d98c90810403863b63b32564"
+  }
+}

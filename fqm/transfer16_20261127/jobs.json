@@ -1,0 +1,10 @@
+{
+  "smoke": "7581",
+  "train_array": "7582",
+  "evaluate": "7583",
+  "train_arms": {
+    "0": "delayed_stride",
+    "1": "convnext_blocks",
+    "2": "mid_readout"
+  }
+}

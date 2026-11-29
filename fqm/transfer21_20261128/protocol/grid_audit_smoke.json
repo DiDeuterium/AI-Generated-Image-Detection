@@ -1,0 +1,71 @@
+{
+  "checkpoint_sha256": "c33fa3887357676a12889d014f41776af824a4016826b9e512a89d9aeff0c0ea",
+  "threshold_source": "original 9-crop lock; same threshold is descriptive",
+  "test_accessed": false,
+  "roles": {
+    "select": {
+      "9": {
+        "native": {
+          "n": 2,
+          "accuracy": 1.0,
+          "real_recall": 1.0,
+          "fake_recall": 1.0,
+          "auroc": 1.0,
+          "threshold": 0.4146749973297119,
+          "predicted_fake": 1,
+          "operating_band_fake_recall": 1.0,
+          "fake_recall_at_real_80": 1.0,
+          "seconds": 0.8004927928559482,
+          "peak_cuda_bytes": 151446016
+        }
+      },
+      "16": {
+        "native": {
+          "n": 2,
+          "accuracy": 1.0,
+          "real_recall": 1.0,
+          "fake_recall": 1.0,
+          "auroc": 1.0,
+          "threshold": 0.4146749973297119,
+          "predicted_fake": 1,
+          "operating_band_fake_recall": 1.0,
+          "fake_recall_at_real_80": 1.0,
+          "seconds": 0.3360037880484015,
+          "peak_cuda_bytes": 265532416
+        }
+      }
+    },
+    "review": {
+      "9": {
+        "native": {
+          "n": 2,
+          "accuracy": 1.0,
+          "real_recall": 1.0,
+          "fake_recall": 1.0,
+          "auroc": 1.0,
+          "threshold": 0.4146749973297119,
+          "predicted_fake": 1,
+          "operating_band_fake_recall": 1.0,
+          "fake_recall_at_real_80": 1.0,
+          "seconds": 0.2560024210251868,
+          "peak_cuda_bytes": 159965696
+        }
+      },
+      "16": {
+        "native": {
+          "n": 2,
+          "accuracy": 1.0,
+          "real_recall": 1.0,
+          "fake_recall": 1.0,
+          "auroc": 1.0,
+          "threshold": 0.4146749973297119,
+          "predicted_fake": 1,
+          "operating_band_fake_recall": 1.0,
+          "fake_recall_at_real_80": 1.0,
+          "seconds": 0.25913878506980836,
+          "peak_cuda_bytes": 265532416
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "locks": {
+    "history_control": {
+      "arm": "history_control",
+      "epoch": 24,
+      "checkpoint": "history_control/epoch-24.pt",
+      "checkpoint_sha256": "a8f115ce326f8cbbb7eab98d7cacca2117a9978d6c1670fe9df526fba270feae",
+      "thresholds": {
+        "primary": 0.35682833194732666,
+        "native_only": 0.5655465126037598,
+        "real_80": 0.5551191568374635,
+        "real_90": 0.6757702827453614
+      },
+      "inference": {
+        "profile": "native",
+        "patches": "fixed 3x3 grid of 128px raw RGB patches",
+        "aggregation": "NativeTextureBase mean/learned-attention feature pool",
+        "tta": false,
+        "ensemble": false
+      },
+      "protocol_sha256": "510b800fee550116c16451946b678f7df37eac4d1b45d91bd7757c5fbad37ccf",
+      "initial_weights_sha256": "68aac46a5032baefc0bc703631dad95d29e22e1298936e09331071de04ee0918",
+      "selected_on": "select_only",
+      "calibrated_on": "calibrate_only",
+      "calibration_objective": {
+        "worst_profile_balanced_accuracy": 0.8025,
+        "mean_profile_balanced_accuracy": 0.8445,
+        "by_profile": {
+          "native": 0.9299999999999999,
+          "jpeg_resize": 0.835,
+          "resize_jpeg": 0.8025,
+          "canvas_chain": 0.8025,
+          "soft_chain": 0.8525
+        }
+      },
+      "test_accessed": false,
+      "lock_created_utc": "2026-11-27T08:08:00Z"
+    },
+    "sharpness_match": {
+      "arm": "sharpness_match",
+      "epoch": 19,
+      "checkpoint": "sharpness_match/epoch-19.pt",
+      "checkpoint_sha256": "3c275d068b09919673b30c45737286cbc460f3adc95933ea290b1436614d86ae",
+      "thresholds": {
+        "primary": 0.43667879700660706,
+        "native_only": 0.5418775081634521,
+        "real_80": 0.7207372188568116,
+        "real_90": 0.7986503243446351
+      },
+      "inference": {
+        "profile": "native",
+        "patches": "fixed 3x3 grid of 128px raw RGB patches",
+        "aggregation": "NativeTextureBase mean/learned-attention feature pool",
+        "tta": false,
+        "ensemble": false
+      },
+      "protocol_sha256": "510b800fee550116c16451946b678f7df37eac4d1b45d91bd7757c5fbad37ccf",
+      "initial_weights_sha256": "68aac46a5032baefc0bc703631dad95d29e22e1298936e09331071de04ee0918",
+      "selected_on": "select_only",
+      "calibrated_on": "calibrate_only",
+      "calibration_objective": {
+        "worst_profile_balanced_accuracy": 0.6575,
+        "mean_profile_balanced_accuracy": 0.7425,
+        "by_profile": {
+          "native": 0.885,
+          "jpeg_resize": 0.77,
+          "resize_jpeg": 0.6725,
+          "canvas_chain": 0.6575,
+          "soft_chain": 0.7275
+        }
+      },
+      "test_accessed": false,
+      "lock_created_utc": "2026-11-27T08:19:21Z"
+    }
+  },
+  "selection_after_test_forbidden": true
+}

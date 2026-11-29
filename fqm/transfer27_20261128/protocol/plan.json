@@ -1,0 +1,216 @@
+{
+  "members": {
+    "delayed42": {
+      "arm": "delayed_stride",
+      "model_args": {
+        "normalization": "batch",
+        "objective": "patch_evidence",
+        "detail_family": "chroma",
+        "backbone": "delayed_stride"
+      },
+      "epoch": 22,
+      "training_protocol_sha256": "5effbdf04bb31ba41a790296216e30be2e72f7591acf1fa2335a027926bb6b69",
+      "initial_weights_sha256": "feea09d01c521cd9c53a210898dacffda7d27657acffcb168b4677f209474b30",
+      "checkpoint": "fqm/transfer16_20261127/protocol/delayed_stride/epoch-22.pt",
+      "checkpoint_sha256": "c33fa3887357676a12889d014f41776af824a4016826b9e512a89d9aeff0c0ea",
+      "model": "fqm/transfer16_20261127/model.py",
+      "model_sha256": "b1fb8afe53f09004fbdbe9de5d99e1ddb8499b90b46f805c0245d084f34340a1",
+      "source_lock_sha256": "58d55f231799180f74a517b9a650addfecd7106df138db7e4ac3ad81d785e7c6"
+    },
+    "mid_readout": {
+      "arm": "mid_readout",
+      "model_args": {
+        "normalization": "batch",
+        "objective": "patch_evidence",
+        "detail_family": "chroma",
+        "backbone": "mid_readout"
+      },
+      "epoch": 22,
+      "training_protocol_sha256": "5effbdf04bb31ba41a790296216e30be2e72f7591acf1fa2335a027926bb6b69",
+      "initial_weights_sha256": "547403e189aa723cd90dc476c623ca14c8ccff425be224db9398c69ed64249b7",
+      "checkpoint": "fqm/transfer16_20261127/protocol/mid_readout/epoch-22.pt",
+      "checkpoint_sha256": "f229a3c117e9780ae67c9888880be0a2b340550436d1df2c5c63a3cf2b645102",
+      "model": "fqm/transfer16_20261127/model.py",
+      "model_sha256": "b1fb8afe53f09004fbdbe9de5d99e1ddb8499b90b46f805c0245d084f34340a1",
+      "source_lock_sha256": "c2e9de79c0acdf6eb5c2d9cdf3e8e401cf82dfd31fc12493eef73ee04922e9b0"
+    },
+    "delayed17": {
+      "arm": "delayed_seed17",
+      "model_args": {
+        "normalization": "batch",
+        "objective": "patch_evidence",
+        "detail_family": "chroma",
+        "backbone": "delayed_stride"
+      },
+      "epoch": 23,
+      "training_protocol_sha256": "116f28a5fcb7d5239f7a645fa3b4cd907a9a55645ded33aeb750bd1f93089f51",
+      "initial_weights_sha256": "8b7b23d4cd1dcd522a34da8210392416a56540cc4b4dc7837b99d8e5739e7a57",
+      "checkpoint": "fqm/transfer17_20261127/protocol/delayed_seed17/epoch-23.pt",
+      "checkpoint_sha256": "2b1e184412bb0b0dd786a4d03a1033b3ea70d7ba9ec8affa059ed4df584c8d85",
+      "model": "fqm/transfer17_20261127/model.py",
+      "model_sha256": "25009b116d96746a920f452e289f2b912b1651a369ac0cca2057d9c45e371bc3",
+      "source_lock_sha256": "0339bbd8f4d69d0bab650483a1dc14c8b4208061429ddaaf0e47444f721794a9"
+    },
+    "baseline17": {
+      "arm": "baseline_seed17",
+      "model_args": {
+        "normalization": "batch",
+        "objective": "patch_evidence",
+        "detail_family": "chroma",
+        "backbone": "baseline"
+      },
+      "epoch": 23,
+      "training_protocol_sha256": "116f28a5fcb7d5239f7a645fa3b4cd907a9a55645ded33aeb750bd1f93089f51",
+      "initial_weights_sha256": "8b7b23d4cd1dcd522a34da8210392416a56540cc4b4dc7837b99d8e5739e7a57",
+      "checkpoint": "fqm/transfer17_20261127/protocol/baseline_seed17/epoch-23.pt",
+      "checkpoint_sha256": "860dc2336b4ddd8b14fdd98396c379f175a875c55f9c1f5c5c47364955a910db",
+      "model": "fqm/transfer17_20261127/model.py",
+      "model_sha256": "25009b116d96746a920f452e289f2b912b1651a369ac0cca2057d9c45e371bc3",
+      "source_lock_sha256": "e7c7e6ea1726344bd4a52f21e2b9a9cf19e33c0e5faa8d8d89962c86a42194a5"
+    },
+    "delayed_two": {
+      "arm": "delayed_two_seed42",
+      "model_args": {
+        "normalization": "batch",
+        "objective": "patch_evidence",
+        "detail_family": "chroma",
+        "backbone": "delayed_two"
+      },
+      "epoch": 23,
+      "training_protocol_sha256": "116f28a5fcb7d5239f7a645fa3b4cd907a9a55645ded33aeb750bd1f93089f51",
+      "initial_weights_sha256": "feea09d01c521cd9c53a210898dacffda7d27657acffcb168b4677f209474b30",
+      "checkpoint": "fqm/transfer17_20261127/protocol/delayed_two_seed42/epoch-23.pt",
+      "checkpoint_sha256": "90f44e53bff27db853574006728da947290325cb1c16adac6d4f597f023a2e06",
+      "model": "fqm/transfer17_20261127/model.py",
+      "model_sha256": "25009b116d96746a920f452e289f2b912b1651a369ac0cca2057d9c45e371bc3",
+      "source_lock_sha256": "459421d6ef868436ca4f4358809e036b9bd2c06d41da856ffbff40f8af1f3e89"
+    },
+    "wide_deep": {
+      "arm": "wide_deep",
+      "model_args": {
+        "normalization": "batch",
+        "objective": "patch_evidence",
+        "detail_family": "chroma",
+        "backbone": "wide_deep"
+      },
+      "epoch": 22,
+      "training_protocol_sha256": "5edec1369ecbf40278d94098d21b46d6434012c1257ffd86abd1cc63a5fef5a2",
+      "initial_weights_sha256": "3f765ef81ba8a52e66f406266c55c6d5234ac307019ab19957a246605ae200d5",
+      "checkpoint": "fqm/transfer18_20261128/protocol/wide_deep/epoch-22.pt",
+      "checkpoint_sha256": "7219be8377912e9dc72afa94c0246234c66f72aca8e920c514c19111ef118b12",
+      "model": "fqm/transfer18_20261128/model.py",
+      "model_sha256": "a30811e92b0035968df6d664a23a59eb3de071756efdf4566888160eb6423613",
+      "source_lock_sha256": "685c2d7ce4214f46d89b88454c2a03d23ae289c36314ce8253438315a1b05120"
+    },
+    "phase_projection": {
+      "arm": "phase_projection",
+      "model_args": {
+        "normalization": "batch",
+        "objective": "patch_evidence",
+        "detail_family": "chroma",
+        "backbone": "phase_projection"
+      },
+      "epoch": 22,
+      "training_protocol_sha256": "8327f769fb7b24f8698e8be048b9505d57a0d4ac5444ddb364509cb742008182",
+      "initial_weights_sha256": "556f206db0863b4854695cf242c4579f59c22ccb3420fbc1407e5e9d3d788b3c",
+      "checkpoint": "fqm/transfer19_20261128/protocol/phase_projection/epoch-22.pt",
+      "checkpoint_sha256": "c496a5fdd7896654de02f64c4d7d830a34e3a811315fac74f4cbc67911e46481",
+      "model": "fqm/transfer19_20261128/model.py",
+      "model_sha256": "341e064dd1d0bad92fce2207f4dce5b8045683158266a1d899087739e92fd50f",
+      "source_lock_sha256": "c5991e07bac63823309c9bc46b33d5ee6d8756b4774f56e979b090549da95943"
+    },
+    "eight_patches": {
+      "arm": "eight_train_patches",
+      "model_args": {
+        "normalization": "batch",
+        "objective": "patch_evidence",
+        "detail_family": "chroma",
+        "backbone": "delayed_stride"
+      },
+      "epoch": 22,
+      "training_protocol_sha256": "53972df4c6ab1640fb66573b4b9362a9e6c52aab855a1f3cfa678a938ae1e610",
+      "initial_weights_sha256": "feea09d01c521cd9c53a210898dacffda7d27657acffcb168b4677f209474b30",
+      "checkpoint": "fqm/transfer23_20261128/protocol/eight_train_patches/epoch-22.pt",
+      "checkpoint_sha256": "d5fd1d96a8df16563cfaf13c18665a4aa290a46ce46c4193c0a68147102f8687",
+      "model": "fqm/transfer23_20261128/model.py",
+      "model_sha256": "03d427318cdd81bf4646a53e9b60f44101e9ffd3d7ed12b081e7f687fa7c11e1",
+      "source_lock_sha256": "f3cee04c0302a6b3bd8d0949ef667ea5db04fe8e02612f4236d3826dfcd8637a"
+    },
+    "condition_rank": {
+      "arm": "condition_rank",
+      "model_args": {
+        "normalization": "batch",
+        "objective": "patch_evidence",
+        "detail_family": "chroma",
+        "backbone": "delayed_stride"
+      },
+      "epoch": 22,
+      "training_protocol_sha256": "91257919ab89205f903b6162555b798f6f2d30db7ca41a5de1b0aa70d27d9fa4",
+      "initial_weights_sha256": "feea09d01c521cd9c53a210898dacffda7d27657acffcb168b4677f209474b30",
+      "checkpoint": "fqm/transfer24_20261128/protocol/condition_rank/epoch-22.pt",
+      "checkpoint_sha256": "b7ac9f8c157a232fc13c9dc3199b0dc8c7b42db9bc05895cad2c0eef8e0add5d",
+      "model": "fqm/transfer24_20261128/model.py",
+      "model_sha256": "03d427318cdd81bf4646a53e9b60f44101e9ffd3d7ed12b081e7f687fa7c11e1",
+      "source_lock_sha256": "ef0c95757873da4bb7fcc0a74c3761bf09e86752e88f309fabf308e1829b06c4"
+    },
+    "band_rank": {
+      "arm": "band_rank",
+      "model_args": {
+        "normalization": "batch",
+        "objective": "patch_evidence",
+        "detail_family": "chroma",
+        "backbone": "delayed_stride"
+      },
+      "epoch": 22,
+      "training_protocol_sha256": "91257919ab89205f903b6162555b798f6f2d30db7ca41a5de1b0aa70d27d9fa4",
+      "initial_weights_sha256": "feea09d01c521cd9c53a210898dacffda7d27657acffcb168b4677f209474b30",
+      "checkpoint": "fqm/transfer24_20261128/protocol/band_rank/epoch-22.pt",
+      "checkpoint_sha256": "38335df97045040a17830e6f0b7324ca835fc12f8854650e6ddda9131e2f3a7d",
+      "model": "fqm/transfer24_20261128/model.py",
+      "model_sha256": "03d427318cdd81bf4646a53e9b60f44101e9ffd3d7ed12b081e7f687fa7c11e1",
+      "source_lock_sha256": "f2efbfd40bb55ac0de56496f2dae1c3c3fd5909b1718bca30e8f5a39610590b7"
+    },
+    "canonical_crop": {
+      "arm": "canonical_crop",
+      "model_args": {
+        "normalization": "batch",
+        "objective": "patch_evidence",
+        "detail_family": "chroma",
+        "backbone": "delayed_stride",
+        "codec_probe": false
+      },
+      "epoch": 24,
+      "training_protocol_sha256": "ee0e3446f752bb49e1733458d182f534eaea15ae52c70ef65f25e4a763fa35b4",
+      "initial_weights_sha256": "feea09d01c521cd9c53a210898dacffda7d27657acffcb168b4677f209474b30",
+      "checkpoint": "fqm/transfer26_20261128/protocol/full/canonical_crop/epoch-24.pt",
+      "checkpoint_sha256": "cbdd5df306cb336a5e174d1ad9832be56dd9dea8589735d269c2928f6dc33f33",
+      "model": "fqm/transfer21_20261128/model.py",
+      "model_sha256": "03d427318cdd81bf4646a53e9b60f44101e9ffd3d7ed12b081e7f687fa7c11e1",
+      "source_lock_sha256": "0e91d9e6b60bc27cda904c0aff224de85e376d3b89b578fe53630129a1249261"
+    }
+  },
+  "shared_manifest_sha256": "efc3b0000dcc265e96662b029356e9a2ed4ae67599e70d3d0b2319fd1a4027f5",
+  "grid16_lock_sha256": "2c7e1810215986db4037ea2be086ceeffa23ec387397aa00c254fd1437f7e7c5",
+  "baseline_thresholds": {
+    "primary": 0.41601669788360596,
+    "native_only": 0.7153742909431458,
+    "real_80": 0.5260204076766969,
+    "real_90": 0.6649562716484071
+  },
+  "profiles": [
+    "native",
+    "jpeg_resize",
+    "resize_jpeg",
+    "canvas_chain",
+    "soft_chain"
+  ],
+  "anchor_weights": [
+    0.4,
+    0.5,
+    0.625,
+    0.75
+  ],
+  "code_sha256": "1b41c157811eab6273bb823120f623a7a35af55b78faffce9ea3053984f18db9",
+  "selection": "maximize mean fake recall over real-recall 75\u201385% and five profiles; ties by worst profile, native, then fewer members",
+  "test_accessed": false
+}

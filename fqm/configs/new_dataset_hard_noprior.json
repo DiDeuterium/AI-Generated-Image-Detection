@@ -1,0 +1,69 @@
+{
+  "data": {
+    "splits": "dataset-new/folds_grouped/fold0.csv",
+    "image_dir": "dataset-new",
+    "input_size": 352,
+    "resize_size": 384,
+    "num_workers": 6,
+    "norm_stats": "fqm/configs/norm_stats_new_dataset.json",
+    "jpeg_cache": "fqm/cache/new_dataset_val_jpeg_q75",
+    "jpeg_quality": 75,
+    "jpeg_subsampling": 2,
+    "aug": {
+      "mode": "protocol",
+      "hflip": 0.5,
+      "resample": {
+        "prob": 1.0,
+        "scale_min": 0.4,
+        "scale_max": 2.0,
+        "blur_prob": 0.25,
+        "blur_min": 0.3,
+        "blur_max": 0.9
+      },
+      "color_jitter": {
+        "brightness": 0.2,
+        "contrast": 0.2,
+        "saturation": 0.2
+      },
+      "jpeg_aug": {
+        "prob": 0.25,
+        "quality_min": 60,
+        "quality_max": 95
+      }
+    }
+  },
+  "model": {
+    "name": "efficientvim_m1",
+    "num_classes": 2,
+    "drop_path_rate": 0.0
+  },
+  "train": {
+    "seed": 42,
+    "epochs": 30,
+    "updates_per_epoch": 100,
+    "micro_batch": 32,
+    "accum_steps": 2,
+    "lr": 0.0003,
+    "lr_start": 3e-06,
+    "lr_final": 3e-06,
+    "warmup_updates": 200,
+    "weight_decay": 0.05,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "label_smoothing": 0.05,
+    "loss": "ce",
+    "mixup_alpha": 0.0,
+    "cutmix_alpha": 0.0,
+    "mix_prob": 1.0,
+    "ema_decay": 0.999,
+    "amp": true,
+    "amp_dtype": "float16"
+  },
+  "output": {
+    "root": "fqm/runs/new_dataset_grouped",
+    "run_name": "hard_noprior"
+  }
+}

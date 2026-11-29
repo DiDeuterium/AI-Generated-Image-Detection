@@ -1,0 +1,16 @@
+{
+  "source_protocol_sha256": "88fb171b4131e64ae2b66733f6ef78bc45df8147d4eae8ed1ccf22e1065ca758",
+  "source_lock_sha256": "8a534645df9cc43cf482a90386e46afda7dd7057232e35e1de2f5b185d996a9d",
+  "checkpoint_sha256": "c33fa3887357676a12889d014f41776af824a4016826b9e512a89d9aeff0c0ea",
+  "grid_audit_sha256": "8f8fdde8c38cebefa68f8beac2cb2bb8e3b488ef9c941f8b81ad3909a73cb9d6",
+  "code_sha256": {
+    "experiment.py": "f644e8d632624312988ef31c3b9689c634c131b024c3b353747831f636313f55",
+    "job.sbatch": "f64477d33fc9aa75b7809df9a420a3e6371996de2e54aa67f4277a0050740b12"
+  },
+  "grid_points": {
+    "grid9": 3,
+    "grid16": 4
+  },
+  "calibration": "primary maximizes worst-profile balanced accuracy on calibration only, ties mean accuracy, nearest .5 then larger threshold",
+  "grid_choice": "fixed before calibration from validation-only grid audit"
+}

@@ -1,0 +1,48 @@
+{
+  "weights": {
+    "delayed42": 0.4,
+    "delayed_two": 0.3,
+    "wide_deep": 0.3
+  },
+  "thresholds": {
+    "primary": 0.4188121657660603,
+    "native_only": 0.6504625195852209,
+    "real_80": 0.5020587942624137,
+    "real_90": 0.6406006578224163
+  },
+  "calibration_objective": {
+    "worst_profile_balanced_accuracy": 0.855,
+    "mean_profile_balanced_accuracy": 0.8845000000000001,
+    "by_profile": {
+      "native": 0.9550000000000001,
+      "jpeg_resize": 0.855,
+      "resize_jpeg": 0.855,
+      "canvas_chain": 0.855,
+      "soft_chain": 0.9025000000000001
+    }
+  },
+  "plan_sha256": "2948b4614b543e70bc4f7e88a15c86860c10460ea7432634587d0b196f5f774c",
+  "selection": {
+    "weights": {
+      "delayed42": 0.4,
+      "delayed_two": 0.3,
+      "wide_deep": 0.3
+    },
+    "band": {
+      "native": 0.9974999999999997,
+      "jpeg_resize": 0.9357142857142858,
+      "resize_jpeg": 0.9776190476190477,
+      "canvas_chain": 0.9170238095238097,
+      "soft_chain": 0.9603571428571429
+    },
+    "mean": 0.9576428571428572,
+    "anchor_band": {
+      "native": 0.9964285714285717,
+      "jpeg_resize": 0.9240476190476191,
+      "resize_jpeg": 0.9684523809523807,
+      "canvas_chain": 0.8888095238095237,
+      "soft_chain": 0.9533333333333334
+    }
+  },
+  "test_accessed": false
+}

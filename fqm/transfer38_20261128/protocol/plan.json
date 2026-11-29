@@ -1,0 +1,42 @@
+{
+  "anchor_sha256": "c33fa3887357676a12889d014f41776af824a4016826b9e512a89d9aeff0c0ea",
+  "grid_lock_sha256": "2c7e1810215986db4037ea2be086ceeffa23ec387397aa00c254fd1437f7e7c5",
+  "anchor_thresholds": {
+    "primary": 0.41601669788360596,
+    "native_only": 0.7153742909431458,
+    "real_80": 0.5260204076766969,
+    "real_90": 0.6649562716484071
+  },
+  "profiles": [
+    "native",
+    "jpeg_resize",
+    "resize_jpeg",
+    "canvas_chain",
+    "soft_chain"
+  ],
+  "flips": [
+    [],
+    [
+      -1
+    ],
+    [
+      -2
+    ],
+    [
+      -2,
+      -1
+    ]
+  ],
+  "arms": [
+    "flip_average",
+    "flip_phase_average"
+  ],
+  "grid": 4,
+  "shift": 1,
+  "selection": "mean fake recall at true recall 75\u201385% over five profiles; ties by native then fewer views",
+  "files": {
+    "experiment.py": "29e31d1434a2f0c5e56121175c6da3e84d85d046156784d47d3c45ae9e682fe9",
+    "job.sbatch": "fa8610a00bf0927de0ebeede4f57f6e329bc54b07a2dd3fd80ca8033db0aa7b2"
+  },
+  "test_accessed": false
+}

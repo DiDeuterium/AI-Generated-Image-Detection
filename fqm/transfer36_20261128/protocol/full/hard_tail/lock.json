@@ -1,0 +1,8 @@
+{
+  "arm": "hard_tail",
+  "epoch": 21,
+  "sha256": "e3538e7c03cfb54d78565f4462c88f747eaf63664d0114ddff7d658b07ad2767",
+  "plan_sha256": "8995f09a4f18801ef87f2b5c5fd8a5ae5c892e863a386a5d4e91629187d464a1",
+  "initial_sha256": "feea09d01c521cd9c53a210898dacffda7d27657acffcb168b4677f209474b30",
+  "test_accessed": false
+}

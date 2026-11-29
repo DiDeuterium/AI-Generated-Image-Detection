@@ -1,0 +1,8 @@
+{
+  "arm": "seed202",
+  "epoch": 20,
+  "sha256": "21c5d9efedb538bfa2dd109b79913584c9cda98289d6ad4981fa9a38781d3448",
+  "plan_sha256": "39a1d53bbac70af2df0a4015912fb3c9c727ece101b657c33a50ee5fc23e6da1",
+  "initial_sha256": "c06c1d7f057894c23f47e23f974a543686bd632d19b39861a89c8a7adf357b9a",
+  "test_accessed": false
+}

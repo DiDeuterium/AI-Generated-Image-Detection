@@ -1,0 +1,12 @@
+{
+  "reason": "Missing --normalization argparse registration; no probe training had started",
+  "original_failed_array": "7522",
+  "original_cancelled_dependents": [
+    "7523",
+    "7524"
+  ],
+  "original_protocol_sha256": "852c0fa760ef8be90f444d2e434a9edd7dae1525af048fe306016f8c35064c42",
+  "retry_protocol_sha256": "39a8c7321de0358cb4c78ead9a87485d290a113cd46d412c6194fdb9568547c9",
+  "experimental_parameters_and_decision_rules_unchanged": true,
+  "original_logs_and_protocol_preserved": true
+}

@@ -1,0 +1,84 @@
+{
+  "anchor_sha256": "c33fa3887357676a12889d014f41776af824a4016826b9e512a89d9aeff0c0ea",
+  "grid_lock_sha256": "2c7e1810215986db4037ea2be086ceeffa23ec387397aa00c254fd1437f7e7c5",
+  "anchor_thresholds": {
+    "primary": 0.41601669788360596,
+    "native_only": 0.7153742909431458,
+    "real_80": 0.5260204076766969,
+    "real_90": 0.6649562716484071
+  },
+  "profiles": [
+    "native",
+    "jpeg_resize",
+    "resize_jpeg",
+    "canvas_chain",
+    "soft_chain"
+  ],
+  "arms": [
+    "quadrant_mean",
+    "quadrant_median",
+    "interleaved_median"
+  ],
+  "grid": 4,
+  "global_weight": 0.5,
+  "groups": {
+    "quadrants": [
+      [
+        0,
+        1,
+        4,
+        5
+      ],
+      [
+        2,
+        3,
+        6,
+        7
+      ],
+      [
+        8,
+        9,
+        12,
+        13
+      ],
+      [
+        10,
+        11,
+        14,
+        15
+      ]
+    ],
+    "interleaved": [
+      [
+        0,
+        2,
+        8,
+        10
+      ],
+      [
+        1,
+        3,
+        9,
+        11
+      ],
+      [
+        4,
+        6,
+        12,
+        14
+      ],
+      [
+        5,
+        7,
+        13,
+        15
+      ]
+    ]
+  },
+  "selection": "mean fake recall at true recall 75\u201385% over five profiles; ties by native then order in plan",
+  "files": {
+    "experiment.py": "87ced84ff622108d24672c3e7f7f7489835eb560dbad3b27001f4a2695b0dc65",
+    "job.sbatch": "2d16be182c5f6bc9d2bcf03c2405030d713dbd15aa5e5889100b5fca59fd0318"
+  },
+  "test_accessed": false
+}

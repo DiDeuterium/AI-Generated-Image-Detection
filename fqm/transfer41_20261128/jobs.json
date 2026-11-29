@@ -1,0 +1,6 @@
+{
+  "smoke": "7712",
+  "train": "7715",
+  "calibrate": "7716",
+  "evaluate": "7717"
+}

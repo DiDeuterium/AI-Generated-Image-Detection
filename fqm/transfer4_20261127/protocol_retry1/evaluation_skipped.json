@@ -1,0 +1,50 @@
+{
+  "status": "skipped",
+  "reason": "No candidate met preregistered train-only source-transfer gate",
+  "test_images_read": false,
+  "reference_labels_read": false,
+  "decision": {
+    "status": "no_source_transfer_gain",
+    "selected_normalization": null,
+    "candidates": {
+      "group1": {
+        "passed": false,
+        "mean_gain": -0.09448980874305124,
+        "worst_gain": -0.019876447414053366,
+        "fold_gains": [
+          -0.12100187302202414,
+          -0.142591105793076,
+          -0.019876447414053366
+        ],
+        "mean_auroc": 0.5969030865959001,
+        "worst_auroc": 0.4929765644297295
+      },
+      "group8": {
+        "passed": false,
+        "mean_gain": -0.09752355563207926,
+        "worst_gain": -0.00812872223372696,
+        "fold_gains": [
+          -0.156355228314926,
+          -0.1280867163475845,
+          -0.00812872223372696
+        ],
+        "mean_auroc": 0.5938693397068721,
+        "worst_auroc": 0.5047242896100559
+      }
+    },
+    "source_fold_order": [
+      "w500_fake256",
+      "mid_fake512",
+      "small_large_fake128_1024"
+    ],
+    "baseline_aurocs": [
+      0.8561090227991991,
+      0.7052166513738716,
+      0.5128530118437828
+    ],
+    "protocol_sha256": "39a8c7321de0358cb4c78ead9a87485d290a113cd46d412c6194fdb9568547c9",
+    "selection_scope": "only source holdouts within original training_6400",
+    "test_images_accessed": false,
+    "test_reference_labels_used": false
+  }
+}

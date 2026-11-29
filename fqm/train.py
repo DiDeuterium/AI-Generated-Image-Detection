@@ -21,6 +21,10 @@ from typing import Dict, Tuple
 
 import torch
 from torch.amp import GradScaler
+from torch.multiprocessing import set_sharing_strategy
+
+# 计算节点 /dev/shm 只有 64MB，改用文件描述符共享，避免 DataLoader 撑爆共享内存
+set_sharing_strategy('file_system')
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -52,6 +56,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument('--updates-per-epoch', type=int, default=None,
                         help='覆盖每轮参数更新次数')
     parser.add_argument('--num-workers', type=int, default=None, help='覆盖 DataLoader worker 数')
+    parser.add_argument('--splits', type=str, default=None, help='覆盖配置中的划分清单路径')
     parser.add_argument('--run-name', type=str, default=None, help='覆盖运行目录名')
     parser.add_argument('--output-dir', type=Path, default=None, help='覆盖输出根目录')
     parser.add_argument('--limit-train', type=int, default=None,
@@ -80,6 +85,8 @@ def apply_overrides(cfg: Dict, args: argparse.Namespace) -> Dict:
         train_cfg['updates_per_epoch'] = args.updates_per_epoch
     if args.num_workers is not None:
         data_cfg['num_workers'] = args.num_workers
+    if args.splits is not None:
+        data_cfg['splits'] = args.splits
     if args.output_dir is not None:
         cfg['output']['root'] = str(args.output_dir)
     if args.run_name is not None:

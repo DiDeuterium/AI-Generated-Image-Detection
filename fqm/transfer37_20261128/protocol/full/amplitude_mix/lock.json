@@ -1,0 +1,8 @@
+{
+  "arm": "amplitude_mix",
+  "epoch": 22,
+  "sha256": "46fc143a723aa5996a86763f5db2c969c13276762694825cf0e787f5b268a3d6",
+  "plan_sha256": "5567d513ac5b97efe2884a9dff6c32e744baab8122ab9b2593e2729f36e96b27",
+  "initial_sha256": "feea09d01c521cd9c53a210898dacffda7d27657acffcb168b4677f209474b30",
+  "test_accessed": false
+}

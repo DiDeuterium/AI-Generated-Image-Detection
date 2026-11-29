@@ -1,0 +1,7 @@
+{
+  "train_smoke": "7611",
+  "grid_smoke": "7612",
+  "grid_audit": "7613",
+  "train": "7614",
+  "evaluate": "7615"
+}

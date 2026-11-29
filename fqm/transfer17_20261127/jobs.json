@@ -1,0 +1,10 @@
+{
+  "smoke": "7586",
+  "train_array": "7587",
+  "evaluate": "7588",
+  "train_arms": {
+    "0": "baseline_seed17",
+    "1": "delayed_seed17",
+    "2": "delayed_two_seed42"
+  }
+}

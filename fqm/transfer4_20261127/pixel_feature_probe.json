@@ -1,0 +1,50 @@
+{
+  "fixed_selection": {
+    "train_n": 6400,
+    "heldout_n": 800,
+    "auroc": 0.9598000000000001,
+    "balanced_accuracy": 0.90625,
+    "real_recall": 0.925,
+    "fake_recall": 0.8875
+  },
+  "source_holdouts": {
+    "w500_fake256": {
+      "train_n": 3584,
+      "heldout_n": 2816,
+      "auroc": 0.8741127688432474,
+      "balanced_accuracy": 0.7926996060195053,
+      "real_recall": 0.8843076923076924,
+      "fake_recall": 0.7010915197313182
+    },
+    "mid_fake512": {
+      "train_n": 4126,
+      "heldout_n": 2274,
+      "auroc": 0.8438639209899812,
+      "balanced_accuracy": 0.7216708721852991,
+      "real_recall": 0.9163602941176471,
+      "fake_recall": 0.5269814502529511
+    },
+    "small_large_fake128_1024": {
+      "train_n": 5090,
+      "heldout_n": 1310,
+      "auroc": 0.7964700686874533,
+      "balanced_accuracy": 0.63765559467167,
+      "real_recall": 0.9630390143737166,
+      "fake_recall": 0.31227217496962334
+    }
+  },
+  "features": [
+    "laplacian",
+    "parity",
+    "block8",
+    "gray_std",
+    "lap_norm",
+    "nyq",
+    "high",
+    "sat",
+    "clip_low",
+    "clip_high",
+    "rgb_mean_3",
+    "rgb_std_3"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "anchor_sha256": "c33fa3887357676a12889d014f41776af824a4016826b9e512a89d9aeff0c0ea",
+  "lock_sha256": "2c7e1810215986db4037ea2be086ceeffa23ec387397aa00c254fd1437f7e7c5",
+  "manifest_sha256": "efc3b0000dcc265e96662b029356e9a2ed4ae67599e70d3d0b2319fd1a4027f5",
+  "grid_points": 4,
+  "thresholds": {
+    "primary": 0.41601669788360596,
+    "native_only": 0.7153742909431458,
+    "real_80": 0.5260204076766969,
+    "real_90": 0.6649562716484071
+  },
+  "train_density_profiles": [
+    "native",
+    "canvas_chain"
+  ],
+  "shrinkage": 0.25,
+  "min_source_count": 128,
+  "ridge": 0.01,
+  "files": {
+    "experiment.py": "84156925467b61cc1d31616cd17c8db56a6e9e68dfe21e92e900acb4f64e0b7f",
+    "job.sbatch": "907fe076b2fe224165cb48286ca6fd4c68d92f0fc1fa8fff70fea5e7d94af103"
+  },
+  "test_accessed": false
+}

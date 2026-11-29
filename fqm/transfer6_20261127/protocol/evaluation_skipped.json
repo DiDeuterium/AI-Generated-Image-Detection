@@ -1,0 +1,38 @@
+{
+  "status": "skipped",
+  "reason": "No candidate met preregistered train-only source-transfer gate",
+  "test_images_read": false,
+  "reference_labels_read": false,
+  "decision": {
+    "status": "no_source_transfer_gain",
+    "selected_objective": null,
+    "candidates": {
+      "texture_aux": {
+        "passed": false,
+        "mean_gain": -0.01852049668517175,
+        "worst_gain": -0.03264961913767683,
+        "fold_gains": [
+          0.010635148227087776,
+          -0.03354701914492608,
+          -0.03264961913767683
+        ],
+        "mean_auroc": 0.6728723986537796,
+        "worst_auroc": 0.480203392706106
+      }
+    },
+    "source_fold_order": [
+      "w500_fake256",
+      "mid_fake512",
+      "small_large_fake128_1024"
+    ],
+    "baseline_aurocs": [
+      0.8561090227991991,
+      0.7052166513738716,
+      0.5128530118437828
+    ],
+    "protocol_sha256": "89c76a81643e6c3695d464b58fecb08a841a184279b4c11ec42836e57e8a5840",
+    "selection_scope": "only source holdouts within original training_6400",
+    "test_images_accessed": false,
+    "test_reference_labels_used": false
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "arm": "control",
+  "epoch": 22,
+  "checkpoint_sha256": "c5effbc812d5efc05e34ee35de90aab6b4dd8019ab12095570f2d98305eed1d5",
+  "protocol_sha256": "ee0e3446f752bb49e1733458d182f534eaea15ae52c70ef65f25e4a763fa35b4",
+  "initial_weights_sha256": "feea09d01c521cd9c53a210898dacffda7d27657acffcb168b4677f209474b30",
+  "thresholds": {
+    "primary": 0.41601669788360596,
+    "native_only": 0.7153742909431458,
+    "real_80": 0.5260204076766969,
+    "real_90": 0.6649562716484071
+  },
+  "calibration_objective": {
+    "worst_profile_balanced_accuracy": 0.8325,
+    "mean_profile_balanced_accuracy": 0.8745,
+    "by_profile": {
+      "native": 0.9525,
+      "jpeg_resize": 0.8575,
+      "resize_jpeg": 0.835,
+      "canvas_chain": 0.8325,
+      "soft_chain": 0.895
+    }
+  },
+  "test_accessed": false
+}

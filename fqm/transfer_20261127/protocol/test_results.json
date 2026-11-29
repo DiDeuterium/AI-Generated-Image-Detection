@@ -1,0 +1,83 @@
+{
+  "reference_is_offline_not_official_ground_truth": true,
+  "target_accuracy": 0.8,
+  "arms": {
+    "control": {
+      "primary": {
+        "n": 1000,
+        "accuracy": 0.572,
+        "real_recall": 1.0,
+        "fake_recall": 0.144,
+        "auroc": 0.805972,
+        "threshold": 0.4547014832496643,
+        "predicted_fake": 72
+      },
+      "real_80": {
+        "n": 1000,
+        "accuracy": 0.744,
+        "real_recall": 0.844,
+        "fake_recall": 0.644,
+        "auroc": 0.805972,
+        "threshold": 0.004732084460556508,
+        "predicted_fake": 400
+      },
+      "real_90": {
+        "n": 1000,
+        "accuracy": 0.712,
+        "real_recall": 0.968,
+        "fake_recall": 0.456,
+        "auroc": 0.805972,
+        "threshold": 0.04337419196963311,
+        "predicted_fake": 244
+      },
+      "roc_fake_recall_at_real_recall": {
+        "0.8": 0.67,
+        "0.9": 0.596
+      },
+      "gap_to_target_percentage_points": 22.800000000000008,
+      "lock_sha256": "507c42df45992af3a84f175e0ef37e98661dc6df9f485f9d07677c635d13549c"
+    },
+    "history_mix": {
+      "primary": {
+        "n": 1000,
+        "accuracy": 0.681,
+        "real_recall": 0.918,
+        "fake_recall": 0.444,
+        "auroc": 0.7874399999999999,
+        "threshold": 0.5847983956336975,
+        "predicted_fake": 263
+      },
+      "real_80": {
+        "n": 1000,
+        "accuracy": 0.701,
+        "real_recall": 0.61,
+        "fake_recall": 0.792,
+        "auroc": 0.7874399999999999,
+        "threshold": 0.21750059723854068,
+        "predicted_fake": 591
+      },
+      "real_90": {
+        "n": 1000,
+        "accuracy": 0.72,
+        "real_recall": 0.784,
+        "fake_recall": 0.656,
+        "auroc": 0.7874399999999999,
+        "threshold": 0.36443921923637396,
+        "predicted_fake": 436
+      },
+      "roc_fake_recall_at_real_recall": {
+        "0.8": 0.648,
+        "0.9": 0.452
+      },
+      "gap_to_target_percentage_points": 11.899999999999999,
+      "lock_sha256": "83044e0e3f4962863f7adf9ccee5c81ee18a1d4ccccceb6ffc0935b7213fe969"
+    }
+  },
+  "paired_accuracy_gain": {
+    "estimate": 0.109,
+    "bootstrap_95_interval": [
+      0.081,
+      0.137
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "submitted_at": "2026-11-27T15:46:48.281233+08:00",
+  "job_name": "test",
+  "partitions": [
+    "fnlp-3090",
+    "fnlp-a800"
+  ],
+  "environment": "CV",
+  "training_array_job": "7512",
+  "training_tasks": {
+    "7512_0": "history_control",
+    "7512_1": "sharpness_match"
+  },
+  "evaluation_job": "7513",
+  "evaluation_dependency": "afterok:7512"
+}

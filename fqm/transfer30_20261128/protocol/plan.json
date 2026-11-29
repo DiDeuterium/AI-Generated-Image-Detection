@@ -1,0 +1,149 @@
+{
+  "settings": {
+    "seed": 42,
+    "epochs": 24,
+    "batch_images": 32,
+    "patches_per_image": 4,
+    "updates_per_epoch": 200,
+    "lr": 0.001,
+    "min_lr": 3e-05,
+    "weight_decay": 0.02,
+    "stress_profiles": {
+      "jpeg_resize": {
+        "branch": "jpeg_resize",
+        "side": 374,
+        "kernel": 1,
+        "quality": 81,
+        "subsampling": 2
+      },
+      "resize_jpeg": {
+        "branch": "resize_jpeg",
+        "side": 579,
+        "kernel": 0,
+        "quality": 89,
+        "subsampling": 0
+      },
+      "canvas_chain": {
+        "branch": "canvas_chain",
+        "side": 421,
+        "kernel": 1,
+        "quality": 86,
+        "subsampling": 2
+      },
+      "soft_chain": {
+        "branch": "soft_chain",
+        "side": 457,
+        "kernel": 2,
+        "quality": 83,
+        "subsampling": 0
+      }
+    },
+    "selection": "maximize worst AUROC of five profiles plus native sharp-reversal diagnostic; tie native AUROC then earlier epoch",
+    "calibration": "primary maximizes worst-profile balanced accuracy on calibration only, ties mean accuracy, nearest .5 then larger threshold",
+    "amp": false,
+    "augmentation": {
+      "mixture": {
+        "light": 0.2,
+        "jpeg_resize": 0.5,
+        "resize_jpeg": 0.3
+      },
+      "scale_uniform": [
+        0.55,
+        1.25
+      ],
+      "quality_uniform_integer": [
+        65,
+        95
+      ],
+      "subsampling": [
+        0,
+        2
+      ],
+      "kernels": [
+        "bilinear",
+        "bicubic",
+        "lanczos"
+      ],
+      "parameters_exactly_paired_across_labels": true
+    }
+  },
+  "models": {
+    "seed101": {
+      "seed": 101,
+      "residual_only": false,
+      "initial_sha256": "37f79cbceeda5b6fe02a1b9ebd7786f0d68e889bd0ad8d06ae3546ddd6badb3f"
+    },
+    "seed202": {
+      "seed": 202,
+      "residual_only": false,
+      "initial_sha256": "c06c1d7f057894c23f47e23f974a543686bd632d19b39861a89c8a7adf357b9a"
+    },
+    "residual42": {
+      "seed": 42,
+      "residual_only": true,
+      "initial_sha256": "feea09d01c521cd9c53a210898dacffda7d27657acffcb168b4677f209474b30"
+    }
+  },
+  "locked_models": {
+    "seed42": {
+      "path": "fqm/transfer16_20261127/protocol/delayed_stride/epoch-22.pt",
+      "epoch": 22,
+      "sha256": "c33fa3887357676a12889d014f41776af824a4016826b9e512a89d9aeff0c0ea",
+      "init": "feea09d01c521cd9c53a210898dacffda7d27657acffcb168b4677f209474b30",
+      "protocol_sha256": "5effbdf04bb31ba41a790296216e30be2e72f7591acf1fa2335a027926bb6b69"
+    },
+    "seed17": {
+      "path": "fqm/transfer17_20261127/protocol/delayed_seed17/epoch-23.pt",
+      "epoch": 23,
+      "sha256": "2b1e184412bb0b0dd786a4d03a1033b3ea70d7ba9ec8affa059ed4df584c8d85",
+      "init": "8b7b23d4cd1dcd522a34da8210392416a56540cc4b4dc7837b99d8e5739e7a57",
+      "protocol_sha256": "116f28a5fcb7d5239f7a645fa3b4cd907a9a55645ded33aeb750bd1f93089f51"
+    }
+  },
+  "baseline_thresholds": {
+    "primary": 0.41601669788360596,
+    "native_only": 0.7153742909431458,
+    "real_80": 0.5260204076766969,
+    "real_90": 0.6649562716484071
+  },
+  "combinations": {
+    "seed101": {
+      "seed101": 1.0
+    },
+    "seed202": {
+      "seed202": 1.0
+    },
+    "residual42": {
+      "residual42": 1.0
+    },
+    "seed_average": {
+      "seed42": 0.25,
+      "seed17": 0.25,
+      "seed101": 0.25,
+      "seed202": 0.25
+    },
+    "seed_residual_average": {
+      "seed42": 0.125,
+      "seed17": 0.125,
+      "seed101": 0.125,
+      "seed202": 0.125,
+      "residual42": 0.5
+    }
+  },
+  "grid_select": 3,
+  "grid_deployment": 4,
+  "files": {
+    "fqm/transfer30_20261128/experiment.py": "8958e0f19c9ac44bf877d524418a6c38aaf5b129735566bc14ccc5ab30e722e8",
+    "fqm/transfer30_20261128/job.sbatch": "79da08c57ea093b163d85ec1378a408164fee29b5660764a388cd0b01a057b01",
+    "fqm/transfer16_20261127/protocol/protocol.json": "5effbdf04bb31ba41a790296216e30be2e72f7591acf1fa2335a027926bb6b69",
+    "fqm/transfer17_20261127/protocol/protocol.json": "116f28a5fcb7d5239f7a645fa3b4cd907a9a55645ded33aeb750bd1f93089f51",
+    "fqm/transfer16_20261127/experiment.py": "44a2aa3ca413695af900faea6cf1edd63a17c8031bb43801386063c75ffdc751",
+    "fqm/transfer16_20261127/model.py": "b1fb8afe53f09004fbdbe9de5d99e1ddb8499b90b46f805c0245d084f34340a1",
+    "fqm/transfer22_20261128/protocol/lock.json": "2c7e1810215986db4037ea2be086ceeffa23ec387397aa00c254fd1437f7e7c5",
+    "dataset-new/train_val.csv": "71b2b8cca2cfd57a4a217403e74a6a4362d941ec36ab2f0a9a8bacc3bd1cd759",
+    "fqm/transfer16_20261127/protocol/delayed_stride/lock.json": "58d55f231799180f74a517b9a650addfecd7106df138db7e4ac3ad81d785e7c6",
+    "fqm/transfer17_20261127/protocol/delayed_seed17/lock.json": "0339bbd8f4d69d0bab650483a1dc14c8b4208061429ddaaf0e47444f721794a9"
+  },
+  "manifest_sha256": "efc3b0000dcc265e96662b029356e9a2ed4ae67599e70d3d0b2319fd1a4027f5",
+  "test_accessed": false
+}

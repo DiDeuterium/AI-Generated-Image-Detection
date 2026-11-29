@@ -1,0 +1,101 @@
+{
+  "settings": {
+    "epochs": 24,
+    "batch_images": 32,
+    "patches_per_image": 4,
+    "patch_side": 128,
+    "updates_per_epoch": 200,
+    "lr": 0.001,
+    "min_lr": 3e-05,
+    "weight_decay": 0.02,
+    "amp": false,
+    "seed": 42,
+    "stress_profiles": {
+      "jpeg_resize": {
+        "branch": "jpeg_resize",
+        "side": 374,
+        "kernel": 1,
+        "quality": 81,
+        "subsampling": 2
+      },
+      "resize_jpeg": {
+        "branch": "resize_jpeg",
+        "side": 579,
+        "kernel": 0,
+        "quality": 89,
+        "subsampling": 0
+      },
+      "canvas_chain": {
+        "branch": "canvas_chain",
+        "side": 421,
+        "kernel": 1,
+        "quality": 86,
+        "subsampling": 2
+      },
+      "soft_chain": {
+        "branch": "soft_chain",
+        "side": 457,
+        "kernel": 2,
+        "quality": 83,
+        "subsampling": 0
+      }
+    },
+    "augmentation": {
+      "mixture": {
+        "light": 0.2,
+        "jpeg_resize": 0.5,
+        "resize_jpeg": 0.3
+      },
+      "scale_uniform": [
+        0.55,
+        1.25
+      ],
+      "quality_uniform_integer": [
+        65,
+        95
+      ],
+      "subsampling": [
+        0,
+        2
+      ],
+      "kernels": [
+        "bilinear",
+        "bicubic",
+        "lanczos"
+      ],
+      "parameters_exactly_paired_across_labels": true
+    },
+    "selection": "maximize worst AUROC of five profiles plus native sharp-reversal diagnostic; tie native AUROC then earlier epoch",
+    "calibration": "primary maximizes worst-profile balanced accuracy on calibration only, ties mean accuracy, nearest .5 then larger threshold"
+  },
+  "base_sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836",
+  "profiles": [
+    "native",
+    "jpeg_resize",
+    "resize_jpeg",
+    "canvas_chain",
+    "soft_chain"
+  ],
+  "grid_points": {
+    "grid9": 3,
+    "grid16": 4
+  },
+  "checkpoint_selection_grid": 3,
+  "calibration_review_test_grid": 4,
+  "clip_tail_lr": 5e-06,
+  "tail_layers": 2,
+  "gradient_clip": 5.0,
+  "baseline_threshold": 0.41601669788360596,
+  "files": {
+    "fqm/transfer29_20261128/experiment.py": "65f3a97f71788e1fd53fba6a628efaafd04274ac8e760fa8ac77e0c330af6d1d",
+    "fqm/transfer29_20261128/job.sbatch": "873536c4a11a9b91037efec8609b6bac3cdc632e889fa11d639bd0036f696734",
+    "fqm/transfer16_20261127/protocol/protocol.json": "5effbdf04bb31ba41a790296216e30be2e72f7591acf1fa2335a027926bb6b69",
+    "fqm/transfer22_20261128/protocol/lock.json": "2c7e1810215986db4037ea2be086ceeffa23ec387397aa00c254fd1437f7e7c5",
+    "fqm/transfer16_20261127/experiment.py": "44a2aa3ca413695af900faea6cf1edd63a17c8031bb43801386063c75ffdc751",
+    "fqm/transfer16_20261127/model.py": "b1fb8afe53f09004fbdbe9de5d99e1ddb8499b90b46f805c0245d084f34340a1",
+    "fqm/transfer28_20261128/upstream/clip_model.py": "9902cbe5ee90a1da2aa3e6f043e8a23dc1f8831193b963785c9af03d5c7bef2c",
+    "fqm/transfer21_20261128/protocol/protocol.json": "88fb171b4131e64ae2b66733f6ef78bc45df8147d4eae8ed1ccf22e1065ca758",
+    "dataset-new/train_val.csv": "71b2b8cca2cfd57a4a217403e74a6a4362d941ec36ab2f0a9a8bacc3bd1cd759"
+  },
+  "test_accessed": false
+}

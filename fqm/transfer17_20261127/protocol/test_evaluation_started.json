@@ -1,0 +1,176 @@
+{
+  "locks": {
+    "history_control": {
+      "normalization": "batch",
+      "initial_parameter_sha256": "fdf6fb00b7438f5651cb3109d7cddaaa7a717c0cb9f7d4ae976a1bea365326ed",
+      "objective": "patch_evidence",
+      "detail_family": "chroma",
+      "backbone": "delayed_stride",
+      "arm": "history_control",
+      "epoch": 22,
+      "checkpoint": "history_control/epoch-22.pt",
+      "checkpoint_sha256": "c33fa3887357676a12889d014f41776af824a4016826b9e512a89d9aeff0c0ea",
+      "thresholds": {
+        "primary": 0.4146749973297119,
+        "native_only": 0.6450038552284241,
+        "real_80": 0.539854407310486,
+        "real_90": 0.6600035429000856
+      },
+      "inference": {
+        "profile": "native",
+        "patches": "fixed 3x3 grid of 128px raw RGB patches",
+        "aggregation": "NativeTextureBase mean/learned-attention feature pool",
+        "tta": false,
+        "ensemble": false
+      },
+      "protocol_sha256": "116f28a5fcb7d5239f7a645fa3b4cd907a9a55645ded33aeb750bd1f93089f51",
+      "initial_weights_sha256": "feea09d01c521cd9c53a210898dacffda7d27657acffcb168b4677f209474b30",
+      "selected_on": "select_only",
+      "calibrated_on": "calibrate_only",
+      "calibration_objective": {
+        "worst_profile_balanced_accuracy": 0.835,
+        "mean_profile_balanced_accuracy": 0.8714999999999999,
+        "by_profile": {
+          "native": 0.9375,
+          "jpeg_resize": 0.8525,
+          "resize_jpeg": 0.84,
+          "canvas_chain": 0.835,
+          "soft_chain": 0.8925000000000001
+        }
+      },
+      "test_accessed": false,
+      "lock_created_utc": "2026-11-27T15:02:30Z",
+      "reused_from_lock_sha256": "58d55f231799180f74a517b9a650addfecd7106df138db7e4ac3ad81d785e7c6",
+      "original_checkpoint_protocol_sha256": "5effbdf04bb31ba41a790296216e30be2e72f7591acf1fa2335a027926bb6b69",
+      "reused_without_reselection": true,
+      "training_seed": 42
+    },
+    "baseline_seed17": {
+      "normalization": "batch",
+      "initial_parameter_sha256": "86debcad1b998123f50001ac0dfce25409b5a7346840e632fbc0607329761099",
+      "objective": "patch_evidence",
+      "detail_family": "chroma",
+      "backbone": "baseline",
+      "training_seed": 17,
+      "arm": "baseline_seed17",
+      "epoch": 23,
+      "checkpoint": "baseline_seed17/epoch-23.pt",
+      "checkpoint_sha256": "860dc2336b4ddd8b14fdd98396c379f175a875c55f9c1f5c5c47364955a910db",
+      "thresholds": {
+        "primary": 0.4990555942058563,
+        "native_only": 0.8074361681938171,
+        "real_80": 0.6942219734191896,
+        "real_90": 0.7972769141197206
+      },
+      "inference": {
+        "profile": "native",
+        "patches": "fixed 3x3 grid of 128px raw RGB patches",
+        "aggregation": "NativeTextureBase mean/learned-attention feature pool",
+        "tta": false,
+        "ensemble": false
+      },
+      "protocol_sha256": "116f28a5fcb7d5239f7a645fa3b4cd907a9a55645ded33aeb750bd1f93089f51",
+      "initial_weights_sha256": "8b7b23d4cd1dcd522a34da8210392416a56540cc4b4dc7837b99d8e5739e7a57",
+      "selected_on": "select_only",
+      "calibrated_on": "calibrate_only",
+      "calibration_objective": {
+        "worst_profile_balanced_accuracy": 0.8125,
+        "mean_profile_balanced_accuracy": 0.8484999999999999,
+        "by_profile": {
+          "native": 0.915,
+          "jpeg_resize": 0.8225,
+          "resize_jpeg": 0.815,
+          "canvas_chain": 0.8125,
+          "soft_chain": 0.8775
+        }
+      },
+      "test_accessed": false,
+      "lock_created_utc": "2026-11-27T15:28:24Z"
+    },
+    "delayed_seed17": {
+      "normalization": "batch",
+      "initial_parameter_sha256": "86debcad1b998123f50001ac0dfce25409b5a7346840e632fbc0607329761099",
+      "objective": "patch_evidence",
+      "detail_family": "chroma",
+      "backbone": "delayed_stride",
+      "training_seed": 17,
+      "arm": "delayed_seed17",
+      "epoch": 23,
+      "checkpoint": "delayed_seed17/epoch-23.pt",
+      "checkpoint_sha256": "2b1e184412bb0b0dd786a4d03a1033b3ea70d7ba9ec8affa059ed4df584c8d85",
+      "thresholds": {
+        "primary": 0.48046785593032837,
+        "native_only": 0.8011992573738098,
+        "real_80": 0.6339888572692872,
+        "real_90": 0.7741613984107972
+      },
+      "inference": {
+        "profile": "native",
+        "patches": "fixed 3x3 grid of 128px raw RGB patches",
+        "aggregation": "NativeTextureBase mean/learned-attention feature pool",
+        "tta": false,
+        "ensemble": false
+      },
+      "protocol_sha256": "116f28a5fcb7d5239f7a645fa3b4cd907a9a55645ded33aeb750bd1f93089f51",
+      "initial_weights_sha256": "8b7b23d4cd1dcd522a34da8210392416a56540cc4b4dc7837b99d8e5739e7a57",
+      "selected_on": "select_only",
+      "calibrated_on": "calibrate_only",
+      "calibration_objective": {
+        "worst_profile_balanced_accuracy": 0.8225,
+        "mean_profile_balanced_accuracy": 0.858,
+        "by_profile": {
+          "native": 0.9275,
+          "jpeg_resize": 0.86,
+          "resize_jpeg": 0.8325,
+          "canvas_chain": 0.8225,
+          "soft_chain": 0.8474999999999999
+        }
+      },
+      "test_accessed": false,
+      "lock_created_utc": "2026-11-27T15:28:37Z"
+    },
+    "delayed_two_seed42": {
+      "normalization": "batch",
+      "initial_parameter_sha256": "fdf6fb00b7438f5651cb3109d7cddaaa7a717c0cb9f7d4ae976a1bea365326ed",
+      "objective": "patch_evidence",
+      "detail_family": "chroma",
+      "backbone": "delayed_two",
+      "training_seed": 42,
+      "arm": "delayed_two_seed42",
+      "epoch": 23,
+      "checkpoint": "delayed_two_seed42/epoch-23.pt",
+      "checkpoint_sha256": "90f44e53bff27db853574006728da947290325cb1c16adac6d4f597f023a2e06",
+      "thresholds": {
+        "primary": 0.4197485148906708,
+        "native_only": 0.857373833656311,
+        "real_80": 0.5924484729766847,
+        "real_90": 0.7413100600242616
+      },
+      "inference": {
+        "profile": "native",
+        "patches": "fixed 3x3 grid of 128px raw RGB patches",
+        "aggregation": "NativeTextureBase mean/learned-attention feature pool",
+        "tta": false,
+        "ensemble": false
+      },
+      "protocol_sha256": "116f28a5fcb7d5239f7a645fa3b4cd907a9a55645ded33aeb750bd1f93089f51",
+      "initial_weights_sha256": "feea09d01c521cd9c53a210898dacffda7d27657acffcb168b4677f209474b30",
+      "selected_on": "select_only",
+      "calibrated_on": "calibrate_only",
+      "calibration_objective": {
+        "worst_profile_balanced_accuracy": 0.825,
+        "mean_profile_balanced_accuracy": 0.8610000000000001,
+        "by_profile": {
+          "native": 0.935,
+          "jpeg_resize": 0.8325,
+          "resize_jpeg": 0.825,
+          "canvas_chain": 0.8275,
+          "soft_chain": 0.885
+        }
+      },
+      "test_accessed": false,
+      "lock_created_utc": "2026-11-27T15:27:24Z"
+    }
+  },
+  "selection_after_test_forbidden": true
+}

@@ -1,0 +1,22 @@
+{
+  "plan_sha256": "4c7075e5c297791ced5b92fe491cb7266cf0a78649f22d6ef428eb1a9de0dcc8",
+  "chosen": "quadrant_mean",
+  "thresholds": {
+    "primary": 0.42197585105895996,
+    "native_only": 0.7066327333450317,
+    "real_80": 0.5227439999580384,
+    "real_90": 0.6475924253463746
+  },
+  "calibration_objective": {
+    "worst_profile_balanced_accuracy": 0.835,
+    "mean_profile_balanced_accuracy": 0.8744999999999999,
+    "by_profile": {
+      "native": 0.95,
+      "jpeg_resize": 0.8500000000000001,
+      "resize_jpeg": 0.835,
+      "canvas_chain": 0.8400000000000001,
+      "soft_chain": 0.8975
+    }
+  },
+  "test_accessed": false
+}

@@ -1,0 +1,7 @@
+{
+  "parent_protocol_sha256": "510b800fee550116c16451946b678f7df37eac4d1b45d91bd7757c5fbad37ccf",
+  "all_roles_preserved": true,
+  "source_probes_use_only_original_training_6400": true,
+  "review_previously_reported": true,
+  "training_audit_sha256": "a62fdef007ba7c078aee7630d71bf6deef98fa21305f89cc8f7eceaac8e396df"
+}

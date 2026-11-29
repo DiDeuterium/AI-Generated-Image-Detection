@@ -1,0 +1,123 @@
+{
+  "seed": 42,
+  "epochs": 24,
+  "batch_images": 32,
+  "patches_per_image": 4,
+  "updates_per_epoch": 200,
+  "amp": false,
+  "lr": 0.001,
+  "min_lr": 3e-05,
+  "weight_decay": 0.02,
+  "candidate": "patch_evidence",
+  "detail_family": "chroma",
+  "stress_profiles": {
+    "jpeg_resize": {
+      "branch": "jpeg_resize",
+      "side": 374,
+      "kernel": 1,
+      "quality": 81,
+      "subsampling": 2
+    },
+    "resize_jpeg": {
+      "branch": "resize_jpeg",
+      "side": 579,
+      "kernel": 0,
+      "quality": 89,
+      "subsampling": 0
+    },
+    "canvas_chain": {
+      "branch": "canvas_chain",
+      "side": 421,
+      "kernel": 1,
+      "quality": 86,
+      "subsampling": 2
+    },
+    "soft_chain": {
+      "branch": "soft_chain",
+      "side": 457,
+      "kernel": 2,
+      "quality": 83,
+      "subsampling": 0
+    }
+  },
+  "selection": "maximize worst AUROC of five profiles plus native sharp-reversal diagnostic; tie native AUROC then earlier epoch",
+  "calibration": "primary maximizes worst-profile balanced accuracy on calibration only, ties mean accuracy, nearest .5 then larger threshold",
+  "augmentation": {
+    "mixture": {
+      "light": 0.2,
+      "jpeg_resize": 0.5,
+      "resize_jpeg": 0.3
+    },
+    "scale_uniform": [
+      0.55,
+      1.25
+    ],
+    "quality_uniform_integer": [
+      65,
+      95
+    ],
+    "subsampling": [
+      0,
+      2
+    ],
+    "kernels": [
+      "bilinear",
+      "bicubic",
+      "lanczos"
+    ],
+    "parameters_exactly_paired_across_labels": true
+  },
+  "arms": [
+    "control",
+    "canonical_crop"
+  ],
+  "crop": {
+    "probability": 0.25,
+    "min_side": 336,
+    "max_side": 480,
+    "kernel": "LANCZOS",
+    "placement": "center",
+    "stage": "before_original_processing"
+  },
+  "grid_points": 4,
+  "selection_and_calibration_profiles": [
+    "native",
+    "jpeg_resize",
+    "resize_jpeg",
+    "canvas_chain",
+    "soft_chain"
+  ],
+  "review_views": {
+    "native": [
+      "identity",
+      512
+    ],
+    "crop_mild": [
+      "crop_resize",
+      455
+    ],
+    "crop_strong": [
+      "crop_resize",
+      341
+    ],
+    "down_up": [
+      "down_up",
+      384
+    ]
+  },
+  "model_spec": {
+    "initial_parameter_sha256": "fdf6fb00b7438f5651cb3109d7cddaaa7a717c0cb9f7d4ae976a1bea365326ed",
+    "initial_weights_sha256": "feea09d01c521cd9c53a210898dacffda7d27657acffcb168b4677f209474b30",
+    "parameters": 225816
+  },
+  "test_accessed": false,
+  "fingerprints": {
+    "fqm/transfer26_20261128/experiment.py": "bc08bb048ae09a5bb808321fdf7f6b772a6b291c7a3dc79c399e18f8fda93ffb",
+    "fqm/transfer26_20261128/job.sbatch": "fc97aab59091b118ee3da9be3ec740627edfbf19d02a16e60c0758fce16529e4",
+    "fqm/transfer25_20261128/diagnose.py": "778a4ef023e8de5d462f516f129bbdd89b131f5f6d584674322326743c2d669b",
+    "fqm/transfer16_20261127/protocol/protocol.json": "5effbdf04bb31ba41a790296216e30be2e72f7591acf1fa2335a027926bb6b69",
+    "fqm/transfer22_20261128/experiment.py": "f644e8d632624312988ef31c3b9689c634c131b024c3b353747831f636313f55",
+    "fqm/transfer21_20261128/protocol/protocol.json": "88fb171b4131e64ae2b66733f6ef78bc45df8147d4eae8ed1ccf22e1065ca758",
+    "dataset-new/train_val.csv": "71b2b8cca2cfd57a4a217403e74a6a4362d941ec36ab2f0a9a8bacc3bd1cd759"
+  }
+}

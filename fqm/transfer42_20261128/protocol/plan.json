@@ -1,0 +1,22 @@
+{
+  "source_plan_sha256": "4c7075e5c297791ced5b92fe491cb7266cf0a78649f22d6ef428eb1a9de0dcc8",
+  "source_lock_sha256": "baeec856766d48941d98c70286c40671c644d8f53f7af5ad9eaf4c5c2446adf8",
+  "files": {
+    "experiment.py": "bb149df291284ac52ac801ccd78b909c6829d693ed72f620c7d8b808dbf1d3ce",
+    "job.sbatch": "ed3878e5aef6c3257da25e81bd274e5c2b1e5ee9694881ce2809eacb2d547344"
+  },
+  "region_thresholds": {
+    "primary": 0.42197585105895996,
+    "native_only": 0.7066327333450317,
+    "real_80": 0.5227439999580384,
+    "real_90": 0.6475924253463746
+  },
+  "fit_profiles": [
+    "native",
+    "canvas_chain"
+  ],
+  "fit_images": 6400,
+  "ridge": 0.05,
+  "coef_bound": 0.5,
+  "test_accessed": false
+}

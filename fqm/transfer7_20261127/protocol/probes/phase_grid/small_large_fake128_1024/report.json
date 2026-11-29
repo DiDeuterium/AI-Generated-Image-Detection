@@ -1,0 +1,48 @@
+{
+  "n": 1310,
+  "accuracy": 0.4763358778625954,
+  "real_recall": 0.22381930184804927,
+  "fake_recall": 0.6257594167679222,
+  "auroc": 0.5311189343339963,
+  "threshold": 0.5,
+  "predicted_fake": 893,
+  "balanced_accuracy": 0.4247893593079858,
+  "objective": "phase_grid",
+  "fold": "small_large_fake128_1024",
+  "fit_n": 5090,
+  "heldout_n": 1310,
+  "initial_parameter_sha256": "fdf6fb00b7438f5651cb3109d7cddaaa7a717c0cb9f7d4ae976a1bea365326ed",
+  "protocol_sha256": "6b55586b0272ab9f9a7a536c0fe18cd4604771e7dd7d352bbe7a4e890db60b70",
+  "source_folds_sha256": "6dca301ec6fa3075c3cdd10a0aeecd34bbb029d8d1287f022f03114598ef1aa8",
+  "updates": 600,
+  "stress_aurocs": {
+    "jpeg_resize": 0.6278714374465134,
+    "resize_jpeg": 0.5038959483634022
+  },
+  "by_source_pair_auroc": {
+    "fake_native_1024 vs real_large": 0.5604166666666667,
+    "fake_native_128 vs real_large": 0.9889707889707889,
+    "fake_native_1024 vs real_small": 0.1486196919596241,
+    "fake_native_128 vs real_small": 0.8724137547666959
+  },
+  "roc_diagnostics": {
+    "0.8": {
+      "n": 1310,
+      "accuracy": 0.5221374045801527,
+      "real_recall": 0.8008213552361396,
+      "fake_recall": 0.3572296476306197,
+      "auroc": 0.5311189343339963,
+      "threshold": 0.9549123644828797,
+      "predicted_fake": 391
+    },
+    "0.9": {
+      "n": 1310,
+      "accuracy": 0.5122137404580153,
+      "real_recall": 0.9014373716632443,
+      "fake_recall": 0.2818955042527339,
+      "auroc": 0.5311189343339963,
+      "threshold": 0.9600419998168946,
+      "predicted_fake": 280
+    }
+  }
+}

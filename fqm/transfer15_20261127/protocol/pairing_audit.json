@@ -1,0 +1,20 @@
+{
+  "training_only": true,
+  "train_images": 6400,
+  "manifest_sha256": "efc3b0000dcc265e96662b029356e9a2ed4ae67599e70d3d0b2319fd1a4027f5",
+  "descriptor": "equal family-scaled 4x4 RGB BOX thumbnail channel mean and centered coarse layout",
+  "seed": 2542026,
+  "independent_random_pools_per_schedule": 4,
+  "schedules": 4,
+  "random_pairing_distances": {
+    "mean": 3.9742723365579717,
+    "median": 3.149826563744355,
+    "p90": 7.4941319400588196
+  },
+  "matched_pairing_distances": {
+    "mean": 0.8705421989922726,
+    "median": 0.7751152598162283,
+    "p90": 1.497896501695895
+  },
+  "mean_distinct_partners_per_real": 3.5475
+}

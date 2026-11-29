@@ -1,0 +1,110 @@
+{
+  "raw": {
+    "parity": {
+      "real_median": 1.0039110846322603,
+      "fake_median": 1.0514166431483791,
+      "absolute_median_gap": 0.04750555851611882,
+      "direction_free_auroc": 0.8935546875
+    },
+    "block8": {
+      "real_median": 0.9983139932155609,
+      "fake_median": 1.0428226590156555,
+      "absolute_median_gap": 0.044508665800094604,
+      "direction_free_auroc": 0.7718353271484375
+    },
+    "laplacian": {
+      "real_median": 0.04443339817225933,
+      "fake_median": 0.024556972086429596,
+      "absolute_median_gap": 0.019876426085829735,
+      "direction_free_auroc": 0.6450958251953125
+    },
+    "patch_parity": {
+      "real_median": 1.0163888261802128,
+      "fake_median": 1.0689652249204218,
+      "absolute_median_gap": 0.05257639874020903,
+      "direction_free_auroc": 0.8556976318359375
+    },
+    "patch_laplacian": {
+      "real_median": 0.04795675918770333,
+      "fake_median": 0.025585377394842606,
+      "absolute_median_gap": 0.02237138179286072,
+      "direction_free_auroc": 0.6346282958984375
+    }
+  },
+  "history_control": {
+    "parity": {
+      "real_median": 1.0095765913397137,
+      "fake_median": 1.0346813345001342,
+      "absolute_median_gap": 0.02510474316042055,
+      "direction_free_auroc": 0.72216796875
+    },
+    "block8": {
+      "real_median": 1.035100171963374,
+      "fake_median": 1.045341451962789,
+      "absolute_median_gap": 0.010241279999415154,
+      "direction_free_auroc": 0.541259765625
+    },
+    "laplacian": {
+      "real_median": 0.046038745281596974,
+      "fake_median": 0.027336711374421917,
+      "absolute_median_gap": 0.018702033907175057,
+      "direction_free_auroc": 0.656341552734375
+    },
+    "patch_parity": {
+      "real_median": 1.0236305508462338,
+      "fake_median": 1.0541028882892856,
+      "absolute_median_gap": 0.030472337443051778,
+      "direction_free_auroc": 0.71575927734375
+    },
+    "patch_laplacian": {
+      "real_median": 0.05045056143232311,
+      "fake_median": 0.028805895786111556,
+      "absolute_median_gap": 0.021644665646211557,
+      "direction_free_auroc": 0.64434814453125
+    }
+  },
+  "multi_history": {
+    "parity": {
+      "real_median": 1.0051611460033416,
+      "fake_median": 1.015138658372353,
+      "absolute_median_gap": 0.009977512369011343,
+      "direction_free_auroc": 0.749267578125
+    },
+    "block8": {
+      "real_median": 1.004463920990626,
+      "fake_median": 1.014056364695231,
+      "absolute_median_gap": 0.00959244370460488,
+      "direction_free_auroc": 0.6006622314453125
+    },
+    "laplacian": {
+      "real_median": 0.037003315053880215,
+      "fake_median": 0.021336891067524753,
+      "absolute_median_gap": 0.01566642398635546,
+      "direction_free_auroc": 0.657806396484375
+    },
+    "patch_parity": {
+      "real_median": 1.01827772629145,
+      "fake_median": 1.0361880755125363,
+      "absolute_median_gap": 0.017910349221086364,
+      "direction_free_auroc": 0.7111663818359375
+    },
+    "patch_laplacian": {
+      "real_median": 0.04176333760066579,
+      "fake_median": 0.022463545397234462,
+      "absolute_median_gap": 0.01929979220343133,
+      "direction_free_auroc": 0.64453125
+    }
+  },
+  "gate": {
+    "criteria": "parity median-gap reduction >=20%; full-image and patch parity AUROC increase <=0.02; sharpness retention >=25%",
+    "parity_gap_reduction": 0.602564650621815,
+    "sharpness_retention_min": 0.7805215036761517,
+    "parity_auroc_increase": 0.027099609375,
+    "patch_parity_auroc_increase": -0.0045928955078125,
+    "passed": false
+  },
+  "pairs": 256,
+  "repeats": 3,
+  "scope": "training_only",
+  "multi_fraction": 0.5859375
+}

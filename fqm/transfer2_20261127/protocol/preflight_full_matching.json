@@ -1,0 +1,84 @@
+{
+  "raw": {
+    "parity": {
+      "real_median": 1.0043847664817336,
+      "fake_median": 1.0415418679451076,
+      "absolute_median_gap": 0.03715710146337403,
+      "direction_free_auroc": 0.88861083984375
+    },
+    "block8": {
+      "real_median": 0.99998539686203,
+      "fake_median": 1.033726453781128,
+      "absolute_median_gap": 0.0337410569190979,
+      "direction_free_auroc": 0.726593017578125
+    },
+    "laplacian": {
+      "real_median": 0.04445839487016201,
+      "fake_median": 0.029300063848495483,
+      "absolute_median_gap": 0.015158331021666527,
+      "direction_free_auroc": 0.628204345703125
+    }
+  },
+  "history_control": {
+    "parity": {
+      "real_median": 1.0104895873159654,
+      "fake_median": 1.0290850452175033,
+      "absolute_median_gap": 0.018595457901537937,
+      "direction_free_auroc": 0.7066802978515625
+    },
+    "block8": {
+      "real_median": 1.039966026941935,
+      "fake_median": 1.0437423884868622,
+      "absolute_median_gap": 0.0037763615449271093,
+      "direction_free_auroc": 0.5397186279296875
+    },
+    "laplacian": {
+      "real_median": 0.0442693264534076,
+      "fake_median": 0.027715230205406748,
+      "absolute_median_gap": 0.016554096248000853,
+      "direction_free_auroc": 0.6451873779296875
+    }
+  },
+  "sharpness_match": {
+    "parity": {
+      "real_median": 1.0080527112263933,
+      "fake_median": 1.0222139141758715,
+      "absolute_median_gap": 0.014161202949478202,
+      "direction_free_auroc": 0.6918487548828125
+    },
+    "block8": {
+      "real_median": 1.0260814825693765,
+      "fake_median": 1.0417646765708923,
+      "absolute_median_gap": 0.015683194001515854,
+      "direction_free_auroc": 0.5738372802734375
+    },
+    "laplacian": {
+      "real_median": 0.03458892383302252,
+      "fake_median": 0.03211291662106911,
+      "absolute_median_gap": 0.0024760072119534085,
+      "direction_free_auroc": 0.5676422119140625
+    }
+  },
+  "gate": {
+    "criteria": "sharpness median-gap reduction >=60%, sharpness direction-free AUROC <=0.60, parity AUROC increases <=0.03, median target error <=20%",
+    "sharpness_gap_reduction": 0.8504293333287571,
+    "median_relative_target_error": 0.0160685865006926,
+    "sharpness_direction_free_auroc": 0.5676422119140625,
+    "parity_auroc_increase": -0.01483154296875,
+    "passed": true
+  },
+  "pairs": 256,
+  "repeats": 3,
+  "scope": "training_only",
+  "settings": {
+    "range": [
+      0.012714356184005737,
+      0.07803704589605333
+    ],
+    "distribution": "log uniform, exact paired target across labels",
+    "source": "only 6400 training images, pooled class-balanced raw sharpness",
+    "blur_radius": 1.5,
+    "max_gain": 6.0,
+    "solver_steps": 9
+  }
+}

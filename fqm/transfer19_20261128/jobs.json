@@ -1,0 +1,9 @@
+{
+  "smoke": "7602",
+  "train_array": "7603",
+  "evaluate": "7604",
+  "train_arms": {
+    "0": "average_pool",
+    "1": "phase_projection"
+  }
+}

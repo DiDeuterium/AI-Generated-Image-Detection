@@ -1,0 +1,57 @@
+{
+  "architecture": "OpenAI CLIP ViT-L/14 visual encoder",
+  "weights_url": "https://openaipublic.azureedge.net/clip/models/b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836/ViT-L-14.pt",
+  "weights_sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836",
+  "source_protocol_sha256": "88fb171b4131e64ae2b66733f6ef78bc45df8147d4eae8ed1ccf22e1065ca758",
+  "manifest_sha256": "efc3b0000dcc265e96662b029356e9a2ed4ae67599e70d3d0b2319fd1a4027f5",
+  "train_val_sha256": "71b2b8cca2cfd57a4a217403e74a6a4362d941ec36ab2f0a9a8bacc3bd1cd759",
+  "code_sha256": {
+    "finetune.py": "7d58a98791e28a845938d25110ef34697a6c5615acef9ddd59fab60a47369794",
+    "job.sbatch": "4599fde0755e3b29d45a15ec8093a02187ce72ee564c306f6792a80015ce3c1c",
+    "upstream/clip_model.py": "9902cbe5ee90a1da2aa3e6f043e8a23dc1f8831193b963785c9af03d5c7bef2c",
+    "upstream/revision.txt": "d551e5f371222d774e9d80eb6886524621759ade48b1c3719dd3cbde94b1f319"
+  },
+  "seed": 42,
+  "epochs": 10,
+  "batch_images": 32,
+  "updates_per_epoch": 200,
+  "normalization": {
+    "mean": [
+      0.48145466,
+      0.4578275,
+      0.40821073
+    ],
+    "std": [
+      0.26862954,
+      0.26130258,
+      0.27577711
+    ]
+  },
+  "clip_input_side": 224,
+  "train_views": "Bicubic whole image and one random native 224 crop",
+  "eval_views": "Bicubic whole image and four native 224 corner crops",
+  "pooling": "Equal-weight whole and local pooled L2-normalized projected CLIP features",
+  "unfrozen": [
+    "visual.transformer.resblocks.22",
+    "visual.transformer.resblocks.23",
+    "visual.ln_post",
+    "head"
+  ],
+  "lr": {
+    "encoder_tail": 5e-06,
+    "head": 0.0005
+  },
+  "weight_decay": 0.01,
+  "schedule": "linear warmup over one epoch then cosine to 10 percent",
+  "precision": "BF16 autocast",
+  "profiles": [
+    "native",
+    "jpeg_resize",
+    "resize_jpeg",
+    "canvas_chain",
+    "soft_chain"
+  ],
+  "selection": "maximize worst AUROC of five profiles plus native sharp-reversal diagnostic; tie native AUROC then earlier epoch",
+  "calibration": "primary maximizes worst-profile balanced accuracy on calibration only, ties mean accuracy, nearest .5 then larger threshold",
+  "test_accessed": false
+}

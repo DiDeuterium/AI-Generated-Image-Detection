@@ -285,8 +285,12 @@ def cache_training_views(samples, table, deadline, *, include_anchors=False, acq
     )
     if include_anchors:
         fields += (((PATCH_COUNT,), bool),)
-    storage = [[np.empty((len(samples), *shape), dtype=dtype) for shape, dtype in fields] for _ in range(2)]
     render = partial(training_pair, table=table, include_anchors=include_anchors, acquisitions=acquisitions)
+    return cache_rendered_pairs(samples, deadline, fields, render)
+
+
+def cache_rendered_pairs(samples, deadline, fields, render):
+    storage = [[np.empty((len(samples), *shape), dtype=dtype) for shape, dtype in fields] for _ in range(2)]
     with ThreadPoolExecutor(max_workers=4) as workers:
         for start in range(0, len(samples), 16):
             check_time(deadline)

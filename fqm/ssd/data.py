@@ -15,7 +15,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 import torch
-from PIL import Image
+from PIL import Image, ImageFilter
 from torch.utils.data import DataLoader, Dataset
 from torchvision import transforms as T
 
@@ -81,6 +81,39 @@ class EnsureMinSize:
                           Image.BILINEAR)
 
 
+class RandomResample:
+    """以随机倍率对整个图像重采样（两类等概率）。
+
+    新数据集的训练图统一是 512×512，但其中约 43% 的生成图是原始 256×256/128×128
+    被整数倍放大得到的，带有 2×2/4×4 网格；测试图则全部是从更大原图缩小来的。
+    随机倍率（含放大与缩小）配合 LANCZOS 能同时抹掉这类网格、并覆盖测试端的缩小档。
+    """
+
+    def __init__(self, prob: float = 1.0, scale_min: float = 0.5, scale_max: float = 1.6,
+                 blur_prob: float = 0.2, blur_min: float = 0.3, blur_max: float = 0.8):
+        if not 0.0 <= prob <= 1.0:
+            raise ValueError('prob must be in [0, 1]')
+        if not 0.0 < scale_min <= scale_max:
+            raise ValueError('scale range must satisfy 0 < min <= max')
+        self.prob = float(prob)
+        self.scale_min = float(scale_min)
+        self.scale_max = float(scale_max)
+        self.blur_prob = float(blur_prob)
+        self.blur_min = float(blur_min)
+        self.blur_max = float(blur_max)
+
+    def __call__(self, img: Image.Image) -> Image.Image:
+        if random.random() >= self.prob:
+            return img
+        scale = random.uniform(self.scale_min, self.scale_max)
+        width, height = img.size
+        img = img.resize((max(8, int(round(width * scale))), max(8, int(round(height * scale)))),
+                         Image.Resampling.LANCZOS)
+        if random.random() < self.blur_prob:
+            img = img.filter(ImageFilter.GaussianBlur(random.uniform(self.blur_min, self.blur_max)))
+        return img
+
+
 class JpegAugment:
     """以概率 p 对图像做一次随机质量的 JPEG 重编码（两类等概率施加）。"""
 
@@ -117,6 +150,10 @@ def _geometry_ops(input_size: int, resize_size: Optional[int], train: bool,
         if (aug.get('jpeg_aug') or {}).get('prob', 0.):
             raise ValueError('Specify domain_shift or jpeg_aug, not both')
         ops.insert(0, RandomDomainShift(**domain_shift))
+
+    resample = aug.get('resample') if train else None
+    if resample is not None:
+        ops.insert(0, RandomResample(**resample))
 
     if train:
         if mode == 'rrc':

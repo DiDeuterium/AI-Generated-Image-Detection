@@ -1,0 +1,8 @@
+{
+  "arm": "native_curriculum",
+  "epoch": 20,
+  "sha256": "5aa9750885da7cdf3ee03243e047d8e4c1e0c9be7f7bcd8eb256854b8bac80b0",
+  "plan_sha256": "1f56633163454ea4879080f1b95efa235d74032e34c05d1f0866eb110d891b0e",
+  "initial_sha256": "feea09d01c521cd9c53a210898dacffda7d27657acffcb168b4677f209474b30",
+  "test_accessed": false
+}

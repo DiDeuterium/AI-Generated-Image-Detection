@@ -1,0 +1,10 @@
+{
+  "smoke": "7576",
+  "train_array": "7577",
+  "evaluate": "7578",
+  "train_arms": {
+    "0": "matched_ce",
+    "1": "random_rank",
+    "2": "matched_rank"
+  }
+}
