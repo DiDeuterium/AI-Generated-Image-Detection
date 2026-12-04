@@ -1,0 +1,25 @@
+{
+  "members": [
+    "control",
+    "gap42",
+    "gap101",
+    "gap202",
+    "gap303"
+  ],
+  "weights": {
+    "control": 0.5,
+    "gap42": 0.125,
+    "gap101": 0.125,
+    "gap202": 0.125,
+    "gap303": 0.125
+  },
+  "scorer": "quadrant_mean",
+  "scorer_bands": {
+    "grid16": 0.9986507936507937,
+    "quadrant_mean": 0.9980158730158731
+  },
+  "threshold": 0.5123046021908522,
+  "threshold_rule": "median of unlabeled test combined score (50/50 prior)",
+  "calibrate_median_threshold": 0.4166972680638234,
+  "test_accessed": false
+}

@@ -1,0 +1,31 @@
+{
+  "members": [
+    "control",
+    "gap_pure"
+  ],
+  "weights": [
+    0.5,
+    0.5
+  ],
+  "scorer": "grid16",
+  "scorer_bands": {
+    "grid16": 0.9988492063492064,
+    "quadrant_mean": 0.9982142857142855
+  },
+  "threshold": -0.8162464559889133,
+  "calibration_objective": {
+    "worst_profile_balanced_accuracy": 0.95,
+    "mean_profile_balanced_accuracy": 0.9533333333333333,
+    "by_profile": {
+      "native": 0.95,
+      "gap2": 0.95,
+      "gap3": 0.96
+    }
+  },
+  "profiles": [
+    "gap1",
+    "gap2",
+    "gap3"
+  ],
+  "test_accessed": false
+}

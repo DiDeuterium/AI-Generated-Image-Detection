@@ -1,0 +1,55 @@
+{
+  "reference_is_offline_not_official_ground_truth": true,
+  "target_accuracy": 0.8,
+  "members": [
+    "control",
+    "gap42",
+    "gap101",
+    "gap202",
+    "gap303"
+  ],
+  "weights": {
+    "control": 0.5,
+    "gap42": 0.125,
+    "gap101": 0.125,
+    "gap202": 0.125,
+    "gap303": 0.125
+  },
+  "scorer": "quadrant_mean",
+  "threshold": 0.5123046021908522,
+  "test": {
+    "n": 1000,
+    "accuracy": 0.786,
+    "real_recall": 0.786,
+    "fake_recall": 0.786,
+    "auroc": 0.8798079999999999,
+    "threshold": 0.5123046021908522,
+    "predicted_fake": 500
+  },
+  "control": {
+    "n": 1000,
+    "accuracy": 0.782,
+    "real_recall": 0.812,
+    "fake_recall": 0.752,
+    "auroc": 0.8505480000000001,
+    "threshold": 0.42197585105895996,
+    "predicted_fake": 470
+  },
+  "paired_gain_vs_control": {
+    "estimate": 0.004,
+    "rescued": 42,
+    "lost": 38,
+    "bootstrap_95_interval": [
+      -0.013,
+      0.022
+    ]
+  },
+  "diagnostics": {
+    "auroc": 0.8798079999999999,
+    "oracle_accuracy": 0.796,
+    "test_median_accuracy": 0.786,
+    "calibrate_median_threshold": 0.4166972680638234,
+    "calibrate_median_accuracy": 0.788,
+    "predicted_fake": 500
+  }
+}

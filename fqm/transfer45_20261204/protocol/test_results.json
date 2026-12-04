@@ -1,0 +1,111 @@
+{
+  "reference_is_offline_not_official_ground_truth": true,
+  "target_accuracy": 0.8,
+  "scoring": "4x4 grid 128px + quadrant-mean bag",
+  "arms": {
+    "control": {
+      "epoch": null,
+      "scorer": "quadrant_mean",
+      "grid16": {
+        "n": 1000,
+        "accuracy": 0.778,
+        "real_recall": 0.804,
+        "fake_recall": 0.752,
+        "auroc": 0.852644,
+        "threshold": 0.41601669788360596,
+        "predicted_fake": 474
+      },
+      "quadrant_mean": {
+        "n": 1000,
+        "accuracy": 0.782,
+        "real_recall": 0.812,
+        "fake_recall": 0.752,
+        "auroc": 0.8505480000000001,
+        "threshold": 0.42197585105895996,
+        "predicted_fake": 470
+      }
+    },
+    "gap_matched": {
+      "epoch": 21,
+      "scorer": "grid16",
+      "grid16": {
+        "n": 1000,
+        "accuracy": 0.727,
+        "real_recall": 0.72,
+        "fake_recall": 0.734,
+        "auroc": 0.8074800000000001,
+        "threshold": 0.5225964784622192,
+        "predicted_fake": 507
+      },
+      "quadrant_mean": {
+        "n": 1000,
+        "accuracy": 0.738,
+        "real_recall": 0.71,
+        "fake_recall": 0.766,
+        "auroc": 0.813244,
+        "threshold": 0.4805966019630432,
+        "predicted_fake": 528
+      }
+    },
+    "gap_pure": {
+      "epoch": 23,
+      "scorer": "grid16",
+      "grid16": {
+        "n": 1000,
+        "accuracy": 0.755,
+        "real_recall": 0.83,
+        "fake_recall": 0.68,
+        "auroc": 0.85712,
+        "threshold": 0.6912972927093506,
+        "predicted_fake": 425
+      },
+      "quadrant_mean": {
+        "n": 1000,
+        "accuracy": 0.777,
+        "real_recall": 0.788,
+        "fake_recall": 0.766,
+        "auroc": 0.858292,
+        "threshold": 0.5773782730102539,
+        "predicted_fake": 489
+      }
+    }
+  },
+  "paired_gain_vs_control": {
+    "gap_matched/grid16": {
+      "estimate": -0.051,
+      "rescued": 57,
+      "lost": 108,
+      "bootstrap_95_interval": [
+        -0.076,
+        -0.027
+      ]
+    },
+    "gap_matched/quadrant_mean": {
+      "estimate": -0.044,
+      "rescued": 61,
+      "lost": 105,
+      "bootstrap_95_interval": [
+        -0.069,
+        -0.019
+      ]
+    },
+    "gap_pure/grid16": {
+      "estimate": -0.023,
+      "rescued": 88,
+      "lost": 111,
+      "bootstrap_95_interval": [
+        -0.051,
+        0.004
+      ]
+    },
+    "gap_pure/quadrant_mean": {
+      "estimate": -0.005,
+      "rescued": 86,
+      "lost": 91,
+      "bootstrap_95_interval": [
+        -0.032,
+        0.02
+      ]
+    }
+  }
+}

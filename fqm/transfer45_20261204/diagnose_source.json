@@ -1,0 +1,23 @@
+{
+  "n": 800,
+  "models": {
+    "control": {
+      "grid16": {
+        "auroc": 0.92195
+      },
+      "quadrant_mean": {
+        "auroc": 0.9218437500000001
+      },
+      "by_group": {}
+    },
+    "group_matched": {
+      "grid16": {
+        "auroc": 0.99663125
+      },
+      "quadrant_mean": {
+        "auroc": 0.99646875
+      },
+      "by_group": {}
+    }
+  }
+}

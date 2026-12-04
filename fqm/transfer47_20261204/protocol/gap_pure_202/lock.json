@@ -1,0 +1,103 @@
+{
+  "arm": "gap_pure_202",
+  "epoch": 24,
+  "scorer": "grid16",
+  "scorer_bands": {
+    "grid16": 0.9983630952380951,
+    "quadrant_mean": 0.9982142857142857
+  },
+  "checkpoint": "gap_pure_202/gap_pure_202/epoch-24.pt",
+  "checkpoint_sha256": "1b4e42ccf676fbfef292c52dacf20b12e13b75c461f21c26b132171558a48261",
+  "thresholds": {
+    "grid16": {
+      "thresholds": {
+        "primary": 0.6531633138656616,
+        "native_only": 0.7336119413375854,
+        "real_80": 0.10454510897397996,
+        "real_90": 0.5633578300476075
+      },
+      "objective": {
+        "worst_profile_balanced_accuracy": 0.9624999999999999,
+        "mean_profile_balanced_accuracy": 0.964375,
+        "by_profile": {
+          "native": 0.9625,
+          "gap1": 0.9675,
+          "gap2": 0.9624999999999999,
+          "gap3": 0.965
+        }
+      }
+    },
+    "quadrant_mean": {
+      "thresholds": {
+        "primary": 0.6258596181869507,
+        "native_only": 0.75223308801651,
+        "real_80": 0.19082444906234744,
+        "real_90": 0.5690894126892091
+      },
+      "objective": {
+        "worst_profile_balanced_accuracy": 0.96,
+        "mean_profile_balanced_accuracy": 0.964375,
+        "by_profile": {
+          "native": 0.96,
+          "gap1": 0.9675,
+          "gap2": 0.9675,
+          "gap3": 0.9624999999999999
+        }
+      }
+    }
+  },
+  "config_sha256": "b82452a37f531f80d006af7179f400956111781c1ece7277a287d9417e4afa00",
+  "config": {
+    "seed": 202,
+    "epochs": 24,
+    "batch_images": 32,
+    "patches_per_image": 4,
+    "patch_side": 128,
+    "updates_per_epoch": 200,
+    "lr": 0.001,
+    "min_lr": 3e-05,
+    "weight_decay": 0.02,
+    "arms": {
+      "gap_pure_101": {
+        "branch": [
+          0.8,
+          0.1,
+          0.1
+        ],
+        "quality": [
+          74,
+          77
+        ]
+      },
+      "gap_pure_202": {
+        "branch": [
+          0.8,
+          0.1,
+          0.1
+        ],
+        "quality": [
+          74,
+          77
+        ]
+      },
+      "gap_pure_303": {
+        "branch": [
+          0.8,
+          0.1,
+          0.1
+        ],
+        "quality": [
+          74,
+          77
+        ]
+      }
+    },
+    "inference": {
+      "grid_points": 4,
+      "regional_bag": "quadrant_mean",
+      "global_weight": 0.5
+    }
+  },
+  "test_accessed": false,
+  "lock_created_utc": "2026-12-04T07:33:15Z"
+}
