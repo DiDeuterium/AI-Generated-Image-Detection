@@ -1,0 +1,115 @@
+{
+  "arm": "wide_codec",
+  "epoch": 24,
+  "scorer": "quadrant_mean",
+  "scorer_bands": {
+    "grid16": 0.9971130952380953,
+    "quadrant_mean": 0.997797619047619
+  },
+  "checkpoint": "wide_codec/wide_codec/epoch-24.pt",
+  "checkpoint_sha256": "defb9ebd6125646e1ce0fd5a46d05d4cc28ddf943c74f769c48d1f96732b5e51",
+  "thresholds": {
+    "grid16": {
+      "thresholds": {
+        "primary": 0.6753407120704651,
+        "native_only": 0.8674142360687256,
+        "real_80": 0.11416925489902498,
+        "real_90": 0.600971281528473
+      },
+      "objective": {
+        "worst_profile_balanced_accuracy": 0.9525,
+        "mean_profile_balanced_accuracy": 0.961875,
+        "by_profile": {
+          "native": 0.9525,
+          "gap1": 0.965,
+          "gap2": 0.96,
+          "gap3": 0.97
+        }
+      }
+    },
+    "quadrant_mean": {
+      "thresholds": {
+        "primary": 0.6263738870620728,
+        "native_only": 0.8513167500495911,
+        "real_80": 0.1347618401050568,
+        "real_90": 0.5741447210311891
+      },
+      "objective": {
+        "worst_profile_balanced_accuracy": 0.9550000000000001,
+        "mean_profile_balanced_accuracy": 0.9612499999999999,
+        "by_profile": {
+          "native": 0.9550000000000001,
+          "gap1": 0.965,
+          "gap2": 0.9575,
+          "gap3": 0.9675
+        }
+      }
+    }
+  },
+  "config_sha256": "fa0aed64b4acc19993f59ca2d0065abf97e95c3c9e1b5d87e558aa9852fe29c9",
+  "config": {
+    "seed": 42,
+    "epochs": 24,
+    "batch_images": 32,
+    "patches_per_image": 4,
+    "patch_side": 128,
+    "updates_per_epoch": 200,
+    "lr": 0.001,
+    "min_lr": 3e-05,
+    "weight_decay": 0.02,
+    "arms": {
+      "new_seed404": {
+        "branch": [
+          0.8,
+          0.1,
+          0.1
+        ],
+        "quality": [
+          74,
+          77
+        ]
+      },
+      "broad_geometry": {
+        "branch": [
+          0.8,
+          0.1,
+          0.1
+        ],
+        "quality": [
+          74,
+          77
+        ]
+      },
+      "fractional_periods": {
+        "branch": [
+          0.8,
+          0.1,
+          0.1
+        ],
+        "quality": [
+          74,
+          77
+        ]
+      },
+      "wide_codec": {
+        "branch": [
+          0.8,
+          0.1,
+          0.1
+        ],
+        "quality": [
+          71,
+          82
+        ]
+      }
+    },
+    "broader_fake_probability": 0.35,
+    "inference": {
+      "grid_points": 4,
+      "regional_bag": "quadrant_mean",
+      "global_weight": 0.5
+    }
+  },
+  "test_accessed": false,
+  "lock_created_utc": "2026-12-05T09:58:25Z"
+}

@@ -1,0 +1,27 @@
+{
+  "reference_is_offline_not_official_ground_truth": true,
+  "arm": "wide_codec",
+  "epoch": 24,
+  "scorer": "quadrant_mean",
+  "metrics": {
+    "n": 1000,
+    "accuracy": 0.821,
+    "real_recall": 0.834,
+    "fake_recall": 0.808,
+    "auroc": 0.894088,
+    "threshold": 0.6263738870620728,
+    "predicted_fake": 487
+  },
+  "correct": 821,
+  "checkpoint_sha256": "defb9ebd6125646e1ce0fd5a46d05d4cc28ddf943c74f769c48d1f96732b5e51",
+  "max_abs_replay_difference": 0.0,
+  "paired_vs_791": {
+    "gain": 0.03,
+    "rescued": 72,
+    "lost": 42,
+    "ci95": [
+      0.009,
+      0.051
+    ]
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "reference_is_offline_not_official_ground_truth": true,
+  "target_accuracy": 0.8,
+  "scoring": "4x4 grid 128px + quadrant-mean bag",
+  "arms": {
+    "control": {
+      "epoch": null,
+      "scorer": "quadrant_mean",
+      "grid16": {
+        "n": 1000,
+        "accuracy": 0.778,
+        "real_recall": 0.804,
+        "fake_recall": 0.752,
+        "auroc": 0.852644,
+        "threshold": 0.41601669788360596,
+        "predicted_fake": 474
+      },
+      "quadrant_mean": {
+        "n": 1000,
+        "accuracy": 0.782,
+        "real_recall": 0.812,
+        "fake_recall": 0.752,
+        "auroc": 0.8505480000000001,
+        "threshold": 0.42197585105895996,
+        "predicted_fake": 470
+      }
+    },
+    "new_seed404": {
+      "epoch": 23,
+      "scorer": "quadrant_mean",
+      "grid16": {
+        "n": 1000,
+        "accuracy": 0.755,
+        "real_recall": 0.736,
+        "fake_recall": 0.774,
+        "auroc": 0.828808,
+        "threshold": 0.6780896782875061,
+        "predicted_fake": 519
+      },
+      "quadrant_mean": {
+        "n": 1000,
+        "accuracy": 0.744,
+        "real_recall": 0.742,
+        "fake_recall": 0.746,
+        "auroc": 0.8352440000000001,
+        "threshold": 0.6540057063102722,
+        "predicted_fake": 502
+      }
+    },
+    "broad_geometry": {
+      "epoch": 23,
+      "scorer": "grid16",
+      "grid16": {
+        "n": 1000,
+        "accuracy": 0.747,
+        "real_recall": 0.756,
+        "fake_recall": 0.738,
+        "auroc": 0.8118799999999999,
+        "threshold": 0.49638810753822327,
+        "predicted_fake": 491
+      },
+      "quadrant_mean": {
+        "n": 1000,
+        "accuracy": 0.755,
+        "real_recall": 0.798,
+        "fake_recall": 0.712,
+        "auroc": 0.817484,
+        "threshold": 0.5032827258110046,
+        "predicted_fake": 457
+      }
+    },
+    "fractional_periods": {
+      "epoch": 23,
+      "scorer": "grid16",
+      "grid16": {
+        "n": 1000,
+        "accuracy": 0.808,
+        "real_recall": 0.774,
+        "fake_recall": 0.842,
+        "auroc": 0.883024,
+        "threshold": 0.5595120787620544,
+        "predicted_fake": 534
+      },
+      "quadrant_mean": {
+        "n": 1000,
+        "accuracy": 0.815,
+        "real_recall": 0.786,
+        "fake_recall": 0.844,
+        "auroc": 0.8886360000000001,
+        "threshold": 0.5436245203018188,
+        "predicted_fake": 529
+      }
+    },
+    "wide_codec": {
+      "epoch": 24,
+      "scorer": "quadrant_mean",
+      "grid16": {
+        "n": 1000,
+        "accuracy": 0.812,
+        "real_recall": 0.824,
+        "fake_recall": 0.8,
+        "auroc": 0.8865999999999999,
+        "threshold": 0.6753407120704651,
+        "predicted_fake": 488
+      },
+      "quadrant_mean": {
+        "n": 1000,
+        "accuracy": 0.821,
+        "real_recall": 0.834,
+        "fake_recall": 0.808,
+        "auroc": 0.894088,
+        "threshold": 0.6263738870620728,
+        "predicted_fake": 487
+      }
+    }
+  },
+  "paired_gain_vs_control": {
+    "new_seed404/grid16": {
+      "estimate": -0.023,
+      "rescued": 83,
+      "lost": 106,
+      "bootstrap_95_interval": [
+        -0.05,
+        0.003
+      ]
+    },
+    "new_seed404/quadrant_mean": {
+      "estimate": -0.038,
+      "rescued": 79,
+      "lost": 117,
+      "bootstrap_95_interval": [
+        -0.065,
+        -0.011
+      ]
+    },
+    "broad_geometry/grid16": {
+      "estimate": -0.031,
+      "rescued": 82,
+      "lost": 113,
+      "bootstrap_95_interval": [
+        -0.058,
+        -0.004
+      ]
+    },
+    "broad_geometry/quadrant_mean": {
+      "estimate": -0.027,
+      "rescued": 82,
+      "lost": 109,
+      "bootstrap_95_interval": [
+        -0.054,
+        0.0
+      ]
+    },
+    "fractional_periods/grid16": {
+      "estimate": 0.03,
+      "rescued": 107,
+      "lost": 77,
+      "bootstrap_95_interval": [
+        0.004,
+        0.057
+      ]
+    },
+    "fractional_periods/quadrant_mean": {
+      "estimate": 0.033,
+      "rescued": 109,
+      "lost": 76,
+      "bootstrap_95_interval": [
+        0.007,
+        0.06
+      ]
+    },
+    "wide_codec/grid16": {
+      "estimate": 0.034,
+      "rescued": 117,
+      "lost": 83,
+      "bootstrap_95_interval": [
+        0.006,
+        0.062
+      ]
+    },
+    "wide_codec/quadrant_mean": {
+      "estimate": 0.039,
+      "rescued": 119,
+      "lost": 80,
+      "bootstrap_95_interval": [
+        0.011,
+        0.067
+      ]
+    }
+  }
+}

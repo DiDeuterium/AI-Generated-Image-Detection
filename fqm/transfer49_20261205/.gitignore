@@ -1,0 +1,7 @@
+*.pt
+*.pth
+*.out
+*.err
+/protocol/*.csv
+/protocol/smoke/
+__pycache__/
