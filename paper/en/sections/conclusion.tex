@@ -1,0 +1,7 @@
+\section{Conclusion}
+
+The median sharpness ordering of real and generated images reverses between the training and test splits, and the class gaps in parity and grid ratios narrow. To address this shift, we train across a mixture of resize, JPEG, and native views, preserve the pixel grid through five residual blocks, and combine learned patch features with periodicity and chroma statistics. At inference, the gate adapts the model mixture to the image, and a second stage reweights quadrant evidence.
+
+Removing any conventional augmentation path lowers accuracy, and moving the first pooling layer earlier costs 9.6 percentage points. On the fixed 1,000-image offline test set, image-level fusion and quadrant reweighting together raise accuracy from 84.5\% to 85.9\% at separately locked thresholds.
+
+Future work can test the transfer of these augmentation and fusion rules to other generators and processing pipelines and reduce evaluation cost through conditional execution.

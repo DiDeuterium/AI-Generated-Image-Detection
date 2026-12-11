@@ -1,0 +1,42 @@
+{
+  "train": {
+    "n": 6400,
+    "accuracy": 0.9496875,
+    "real_recall": 0.946875,
+    "fake_recall": 0.9525,
+    "auroc": 0.990675390625,
+    "threshold": 0.7379817366600037,
+    "predicted_fake": 3218
+  },
+  "validation_all": {
+    "n": 1600,
+    "accuracy": 0.946875,
+    "real_recall": 0.9375,
+    "fake_recall": 0.95625,
+    "auroc": 0.9883828125,
+    "threshold": 0.7379817366600037,
+    "predicted_fake": 815
+  },
+  "validation_review": {
+    "n": 400,
+    "accuracy": 0.9325,
+    "real_recall": 0.915,
+    "fake_recall": 0.95,
+    "auroc": 0.9781499999999999,
+    "threshold": 0.7379817366600037,
+    "predicted_fake": 207
+  },
+  "arm": "full_specialist",
+  "epoch": 24,
+  "scorer": "grid16",
+  "test": {
+    "n": 1000,
+    "accuracy": 0.779,
+    "real_recall": 0.806,
+    "fake_recall": 0.752,
+    "auroc": 0.846464,
+    "threshold": 0.7379817366600037,
+    "predicted_fake": 473
+  },
+  "test_evaluation": "offline reference labels"
+}

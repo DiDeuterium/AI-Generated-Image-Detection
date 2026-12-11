@@ -1,0 +1,21 @@
+{
+  "arm": "early_downsample",
+  "epoch": 24,
+  "scorer": "grid16",
+  "checkpoint": "early_downsample/early_downsample/epoch-24.pt",
+  "checkpoint_sha256": "2804102733a82c6354723abe0a43a20e0a65a1982eec0863b67f33eee8ededab",
+  "config_sha256": "2c09a9cb947403376cc3501ce8d724e28b863b10a416eef6fc1eb172219e8575",
+  "threshold": 0.7015560269355774,
+  "calibration_objective": {
+    "worst_profile_balanced_accuracy": 0.9550000000000001,
+    "mean_profile_balanced_accuracy": 0.959,
+    "by_profile": {
+      "native": 0.9550000000000001,
+      "gap1": 0.9575,
+      "gap2": 0.9575,
+      "gap3": 0.9575,
+      "codec_bridge": 0.9675
+    }
+  },
+  "test_accessed": false
+}

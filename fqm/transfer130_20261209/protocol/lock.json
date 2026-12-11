@@ -1,0 +1,25 @@
+{
+  "plan_sha256": "b5bbdaf54b03e5bb4b6cd2a87fa3a3390fed15b54c496bd75f636422bc483151",
+  "anchor": {
+    "baseline": {
+      "lock": "f01e421dac90d418f476d1be937f1bf5045246f28e670a75cbcc83acf75ad71d",
+      "recipe": "b408d69f834f79ca3f989b62feb3c5224fe428659d1c9c91ee65beab6564ec46"
+    }
+  },
+  "averaged_weights": "8f6b5f141f66543e8e9c83c8437a8e99afa891f969d6b0a7a43e811cbd078407",
+  "source_epochs": {
+    "17": "0f13bf32ab4d89c85cf111d44113962581c79c8c79ea085a2fc1a76760aeed3e",
+    "18": "fc21316f87110df6427e118af51dfe66613d704070a15e58cfbaee2856e59bc9",
+    "19": "e4846a54fd76f8715e64fe38c34711f01676359ad17c1467c0fc3bfe1e771be9",
+    "20": "75bd053f85cdcf6b807626072ede45d541c157b5271eb349da53054a1ffa6ca6",
+    "21": "b41dc1656bc08557f849fabdd6d74e73e4e192ffefaba85517992377c0428ded",
+    "22": "e05c229928c44e89a07155e664c1d08622c9ec94206c61c9296f444e5accdfe2",
+    "23": "fb0d5bfbe8c30fe706ffff9f8f8a162708f93af8473e54c324c98cc732b02b57",
+    "24": "6cd0dfae29267a4b7a984f804584bace662de71dedcceb1e944675190be330c7"
+  },
+  "thresholds": {
+    "expanded_stem_average": 0.6360244750976562,
+    "fusion": 0.6824867278337479
+  },
+  "test_accessed": false
+}

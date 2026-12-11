@@ -1,0 +1,76 @@
+{
+  "arms": {
+    "expanded_native_residual": "deeper native-scale residual stem"
+  },
+  "seed": 42,
+  "epochs": 24,
+  "updates_per_epoch": 200,
+  "images_per_batch": 32,
+  "patches_per_image": 4,
+  "lr": 0.001,
+  "min_lr": 3e-05,
+  "weight_decay": 0.02,
+  "selection": "highest worst-view AUROC on 800 select images, using a 3\u00d73 grid",
+  "selection_profiles": [
+    "native",
+    "gap1",
+    "gap2",
+    "gap3"
+  ],
+  "calibration": "maximize worst balanced accuracy on 400 calibrate images",
+  "calibration_profiles": [
+    "native",
+    "gap1",
+    "gap2",
+    "gap3",
+    "codec_bridge"
+  ],
+  "scorer": "grid16",
+  "reported_pixels": "original native train, validation and test images",
+  "source_sha256": {
+    "fqm/augmentation_ablation/experiment.py": "7adba0dd1bb6ab92d6ffef156951a658c84304bbc25629195a26d9616f346fae",
+    "fqm/augmentation_ablation/job.sbatch": "bffb3278bb683211c99b1729a9f3a195121614ba09081f5873ada38bcafa76f7",
+    "fqm/transfer56_20261205/experiment.py": "03eaa1289db7564f102ed5652d508bf271929acf5637fc350f90ee5d31c5da05",
+    "fqm/transfer21_20261128/model.py": "03d427318cdd81bf4646a53e9b60f44101e9ffd3d7ed12b081e7f687fa7c11e1",
+    "fqm/transfer21_20261128/grid_statistics.py": "66f3ab80b014d22706af9c6b311894d7fd509331dff1dca4b918ce6f7c71e346",
+    "fqm/transfer21_20261128/texture_statistics.py": "415ed43926bf1d9ae687b8ec629ed80b1d2b26b2e568cefd5aa0ebb82e285137",
+    "fqm/transfer21_20261128/experiment.py": "a030cae4bc40545eb7fe043b5b850c59a24c4a8aa30a9291bbcf0ce8d5bb82ed",
+    "fqm/transfer21_20261128/protocol/manifest.csv": "efc3b0000dcc265e96662b029356e9a2ed4ae67599e70d3d0b2319fd1a4027f5",
+    "fqm/network_ablation/experiment.py": "ef77d1ec2f4914bf5f0b801fdbd27cc911b5cf968b1f54319d557bb67ac4c903",
+    "fqm/network_ablation/job.sbatch": "efd98a744ed1bd5b99ec6cce680eba52317c19d0189f53c60f14f36eef818a89",
+    "fqm/transfer126_20261209/experiment.py": "811a0c2808131351801f7715d240e9190fc740ee6b9bfb348bb7e44ee303f922",
+    "fqm/transfer126_20261209/job.sbatch": "4b534e7daa9a3326deac87d87052ac705bcd5c554b9b2b23ece34b004c0ea4c2",
+    "fqm/transfer80_20261208/experiment.py": "33d25a7db87c02f9e3439c0c19106964b62783ff1e9a635ffe19684e44302a88"
+  },
+  "test_accessed": false,
+  "augmentation": {
+    "probabilities": [
+      0.8,
+      0.1,
+      0.1
+    ],
+    "quality_inclusive": [
+      71,
+      81
+    ],
+    "path": "source-group Lanczos \u2192 JPEG 4:2:0 \u2192 Lanczos, plus original and legacy views"
+  },
+  "replacement_given_main_branch": {},
+  "shared_side_inclusive": [
+    300,
+    512
+  ],
+  "baseline_protocol_sha256": "9dfe4f1bebe1e246914c3245780eba01c3ff10dcb3471cbdc669b2acb9cf5147",
+  "residual_stem": {
+    "full_resolution_blocks": 5,
+    "widths": [
+      16,
+      24,
+      32,
+      48,
+      64
+    ],
+    "reduction": "successive average pooling after the native stem",
+    "reference": "https://ieeexplore.ieee.org/abstract/document/8470101"
+  }
+}

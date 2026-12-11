@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="630" viewBox="0 0 1600 630" role="img" aria-labelledby="title desc">
+  <title id="title">主模型和强处理专用模型的训练数据流</title>
+  <desc id="desc">真假训练图按对进入增强流程。主模型每批 16 对采用常规三条路径。专用模型每批 13 对采用相同的三条路径，另 3 对采用更强的缩放和压缩。每张图随机翻转并裁出四个原尺度图块。</desc>
+  <defs>
+    <marker id="blue-tip" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5L0 10Z" fill="#446e96"/>
+    </marker>
+    <marker id="orange-tip" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5L0 10Z" fill="#9a5d24"/>
+    </marker>
+    <style>
+      text {font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","WenQuanYi Zen Hei","SimHei",sans-serif;fill:#22394d}
+      .title {font-size:32px;font-weight:700}
+      .section {font-size:25px;font-weight:700}
+      .label {font-size:22px;font-weight:700}
+      .detail {font-size:19px}
+      .caption {font-size:19px;fill:#42566a}
+      .prob {font-size:24px;font-weight:700;fill:#325c82}
+      .model {font-size:25px;font-weight:700;fill:white}
+      .white-detail {font-size:18px;fill:white}
+      .line {fill:none;stroke:#446e96;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+      .arrow {marker-end:url(#blue-tip)}
+      .strong {stroke:#9a5d24}
+      .strong-arrow {marker-end:url(#orange-tip)}
+      .strong-text {fill:#704616}
+    </style>
+  </defs>
+  <rect width="1600" height="630" fill="#fff"/>
+  <text x="26" y="48" class="title">主模型和专用模型的训练数据流</text>
+
+  <rect x="248" y="79" width="669" height="304" rx="17" fill="#f1f7fc" stroke="#bad2e7"/>
+  <rect x="248" y="425" width="669" height="139" rx="17" fill="#fff5e8" stroke="#e6be90"/>
+  <rect x="24" y="265" width="172" height="109" rx="13" fill="#dfedf9" stroke="#6598c3"/>
+  <text x="110" y="309" class="label" text-anchor="middle">训练图像</text>
+  <text x="110" y="341" class="detail" text-anchor="middle">真假图按对取样</text>
+
+  <path d="M196 320H221V248H246" class="line arrow"/>
+  <path d="M221 320V495H246" class="line strong strong-arrow"/>
+  <circle cx="221" cy="320" r="4" fill="#446e96"/>
+
+  <text x="274" y="118" class="section">常规增强</text>
+  <text x="407" y="117" class="caption">每对图按下列概率抽取一条路径</text>
+  <rect x="267" y="138" width="631" height="65" rx="9" fill="white" stroke="#bad2e7"/>
+  <rect x="267" y="216" width="631" height="65" rx="9" fill="white" stroke="#bad2e7"/>
+  <rect x="267" y="294" width="631" height="65" rx="9" fill="white" stroke="#bad2e7"/>
+  <text x="315" y="178" class="prob" text-anchor="middle">80%</text>
+  <text x="375" y="166" class="label">缩放到中间尺寸 → JPEG 压缩 → 缩放回 512 × 512</text>
+  <text x="375" y="191" class="detail">JPEG 质量 71–81 · 4:2:0</text>
+  <text x="315" y="257" class="prob" text-anchor="middle">10%</text>
+  <text x="375" y="257" class="label">保留图片原样</text>
+  <text x="315" y="334" class="prob" text-anchor="middle">10%</text>
+  <text x="375" y="321" class="label">随机组合缩放与 JPEG 压缩</text>
+  <text x="375" y="347" class="detail">随机改变顺序、插值方式、缩放倍率和 JPEG 质量</text>
+
+  <text x="274" y="458" class="section strong-text">强化缩放与压缩</text>
+  <text x="274" y="500" class="label">缩到 368–400 像素 → JPEG 压缩 → 缩放回 512 × 512</text>
+  <text x="274" y="535" class="detail strong-text">JPEG 质量 72–85，同一对真假图共享尺寸与压缩参数</text>
+
+  <path d="M917 240H950V204H982" class="line arrow"/>
+  <path d="M917 494H982" class="line strong strong-arrow"/>
+
+  <rect x="984" y="161" width="236" height="86" rx="11" fill="#f6f9fd" stroke="#82a9ca"/>
+  <text x="1102" y="195" class="label" text-anchor="middle">随机翻转与裁块</text>
+  <text x="1102" y="224" class="detail" text-anchor="middle">每图 4 块，128 × 128／块</text>
+  <rect x="984" y="451" width="236" height="86" rx="11" fill="#fff8f0" stroke="#d7a372"/>
+  <text x="1102" y="485" class="label" text-anchor="middle">随机翻转与裁块</text>
+  <text x="1102" y="514" class="detail" text-anchor="middle">每图 4 块，128 × 128／块</text>
+
+  <path d="M1220 204H1371" class="line arrow"/>
+  <path d="M1250 204V456H1371" class="line arrow"/>
+  <circle cx="1250" cy="204" r="4" fill="#446e96"/>
+  <path d="M1220 494H1371" class="line strong strong-arrow"/>
+  <text x="1317" y="193" class="detail" text-anchor="middle">16 对／批</text>
+  <text x="1317" y="444" class="detail" text-anchor="middle">13 对／批</text>
+  <text x="1317" y="521" class="detail strong-text" text-anchor="middle">3 对／批</text>
+
+  <rect x="1373" y="153" width="202" height="102" rx="13" fill="#365f86"/>
+  <text x="1474" y="198" class="model" text-anchor="middle">主模型</text>
+  <text x="1474" y="227" class="white-detail" text-anchor="middle">常规增强训练</text>
+  <rect x="1373" y="425" width="202" height="114" rx="13" fill="#70491e"/>
+  <text x="1474" y="467" class="model" text-anchor="middle">强处理专用模型</text>
+  <text x="1474" y="506" class="white-detail" text-anchor="middle">混合两类增强</text>
+
+</svg>

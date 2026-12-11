@@ -1,0 +1,59 @@
+\subsection{Adaptive Inference and Fusion}
+
+At test time, we sample 16 native-scale patches on a fixed $4\times4$ grid. Each quadrant contains an adjacent $2\times2$ group of patches. The \emph{16-block} scorer evaluates all 16 patches jointly. The \emph{quadrant} scorer averages this joint score with the mean of the four scores obtained by evaluating the quadrants separately. The main model uses the quadrant scorer, with exponential moving averages of checkpoints from epochs 17--24 (decay 0.75) and recomputed BatchNorm statistics. The specialist model and frequency-relation auxiliary model use the 16-block scorer for standalone evaluation, each with one checkpoint chosen on the selection set.
+
+\paragraph{Stage 1: image-level adaptive fusion.}
+Let $a$ be the main model's quadrant score and $b$ the specialist model's 16-block score. We fit a logistic gate on the selection set using two strongly processed views (resize to 384 pixels followed by JPEG at quality 74 or 86). The inputs are sharpness, parity and 8-pixel phase statistics, the two model scores, and the standard deviation of the main model's four quadrant scores. The gate outputs $p$, the estimated probability of strong processing, and the fused score is
+\begin{equation}
+s=(1-w)\,a+w\,b,\qquad w=0.40\,p .
+\end{equation}
+Four-fold comparison on the selection set chose a cap of 0.40, so the image-specific specialist weight is at most 40\%.
+
+\paragraph{Stage 2: quadrant-level reweighting.}
+For quadrant $j$, let $a_j$, $b_j$, and $c_j$ be the generated-image scores from the main model, specialist model, and frequency-relation auxiliary model, respectively. We combine them as $p_j=0.55a_j+0.20b_j+0.25c_j$. A shared linear function scores each quadrant using standardized quadrant statistics, score gaps $|a_j-b_j|$ and $|a_j-c_j|$, and the distance $|p_j-0.5|$. A softmax across quadrants gives weights $\alpha_j$. With $q_j=\operatorname{clip}(\operatorname{logit}(p_j),-6,6)$ and $\bar q$ the mean of the four quadrant logits, the final score is
+\begin{equation}
+s_{\mathrm{final}}=\sigma\!\Big(\operatorname{logit}(s)+\lambda\sum_{j=1}^{4}\alpha_j (q_j-\bar q)\Big).
+\end{equation}
+The image gate mixes two model scores. The weights $\alpha_j$ set each quadrant's contribution to the correction, which is zero for uniform weights or identical quadrant logits. We fit the weighting function on labeled selection images, assigning 65\% of the loss weight to conventional views and 35\% to four additional processing views. Four-fold comparison selected $\lambda=1$. We label an image as generated at or above the locked calibration threshold of $0.7355$. Figure~\ref{fig:inference} and Algorithm~\ref{alg:infer} summarize the procedure.
+
+\begin{algorithm}[t]
+\caption{Two-stage inference for one image.}
+\label{alg:infer}
+\begin{algorithmic}[1]
+\Require image $x$; models $M,S,A$; gate $g$; weights $\beta$; scale $\lambda$; threshold $\tau$
+\State $P \gets$ 16 patches of $x$ on a $4\times4$ grid; $Q_j \gets$ the four patches of quadrant $j$
+\State $a \gets \tfrac12\big(s_{16}(M,P)+\tfrac14\sum_j s_4(M,Q_j)\big)$
+\State $b \gets s_{16}(S,P)$
+\State $p \gets g(\phi(x),a,b,\operatorname{std}_j a_j)$ \Comment{logistic gate}
+\State $w \gets 0.4p$; \quad $s \gets (1-w)a+wb$
+\For{$j=1$ to $4$}
+  \State $a_j \gets s_4(M,Q_j)$; \ $b_j \gets s_4(S,Q_j)$; \ $c_j \gets s_4(A,Q_j)$
+  \State $p_j \gets 0.55a_j+0.20b_j+0.25c_j$
+  \State $q_j \gets \operatorname{clip}(\operatorname{logit}(p_j),-6,6)$
+  \State $\alpha_j \gets \operatorname{softmax}_j(u_j^{\top}\beta)$
+\EndFor
+\State $s_{\mathrm{final}} \gets \sigma\big(\operatorname{logit}(s)+\lambda\sum_j \alpha_j(q_j-\bar q)\big)$
+\State \Return $s_{\mathrm{final}} \ge \tau$
+\end{algorithmic}
+\end{algorithm}
+
+
+
+\begin{figure*}[t]
+\centering
+\begin{subfigure}{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth]{fig/imagegen/image_level_fusion_centered.png}
+\caption{Image-level adaptive fusion (stage 1).}
+\label{fig:fusion}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth]{fig/imagegen/quadrant_reweighting_centered.png}
+\caption{Quadrant-level reweighting (stage 2).}
+\label{fig:quadrant}
+\end{subfigure}
+\caption{Two-stage inference. (a) The logistic gate estimates the probability $p$ of strong processing and assigns the specialist model weight $w=0.4p$ in the fused score $s=(1-w)a+wb$. (b) The main model, specialist model, and frequency-relation auxiliary model score each quadrant. The method converts the combined scores $p_j$ to clipped logits $q_j$, then reweights their deviations from the mean $\bar q$.}
+\label{fig:inference}
+\end{figure*}

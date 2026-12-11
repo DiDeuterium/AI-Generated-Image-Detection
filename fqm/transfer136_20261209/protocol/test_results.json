@@ -1,0 +1,29 @@
+{
+  "rank_grid": {
+    "n": 1000,
+    "accuracy": 0.842,
+    "real_recall": 0.85,
+    "fake_recall": 0.834,
+    "auroc": 0.921344,
+    "threshold": 0.7110868692398071,
+    "predicted_fake": 492
+  },
+  "rank_quadrant": {
+    "n": 1000,
+    "accuracy": 0.845,
+    "real_recall": 0.868,
+    "fake_recall": 0.822,
+    "auroc": 0.919276,
+    "threshold": 0.6827119588851929,
+    "predicted_fake": 477
+  },
+  "fixed_fusion": {
+    "n": 1000,
+    "accuracy": 0.845,
+    "real_recall": 0.872,
+    "fake_recall": 0.818,
+    "auroc": 0.915168,
+    "threshold": 0.6783994451165198,
+    "predicted_fake": 473
+  }
+}

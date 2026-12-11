@@ -1,0 +1,13 @@
+\subsection{Discussion}
+
+\paragraph{Implications of the pixel-statistic shift.}
+The sharpness reversal changes the direction of the median class separation, and the test grid ratios offer little separation at the median (Table~\ref{tab:pixels}, Fig.~\ref{fig:quartiles}). A rule based on either training-set pattern may therefore transfer poorly. The augmentation results support exposing the network to several processing conditions in this benchmark. They leave open which cues the fitted detector relies on.
+
+\paragraph{Fusion at the locked operating point.}
+The gate limits the specialist model's influence to at most 40\%, and quadrant reweighting uses centered local logits. Both stages improve accuracy by 0.7 points at their respective thresholds. A shared-threshold comparison would help characterize how much of the change comes from reweighting scores and how much comes from moving the operating point.
+
+\paragraph{Scope of the ablations.}
+The ablations measure changes under the tested augmentation mix, backbone, and patch size. The non-additive accuracy drops for periodicity and chroma leave their interaction open, and the early-pooling result quantifies the impact of pooling placement in this patch encoder.
+
+\paragraph{Cost.}
+The final pipeline evaluates the main model, specialist model, and frequency-relation auxiliary model on 16 native-scale patches per image. It also scores the four quadrants with each model. The fusion rules add linear computations over image and quadrant features.

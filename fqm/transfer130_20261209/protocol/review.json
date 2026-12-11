@@ -1,0 +1,102 @@
+{
+  "native": {
+    "expanded_stem_average": {
+      "n": 400,
+      "accuracy": 0.955,
+      "real_recall": 0.92,
+      "fake_recall": 0.99,
+      "auroc": 0.9917750000000001,
+      "threshold": 0.6360244750976562,
+      "predicted_fake": 214
+    },
+    "fusion": {
+      "n": 400,
+      "accuracy": 0.96,
+      "real_recall": 0.935,
+      "fake_recall": 0.985,
+      "auroc": 0.992075,
+      "threshold": 0.6824867278337479,
+      "predicted_fake": 210
+    }
+  },
+  "gap1": {
+    "expanded_stem_average": {
+      "n": 400,
+      "accuracy": 0.95,
+      "real_recall": 0.955,
+      "fake_recall": 0.945,
+      "auroc": 0.9932,
+      "threshold": 0.6360244750976562,
+      "predicted_fake": 198
+    },
+    "fusion": {
+      "n": 400,
+      "accuracy": 0.95,
+      "real_recall": 0.975,
+      "fake_recall": 0.925,
+      "auroc": 0.9933,
+      "threshold": 0.6824867278337479,
+      "predicted_fake": 190
+    }
+  },
+  "gap2": {
+    "expanded_stem_average": {
+      "n": 400,
+      "accuracy": 0.965,
+      "real_recall": 0.98,
+      "fake_recall": 0.95,
+      "auroc": 0.994575,
+      "threshold": 0.6360244750976562,
+      "predicted_fake": 194
+    },
+    "fusion": {
+      "n": 400,
+      "accuracy": 0.9525,
+      "real_recall": 0.98,
+      "fake_recall": 0.925,
+      "auroc": 0.99375,
+      "threshold": 0.6824867278337479,
+      "predicted_fake": 189
+    }
+  },
+  "gap3": {
+    "expanded_stem_average": {
+      "n": 400,
+      "accuracy": 0.97,
+      "real_recall": 0.98,
+      "fake_recall": 0.96,
+      "auroc": 0.996,
+      "threshold": 0.6360244750976562,
+      "predicted_fake": 196
+    },
+    "fusion": {
+      "n": 400,
+      "accuracy": 0.9575,
+      "real_recall": 0.985,
+      "fake_recall": 0.93,
+      "auroc": 0.99595,
+      "threshold": 0.6824867278337479,
+      "predicted_fake": 189
+    }
+  },
+  "codec_bridge": {
+    "expanded_stem_average": {
+      "n": 400,
+      "accuracy": 0.9675,
+      "real_recall": 0.98,
+      "fake_recall": 0.955,
+      "auroc": 0.992725,
+      "threshold": 0.6360244750976562,
+      "predicted_fake": 195
+    },
+    "fusion": {
+      "n": 400,
+      "accuracy": 0.955,
+      "real_recall": 0.975,
+      "fake_recall": 0.935,
+      "auroc": 0.992125,
+      "threshold": 0.6824867278337479,
+      "predicted_fake": 192
+    }
+  }
+}

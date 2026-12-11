@@ -1,0 +1,10 @@
+\section{Related Work}
+
+\paragraph{Spectral and neighbor-pixel traces.}
+Frank et al.\ use spectral artifacts in GAN images for detection~\cite{frank2020leveraging}. Tan et al.\ link generator upsampling to relationships between neighboring pixels and use those relationships as detection features~\cite{tan2024rethinking}. Chen et al.\ classify whole images using noise patterns in low-texture patches~\cite{chen2024patch}. These studies motivate our use of local evidence, whose class separation can vary across processing conditions.
+
+\paragraph{Processing bias and shortcut learning.}
+Grommelt et al.\ show that JPEG compression and image size can correlate with the class label and provide cues for detection~\cite{grommelt2025fake}. This is a form of shortcut learning, in which a classifier uses signals that predict the training labels but may fail on the intended task~\cite{geirhos2020shortcut}. Sundara Rajan et al.\ align image size, aspect ratio, and semantic content across classes to reduce these dependencies~\cite{rajan2025aligned}. GenImage evaluates robustness to low resolution, blur, and compression~\cite{zhu2023genimage}.
+
+\paragraph{Position of this work.}
+We measure pixel-statistic shifts across the existing training and test splits, then evaluate augmentation, patch encoding, and fusion on the same benchmark. Our focus is how to combine evidence across patches and models under this shift.

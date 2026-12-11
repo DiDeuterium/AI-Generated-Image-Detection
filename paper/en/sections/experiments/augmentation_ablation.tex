@@ -1,0 +1,27 @@
+\subsection{Augmentation Ablation}
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Augmentation ablation. All runs share the backbone and base loss, use one selected checkpoint and the 16-block scorer, and calibrate thresholds independently. Removing a conventional path renormalizes the other two probabilities. For shared-size runs, the conventional probabilities apply to the remaining 13 pairs.}
+\label{tab:aug}
+\begin{tabular}{lccccccccc}
+\toprule
+Configuration & Resize+JPEG & Native & Random & Shared pairs & Cross rank & Acc. & Real rec. & Fake rec. \\
+\midrule
+Full conventional & 80\% & 10\% & 10\% & 0/16 & off & \textbf{84.4\%} & 85.4\% & 83.4\% \\
+Without resize+JPEG & 0\% & 50\% & 50\% & 0/16 & off & 77.3\% & 74.0\% & 80.6\% \\
+Without native & 88.9\% & 0\% & 11.1\% & 0/16 & off & 75.3\% & 67.4\% & 83.2\% \\
+Without random & 88.9\% & 11.1\% & 0\% & 0/16 & off & 78.4\% & 79.8\% & 77.0\% \\
+With shared size & 80\% & 10\% & 10\% & 3/16 & off & 77.2\% & 81.6\% & 72.8\% \\
+Full specialist & 80\% & 10\% & 10\% & 3/16 & on & 77.9\% & 80.6\% & 75.2\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:aug} and Fig.~\ref{fig:ablation}(a) show that the full conventional mixture performs best among the tested augmentation recipes. Removing the native path gives the largest drop, from 84.4\% to 75.3\%. Real recall falls from 85.4\% to 67.4\%, while generated recall changes little. This pattern shows that the replacement recipe produces many more false positives at its locked threshold. The result reflects both removal of native views and redistribution of their sampling probability to the two remaining paths.
+
+Removing resize-then-compress lowers real recall to 74.0\%, and removing the random path lowers generated recall to 77.0\%. Both changes reduce recall for both classes. Adding shared-size pairs lowers generated recall to 72.8\% and accuracy to 77.2\%. Adding cross-processing ranking brings these metrics to 75.2\% and 77.9\%, respectively. The ranking term partially recovers the losses in this shared-size configuration.
+
+The 84.4\% conventional baseline in Table~\ref{tab:aug} uses a different loss, checkpoint treatment, and scorer from the 84.5\% main model in Tables~\ref{tab:arch} and~\ref{tab:fusion}.

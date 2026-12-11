@@ -1,0 +1,21 @@
+{
+  "arm": "full_specialist",
+  "epoch": 24,
+  "scorer": "grid16",
+  "checkpoint": "full_specialist/full_specialist/epoch-24.pt",
+  "checkpoint_sha256": "a37636cc8d33ada607489519a3feebbffc66d90dc07d1778116b3c16e9c772f4",
+  "config_sha256": "003d282e2f93a7375771d635f0028a405246f0c80db84e82cefa324f79729bfe",
+  "threshold": 0.7379817366600037,
+  "calibration_objective": {
+    "worst_profile_balanced_accuracy": 0.9550000000000001,
+    "mean_profile_balanced_accuracy": 0.9585000000000001,
+    "by_profile": {
+      "native": 0.9550000000000001,
+      "gap1": 0.9575,
+      "gap2": 0.9625,
+      "gap3": 0.9575,
+      "codec_bridge": 0.96
+    }
+  },
+  "test_accessed": false
+}

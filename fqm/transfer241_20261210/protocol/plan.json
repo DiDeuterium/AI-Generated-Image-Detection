@@ -1,0 +1,47 @@
+{
+  "base_lock": "45d01549c7292b33e382fe1d00a2b9c0417387167977088544ac2426950cddde",
+  "base_models": {
+    "transfer136_20261209/protocol/average.pt": "2bb82948fd66a87e5c5b54ea7663867609bec1e4596cd2ee7d6ca4dff0022293",
+    "transfer144_20261209/protocol/image_and_patch_ranking/image_and_patch_ranking/epoch-22.pt": "06458a9447c27a3f7c37597f9d8f93bdda4228d04e937666ab2f0c4dbe52e878",
+    "transfer136_20261209/protocol/lock.json": "f84b79d8e5b84497d586f9d85ea6a7deced1db39747811c1c7e4c345702fdb6a",
+    "transfer144_20261209/protocol/image_and_patch_ranking/lock.json": "d1721c734f609e171359554e0f93fef58f58eb760645ef8fd231b37143a1d114",
+    "transfer151_20261209/protocol/cross_processing_patch_ranking/lock.json": "553a735fc1b51a4d1436f9da2f117ad3b2cd6e8b31441ca28480c904dd476311"
+  },
+  "local_model": {
+    "bispectrum": {
+      "source": "6ed30f7b8524c1011514b84a63277f805224c05a41483fb672ddd47a1e6fde49",
+      "lock": "5b80585a14ef0e6e8f8c649887c8ea3b41ab5f3c421e832cd77bc45fe526cc4d",
+      "weights": "b765cc0f8a13e369aee99e51be2dc27565c75202c76230a63c405706c2004212",
+      "scorer": "grid16"
+    }
+  },
+  "scales": [
+    0.0,
+    0.3,
+    0.6,
+    1.0
+  ],
+  "selection_families": [
+    [
+      [
+        "native",
+        "gap1",
+        "gap2",
+        "gap3",
+        "codec_bridge"
+      ],
+      0.65
+    ],
+    [
+      [
+        "neutral_448_82",
+        "neutral_384_77",
+        "neutral_384_no_jpeg",
+        "neutral_512_77"
+      ],
+      0.35
+    ]
+  ],
+  "source_sha256": "7d82d024f2c0915699651b14ff3ef1de07cb1a744ffe752e12050597a8babd77",
+  "test_accessed": false
+}

@@ -1,0 +1,26 @@
+\section{Introduction}
+
+Resizing and JPEG compression can change the very cues that AI-generated image detectors use: relations between neighboring pixels, spectral periodicity, and small color differences. When these cues correlate with the class label during training, the detector can learn rules that lose their predictive value under different processing conditions at test time.
+
+Our benchmark shows how sharply these relationships can change. Real images have higher median sharpness than generated images during training, but the ordering reverses on the test set. The parity and grid ratios also distinguish the classes more clearly in training than at test time. Figure~\ref{fig:method_overview} connects this shift to the training, architecture, and inference design.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig/method_overview_dataset.pdf}
+\caption{Method overview. (a) Median sharpness reverses its class ordering at test time, and the parity and grid gaps narrow. (b) Three augmentation paths produce native-scale patches from training pairs for the main model. (c) Five residual blocks precede downsampling, and patch statistics supplement learned features. (d) A gate fuses two scores for the same image, then a separate correction uses quadrant scores from all three models.}
+\label{fig:method_overview}
+\end{figure*}
+
+We first vary the processing conditions seen during training. Real and generated images are grouped into pairs, and each pair follows one of three paths: resizing followed by JPEG compression, no resizing or recompression, or a randomized combination of the two operations. The processed paths vary the resize scale and compression settings, while the native path preserves examples from the original training distribution. This mixture exposes each class to several processing conditions that can alter the pixel-level cues available to the detector.
+
+We then design the detector around native-scale patches. Because pooling can weaken variations that span only one or two pixels, we delay downsampling until after the first five residual blocks. Those blocks operate on the original patch grid, where the detector can encode fine texture and relationships between neighboring pixels. A statistics branch supplements these learned features with explicit brightness periodicity and chroma measurements computed from the patches.
+
+At inference, we adapt the score to the processing conditions of each image and to variation across its regions. An image-level gate increases the weight of the specialist model when it detects signs of strong processing. The specialist is trained on additional pairs whose real and generated images share the same resize and compression settings. A second stage combines scores from all three models within each quadrant and adjusts the image score according to the local evidence. The complete pipeline correctly classifies 859 of the 1,000 offline test images, compared with 845 for the main model alone.
+
+Our contributions are as follows.
+\begin{itemize}
+\item \textbf{Train--test shift in pixel statistics.} We quantify the train--test shift with three pixel statistics, showing that the median sharpness ordering reverses and that the class gaps in parity and grid ratios largely disappear.
+\item \textbf{Three-path data augmentation.} We evaluate an augmentation mixture that varies resizing and JPEG compression while retaining native views.
+\item \textbf{Native-scale detection.} Our patch detector combines delayed downsampling, explicit periodicity and chroma statistics, and local evidence. Early downsampling produces the largest accuracy drop in the architecture ablation.
+\item \textbf{Two-stage adaptive fusion.} We use image-level adaptive fusion and quadrant-level reweighting to raise accuracy from 84.5\% to 85.2\% and then to 85.9\% on the same offline test set, with a separately locked threshold for each scheme.
+\end{itemize}

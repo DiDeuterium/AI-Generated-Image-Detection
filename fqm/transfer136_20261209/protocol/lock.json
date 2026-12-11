@@ -1,0 +1,26 @@
+{
+  "plan_sha256": "ef29618857840f549bef7ae39c4dd8b343d32f624f3f67f39ba4eaa04693389f",
+  "avg_source_weights": {
+    "17": "8c427f8b5ebe6c8e80d1a8b660bce80668b10e091ca8c12e4246eaaa77214e82",
+    "18": "3a794267520dc459247ba8db665b7f260ab4a79221aefb8322569a7376837485",
+    "19": "0ec49e954ce0251cc5a9331e407bca8a167c462f2ace9ee2630072500b210ebe",
+    "20": "b6dec629a4db672eff5248af4b9da255f6c29a1d6e7691f2d86c0860dc4944e2",
+    "21": "339da79a657392851742ee7a699da4d098c5cc570913068490eadea3408e94d4",
+    "22": "4006085ed8de3170fb1280f08f11975de27237588bebe55ae17181d87867c08f",
+    "23": "1f45d33d60abeaca7c8a96d365e3913f75118fd93cff48f3b7d8868707c5d945",
+    "24": "e70bed60816aa8da56d73a5113be7c9d86b61ea0df15ba642ee9cbbb0c76c1d9"
+  },
+  "avg_weights_sha256": "2bb82948fd66a87e5c5b54ea7663867609bec1e4596cd2ee7d6ca4dff0022293",
+  "anchor_models": {
+    "baseline": {
+      "lock": "f01e421dac90d418f476d1be937f1bf5045246f28e670a75cbcc83acf75ad71d",
+      "recipe": "b408d69f834f79ca3f989b62feb3c5224fe428659d1c9c91ee65beab6564ec46"
+    }
+  },
+  "thresholds": {
+    "rank_grid": 0.7110868692398071,
+    "rank_quadrant": 0.6827119588851929,
+    "fixed_fusion": 0.6783994451165198
+  },
+  "test_accessed": false
+}

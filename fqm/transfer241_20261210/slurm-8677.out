@@ -1,0 +1,26 @@
+scored native 800
+scored gap1 800
+scored gap2 800
+scored gap3 800
+scored codec_bridge 800
+scored neutral_448_82 800
+scored neutral_384_77 800
+scored neutral_384_no_jpeg 800
+scored neutral_512_77 800
+scored native 400
+scored gap1 400
+scored gap2 400
+scored gap3 400
+scored codec_bridge 400
+locked 1.0 0.7354957957562109
+scored native 400
+scored gap1 400
+scored gap2 400
+scored gap3 400
+scored codec_bridge 400
+scored neutral_448_82 400
+scored neutral_384_77 400
+scored neutral_384_no_jpeg 400
+scored neutral_512_77 400
+scored native 1000
+{'n': 1000, 'accuracy': 0.859, 'real_recall': 0.892, 'fake_recall': 0.826, 'auroc': 0.912136, 'threshold': 0.7354957957562109, 'predicted_fake': 467}

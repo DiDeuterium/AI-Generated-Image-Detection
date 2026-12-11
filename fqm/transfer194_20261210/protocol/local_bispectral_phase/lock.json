@@ -1,0 +1,21 @@
+{
+  "arm": "local_bispectral_phase",
+  "epoch": 22,
+  "scorer": "grid16",
+  "checkpoint": "local_bispectral_phase/local_bispectral_phase/epoch-22.pt",
+  "checkpoint_sha256": "b765cc0f8a13e369aee99e51be2dc27565c75202c76230a63c405706c2004212",
+  "config_sha256": "9558fbdcf554e7376f5faf0cd3aac287f50af01edf337a7d6e03cfff8e4e1346",
+  "threshold": 0.7480839490890503,
+  "calibration_objective": {
+    "worst_profile_balanced_accuracy": 0.9624999999999999,
+    "mean_profile_balanced_accuracy": 0.9664999999999999,
+    "by_profile": {
+      "native": 0.9625,
+      "gap1": 0.9724999999999999,
+      "gap2": 0.9624999999999999,
+      "gap3": 0.97,
+      "codec_bridge": 0.965
+    }
+  },
+  "test_accessed": false
+}

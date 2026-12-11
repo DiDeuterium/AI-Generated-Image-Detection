@@ -1,0 +1,29 @@
+{
+  "arm": "no_chroma",
+  "plan_sha256": "2c09a9cb947403376cc3501ce8d724e28b863b10a416eef6fc1eb172219e8575",
+  "weights_sha256": "8f7d6055f5ed5047339c972cbde0bcfee2f8d8ccd0069edfda6eba517f61310a",
+  "source_checkpoints": {
+    "17": "41214e9e5c905bcd0cb486a4e44c5916879cfa8ec2a1b5eeb5f90667e2d28080",
+    "18": "7895666bd1c2c36a7bf3d50267d8fd9f39765f902ef2f2160385e14c068fe49e",
+    "19": "c695e4ea41a68f11ae5505037a3aa915e7204ccf9b594500b39e8af5e63357a6",
+    "20": "7574dd58869e2130419509a82cf6e382f8772cc6f8f85b29035014307e609725",
+    "21": "6e5f1e0d1ccc1af1a40e848a2df45565ab0e05418eecd7b3e3106482a87764bf",
+    "22": "9c3b20958a976c984b0edd0ca7196a1b9b05fe8fa7cf3fe5d9042cbbe096eca7",
+    "23": "30c0b56f75b1ebb128cd5455cf7557880ace5ade7b49d5d5a4688a5fd201d6aa",
+    "24": "b4358092001d394c8e0142ed8efe2bed07a658596bd5f993a53c11489098e7ee"
+  },
+  "scorer": "quadrant_mean",
+  "threshold": 0.6413362622261047,
+  "calibration_objective": {
+    "worst_profile_balanced_accuracy": 0.9575,
+    "mean_profile_balanced_accuracy": 0.9655000000000001,
+    "by_profile": {
+      "native": 0.9575,
+      "gap1": 0.9675,
+      "gap2": 0.9675,
+      "gap3": 0.9724999999999999,
+      "codec_bridge": 0.9625
+    }
+  },
+  "test_accessed": false
+}

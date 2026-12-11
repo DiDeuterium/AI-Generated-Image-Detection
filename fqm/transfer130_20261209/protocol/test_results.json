@@ -1,0 +1,20 @@
+{
+  "expanded_stem_average": {
+    "n": 1000,
+    "accuracy": 0.828,
+    "real_recall": 0.826,
+    "fake_recall": 0.83,
+    "auroc": 0.8888639999999999,
+    "threshold": 0.6360244750976562,
+    "predicted_fake": 502
+  },
+  "fusion": {
+    "n": 1000,
+    "accuracy": 0.835,
+    "real_recall": 0.862,
+    "fake_recall": 0.808,
+    "auroc": 0.901956,
+    "threshold": 0.6824867278337479,
+    "predicted_fake": 473
+  }
+}

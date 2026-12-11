@@ -1,0 +1,8 @@
+\section{Method}
+
+Figure~\ref{fig:method_overview} summarizes our approach. We first measure how pixel statistics shift between training and test. This motivates a mixture of augmentation paths, a native-scale detector with delayed downsampling, and two-stage inference that adapts image-level fusion and reweights quadrant evidence.
+
+\input{sections/method/pixel_statistics}
+\input{sections/method/data_augmentation}
+\input{sections/method/patch_detector}
+\input{sections/method/inference_and_fusion}

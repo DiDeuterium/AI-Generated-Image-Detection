@@ -1,0 +1,22 @@
+\subsection{Data Augmentation}
+
+We train on batches of 16 real/generated pairs (32 images). In the conventional mixture (Fig.~\ref{fig:pipeline}), each pair takes one of three paths: resize-then-compress (80\%), keep native (10\%), or random resize and compression (10\%). Paired images share the path and JPEG quality, with independent intermediate sizes. We then apply horizontal and vertical flips with probability 0.5 each and crop four native-scale $128\times128$ patches.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{fig/imagegen/training_augmentation.png}
+\caption{Training data flow. The main model draws all 16 pairs from the conventional paths (80/10/10). The specialist model draws 13 conventional pairs and assigns the other three to a shared-size path with the same intermediate size and JPEG quality for both images. Both models use random flips and four native-scale patches per image.}
+\label{fig:pipeline}
+\end{figure*}
+
+\paragraph{Resize-then-compress (80\%).}
+We resize each $512\times512$ training image with Lanczos interpolation, encode it as JPEG at quality 71--81 with 4:2:0 chroma subsampling, and resize it back to $512\times512$. The intermediate size depends on the source-size group. For real images, the ranges are 333--430, 329--430 or 461--550 (chosen with equal probability), 108--284, and 801--1200 pixels. For generated images, the sizes are 128, 256, 400--512, and 1024 pixels. A test-image size audit informed the ranges, which span thumbnails to images larger than the training resolution. The augmentation uses neither test labels nor per-image test processing parameters.
+
+\paragraph{Keep native (10\%).}
+This path sends the image directly to flipping and cropping, preserving a subset of training examples at their native scale and encoding.
+
+\paragraph{Random combination (10\%).}
+We sample the order of resize and compression with equal probability. The scale factor is 0.55--1.25, with bilinear, bicubic, or Lanczos interpolation. JPEG quality ranges from 65 to 95, with 4:4:4 or 4:2:0 chroma subsampling. Varying the order, interpolation, and subsampling broadens the recipe beyond the resize-then-compress path.
+
+\paragraph{Shared-size path of the specialist model.}
+The specialist model uses the main model's architecture and trains independently. In each batch, 3 of the 16 pairs share both the intermediate size (368--400 pixels) and the JPEG quality (72--85). Matching these settings reduces within-pair processing differences. The cross-processing ranking loss (Sec.~\ref{sec:detector}) asks the specialist model to score generated images above real images even when the two images come from different processing paths.

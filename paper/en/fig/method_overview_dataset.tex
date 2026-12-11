@@ -1,0 +1,60 @@
+% Compile with pdflatex from paper/en/fig. Coordinates follow the 2046x768
+% ImageGen layout. Original RGB training samples are embedded over its tiles.
+\documentclass{article}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\pagestyle{empty}
+
+\newcommand{\realexample}{method_overview_samples/real_train_4258.png}
+\newcommand{\generatedexample}{method_overview_samples/generated_train_4576.png}
+% Image, top left, width, height, zoom, and optional crop offsets.
+\newcommand{\sampletile}[8]{%
+  \begin{scope}
+    \clip (#2,#3) rectangle ({#2+#4},{#3+#5});
+    \pgfmathsetmacro{\tilewidth}{#6*max(#4,#5)/4}
+    \node[inner sep=0pt,outer sep=0pt] at ({#2+#4/2+#7},{#3+#5/2+#8})
+      {\includegraphics[width=\tilewidth bp]{#1}};
+  \end{scope}%
+}
+\newcommand{\sampleimage}[5]{\sampletile{#1}{#2}{#3}{#4}{#5}{1}{0}{0}}
+
+\begin{document}
+\pdfpagewidth=511.5bp
+\pdfpageheight=192bp
+\hoffset=-1in
+\voffset=-1in
+\shipout\hbox{%
+\begin{tikzpicture}[x=.25bp,y=-.25bp]
+  \path[use as bounding box] (0,0) rectangle (2046,768);
+  \node[anchor=north west,inner sep=0pt,outer sep=0pt] at (0,0)
+    {\includegraphics[width=511.5bp]{method_overview_imagegen.png}};
+
+  % Data augmentation: reuse the same Real/Generated pair along all paths.
+  \sampleimage{\realexample}{997}{142}{131}{136}
+  \sampleimage{\generatedexample}{1142}{142}{131}{136}
+  \foreach \top in {81,172,264} {
+    \sampleimage{\realexample}{1349}{\top}{63}{64}
+    \sampleimage{\generatedexample}{1421}{\top}{65}{64}
+  }
+  \sampletile{\realexample}{1805}{98}{104}{110}{1.8}{-11}{-13}
+  \sampletile{\generatedexample}{1918}{98}{106}{110}{1.7}{2}{-12}
+  \sampletile{\realexample}{1805}{217}{104}{111}{1.8}{17}{18}
+  \sampletile{\generatedexample}{1918}{217}{106}{111}{1.7}{-20}{15}
+
+  % Detector: show a crop from the real training example.
+  \sampletile{\realexample}{64}{516}{143}{131}{2.2}{-20}{-21}
+
+  % Both scores in stage 1 are computed from the same example. The colors
+  % in stage 2 illustrate regional weighting, rather than measured scores.
+  \sampleimage{\generatedexample}{1112}{481}{79}{79}
+  \sampleimage{\generatedexample}{1112}{574}{79}{79}
+  \sampleimage{\generatedexample}{1658}{609}{135}{110}
+  \fill[orange!85!yellow,opacity=.25] (1658,609) rectangle (1725.5,664);
+  \fill[green!55!yellow,opacity=.18] (1725.5,609) rectangle (1793,664);
+  \fill[cyan!75!black,opacity=.34] (1658,664) rectangle (1725.5,719);
+  \fill[yellow,opacity=.23] (1725.5,664) rectangle (1793,719);
+  \draw[black!85,line width=.55bp] (1658,609) rectangle (1793,719)
+    (1725.5,609) -- (1725.5,719) (1658,664) -- (1793,664);
+\end{tikzpicture}%
+}
+\end{document}

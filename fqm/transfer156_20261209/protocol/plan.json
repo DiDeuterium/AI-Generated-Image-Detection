@@ -1,0 +1,28 @@
+{
+  "sources": {
+    "transfer136_20261209/protocol/average.pt": "2bb82948fd66a87e5c5b54ea7663867609bec1e4596cd2ee7d6ca4dff0022293",
+    "transfer144_20261209/protocol/image_and_patch_ranking/image_and_patch_ranking/epoch-22.pt": "06458a9447c27a3f7c37597f9d8f93bdda4228d04e937666ab2f0c4dbe52e878",
+    "transfer136_20261209/protocol/lock.json": "f84b79d8e5b84497d586f9d85ea6a7deced1db39747811c1c7e4c345702fdb6a",
+    "transfer144_20261209/protocol/image_and_patch_ranking/lock.json": "d1721c734f609e171359554e0f93fef58f58eb760645ef8fd231b37143a1d114",
+    "transfer151_20261209/protocol/cross_processing_patch_ranking/lock.json": "553a735fc1b51a4d1436f9da2f117ad3b2cd6e8b31441ca28480c904dd476311"
+  },
+  "maximum_weights": [
+    0.0,
+    0.15,
+    0.25,
+    0.4
+  ],
+  "main": [
+    "native",
+    "gap1",
+    "gap2",
+    "gap3",
+    "codec_bridge"
+  ],
+  "stress": [
+    "stress74",
+    "stress86"
+  ],
+  "code": "fb9b39bdfa821d9069997b7776f9a2ac61cd31c449d8669b8aa1f10f55a5eb3e",
+  "test_accessed": false
+}

@@ -1,0 +1,21 @@
+{
+  "arm": "cross_processing_patch_ranking",
+  "epoch": 24,
+  "scorer": "grid16",
+  "checkpoint": "cross_processing_patch_ranking/cross_processing_patch_ranking/epoch-24.pt",
+  "checkpoint_sha256": "f9db49bbc8cd09ef2ecbd24b1f875b54e794668b92f1f10f3cfa9c338034c4e6",
+  "config_sha256": "314c7d1a81d9bee0a69f152e9f235338e2dca7589fc5ab794c637611c6866a15",
+  "threshold": 0.7379817366600037,
+  "calibration_objective": {
+    "worst_profile_balanced_accuracy": 0.9550000000000001,
+    "mean_profile_balanced_accuracy": 0.9585000000000001,
+    "by_profile": {
+      "native": 0.9550000000000001,
+      "gap1": 0.9575,
+      "gap2": 0.9625,
+      "gap3": 0.9575,
+      "codec_bridge": 0.96
+    }
+  },
+  "test_accessed": false
+}

@@ -1,0 +1,144 @@
+{
+  "arms": {
+    "ordinary": "complete ordinary augmentation",
+    "no_main_chain": "drop resize-then-JPEG",
+    "no_original": "drop original images",
+    "no_random_order": "drop random resize and JPEG order",
+    "shared_resize": "add shared-size processing for 3 pairs",
+    "full_specialist": "shared-size processing and cross-processing ranking"
+  },
+  "seed": 42,
+  "epochs": 24,
+  "updates_per_epoch": 200,
+  "images_per_batch": 32,
+  "patches_per_image": 4,
+  "lr": 0.001,
+  "min_lr": 3e-05,
+  "weight_decay": 0.02,
+  "selection": "highest worst-view AUROC on 800 select images, using a 3\u00d73 grid",
+  "selection_profiles": [
+    "native",
+    "gap1",
+    "gap2",
+    "gap3"
+  ],
+  "calibration": "maximize worst balanced accuracy on 400 calibrate images",
+  "calibration_profiles": [
+    "native",
+    "gap1",
+    "gap2",
+    "gap3",
+    "codec_bridge"
+  ],
+  "scorer": "grid16",
+  "reported_pixels": "original native train, validation and test images",
+  "source_sha256": {
+    "fqm/augmentation_ablation/experiment.py": "7adba0dd1bb6ab92d6ffef156951a658c84304bbc25629195a26d9616f346fae",
+    "fqm/augmentation_ablation/job.sbatch": "bffb3278bb683211c99b1729a9f3a195121614ba09081f5873ada38bcafa76f7",
+    "fqm/transfer56_20261205/experiment.py": "03eaa1289db7564f102ed5652d508bf271929acf5637fc350f90ee5d31c5da05",
+    "fqm/transfer21_20261128/model.py": "03d427318cdd81bf4646a53e9b60f44101e9ffd3d7ed12b081e7f687fa7c11e1",
+    "fqm/transfer21_20261128/grid_statistics.py": "66f3ab80b014d22706af9c6b311894d7fd509331dff1dca4b918ce6f7c71e346",
+    "fqm/transfer21_20261128/texture_statistics.py": "415ed43926bf1d9ae687b8ec629ed80b1d2b26b2e568cefd5aa0ebb82e285137",
+    "fqm/transfer21_20261128/experiment.py": "a030cae4bc40545eb7fe043b5b850c59a24c4a8aa30a9291bbcf0ce8d5bb82ed",
+    "fqm/transfer21_20261128/protocol/manifest.csv": "efc3b0000dcc265e96662b029356e9a2ed4ae67599e70d3d0b2319fd1a4027f5",
+    "fqm/network_ablation/experiment.py": "ef77d1ec2f4914bf5f0b801fdbd27cc911b5cf968b1f54319d557bb67ac4c903",
+    "fqm/network_ablation/job.sbatch": "efd98a744ed1bd5b99ec6cce680eba52317c19d0189f53c60f14f36eef818a89",
+    "fqm/transfer264_20261211/experiment.py": "2aba38bb481d35d089ab9e631c96f8882b412a91d9667d280f3de71d166ca77f",
+    "fqm/transfer264_20261211/job.sbatch": "6a285244a3a0a28ebaa93628fab6d21a3fe2d543baad39c7662c1a0b222b7b47",
+    "fqm/transfer151_20261209/experiment.py": "fae342f4367c9c7ab3e4ec6509916c9e7415ba9a6b134acf2c3921f24f61723f",
+    "fqm/transfer144_20261209/experiment.py": "caa98cb730832d73dcdf1eb76d71fb30369380b4e68faafc901e10fe73618865",
+    "fqm/transfer134_20261209/experiment.py": "9fc37bd52bc4563b3b64bf7bf8175d3e4975e6a618be8dbe8a0f3509e8294621",
+    "fqm/transfer126_20261209/experiment.py": "811a0c2808131351801f7715d240e9190fc740ee6b9bfb348bb7e44ee303f922"
+  },
+  "test_accessed": false,
+  "augmentation": {
+    "quality_inclusive": [
+      71,
+      81
+    ],
+    "path": "source-group Lanczos \u2192 JPEG 4:2:0 \u2192 Lanczos, plus original and legacy views"
+  },
+  "replacement_given_main_branch": {},
+  "shared_side_inclusive": [
+    300,
+    512
+  ],
+  "baseline_protocol_sha256": "9dfe4f1bebe1e246914c3245780eba01c3ff10dcb3471cbdc669b2acb9cf5147",
+  "ordinary_path_order": [
+    "resize_then_jpeg",
+    "original",
+    "random_resize_and_jpeg"
+  ],
+  "matched_comparisons": {
+    "ordinary": {
+      "ordinary_probabilities": [
+        0.8,
+        0.1,
+        0.1
+      ],
+      "shared_resize_pairs_per_batch": 0,
+      "cross_processing_ranking_weight": 0.0
+    },
+    "no_main_chain": {
+      "ordinary_probabilities": [
+        0.0,
+        0.5,
+        0.5
+      ],
+      "shared_resize_pairs_per_batch": 0,
+      "cross_processing_ranking_weight": 0.0
+    },
+    "no_original": {
+      "ordinary_probabilities": [
+        0.8888888888888888,
+        0.0,
+        0.1111111111111111
+      ],
+      "shared_resize_pairs_per_batch": 0,
+      "cross_processing_ranking_weight": 0.0
+    },
+    "no_random_order": {
+      "ordinary_probabilities": [
+        0.8888888888888888,
+        0.1111111111111111,
+        0.0
+      ],
+      "shared_resize_pairs_per_batch": 0,
+      "cross_processing_ranking_weight": 0.0
+    },
+    "shared_resize": {
+      "ordinary_probabilities": [
+        0.8,
+        0.1,
+        0.1
+      ],
+      "shared_resize_pairs_per_batch": 3,
+      "cross_processing_ranking_weight": 0.0
+    },
+    "full_specialist": {
+      "ordinary_probabilities": [
+        0.8,
+        0.1,
+        0.1
+      ],
+      "shared_resize_pairs_per_batch": 3,
+      "cross_processing_ranking_weight": 0.1
+    }
+  },
+  "shared_resize": {
+    "side_bounds_exclusive_upper": [
+      368,
+      401
+    ],
+    "quality_bounds_exclusive_upper": [
+      72,
+      86
+    ]
+  },
+  "base_objective": {
+    "image_margin": 0.75,
+    "image_weight": 0.2,
+    "patch_margin": 0.5,
+    "patch_weight": 0.08
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "epochs": [
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "decay": 0.75,
+  "expanded_stem_weight": 0.25,
+  "stem_scorer": "quadrant_mean",
+  "views": [
+    "native",
+    "gap1",
+    "gap2",
+    "gap3",
+    "codec_bridge"
+  ],
+  "test_accessed": false,
+  "upstream_plan": "f631320e4a307fd6da2fa7e252b59300afd481866e070b3db64e9a610c9740e5",
+  "base_lock": "f01e421dac90d418f476d1be937f1bf5045246f28e670a75cbcc83acf75ad71d",
+  "code": {
+    "experiment.py": "2864433c9e9a374d00f8585a8de6613ca02ac47d77b19e86908354b89a736d15"
+  }
+}

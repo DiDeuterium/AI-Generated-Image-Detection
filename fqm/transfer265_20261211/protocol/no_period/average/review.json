@@ -1,0 +1,47 @@
+{
+  "native": {
+    "n": 400,
+    "accuracy": 0.95,
+    "real_recall": 0.905,
+    "fake_recall": 0.995,
+    "auroc": 0.993425,
+    "threshold": 0.5995122194290161,
+    "predicted_fake": 218
+  },
+  "gap1": {
+    "n": 400,
+    "accuracy": 0.9375,
+    "real_recall": 0.95,
+    "fake_recall": 0.925,
+    "auroc": 0.988625,
+    "threshold": 0.5995122194290161,
+    "predicted_fake": 195
+  },
+  "gap2": {
+    "n": 400,
+    "accuracy": 0.9575,
+    "real_recall": 0.975,
+    "fake_recall": 0.94,
+    "auroc": 0.9934499999999999,
+    "threshold": 0.5995122194290161,
+    "predicted_fake": 193
+  },
+  "gap3": {
+    "n": 400,
+    "accuracy": 0.9775,
+    "real_recall": 0.985,
+    "fake_recall": 0.97,
+    "auroc": 0.9967250000000001,
+    "threshold": 0.5995122194290161,
+    "predicted_fake": 197
+  },
+  "codec_bridge": {
+    "n": 400,
+    "accuracy": 0.95,
+    "real_recall": 0.97,
+    "fake_recall": 0.93,
+    "auroc": 0.9913000000000001,
+    "threshold": 0.5995122194290161,
+    "predicted_fake": 192
+  }
+}

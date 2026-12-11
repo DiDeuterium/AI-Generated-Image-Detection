@@ -1,0 +1,41 @@
+\subsection{From Three Models to the Final Decision}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Fusion results on the same 1,000 offline test images, with a separately locked threshold for each scheme.}
+\label{tab:fusion}
+\begin{tabular}{lcccc}
+\toprule
+Scheme & Acc. & Real rec. & Fake rec. & AUROC \\
+\midrule
+Main model & 84.5\% & 86.8\% & 82.2\% & 0.9193 \\
+Image-level fusion & 85.2\% & 88.2\% & 82.2\% & 0.9116 \\
++ quadrant reweighting & \textbf{85.9\%} & \textbf{89.2\%} & \textbf{82.6\%} & 0.9121 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The main model, specialist model, and frequency-relation auxiliary model reach 84.5\%, 77.9\%, and 83.5\% on their own, respectively. The latter two use the 16-block scorer (Table~\ref{tab:members}). Table~\ref{tab:fusion} reports the two fusion stages on the same images.
+
+Image-level fusion raises accuracy from 84.5\% to 85.2\%. The net gain of seven correct predictions comes from higher real recall (86.8\% to 88.2\%), with generated recall holding at 82.2\%. Quadrant reweighting adds another seven correct predictions, with real recall up 1.0 point and generated recall up 0.4 points. At its locked threshold, the final pipeline correctly classifies 859 of 1,000 images, 14 more than the main model. These gains reflect each scoring rule together with its calibrated threshold.
+
+AUROC falls from 0.9193 for the main model to 0.9116 after image-level fusion and rises to 0.9121 after quadrant reweighting. The final pipeline therefore improves classification accuracy at the locked operating point while yielding a lower overall ranking metric than the main model.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Standalone performance of the three models. Each model uses its own locked threshold.}
+\label{tab:members}
+\begin{tabular}{llcc}
+\toprule
+Member & Weights & Scorer & Acc. \\
+\midrule
+Main & EMA, epochs 17--24 & quadrant & 84.5\% \\
+Specialist & single selected epoch & 16-block & 77.9\% \\
+Auxiliary & single selected epoch & 16-block & 83.5\% \\
+\bottomrule
+\end{tabular}
+\end{table}

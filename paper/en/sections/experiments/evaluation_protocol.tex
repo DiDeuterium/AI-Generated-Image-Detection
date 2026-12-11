@@ -1,0 +1,7 @@
+\subsection{Data Splits and Evaluation Protocol}
+
+The training set contains 6,400 images, with 3,200 per class. We split the 1,600 development images into disjoint sets for checkpoint selection and fusion fitting (800), threshold calibration (400), and post-lock review (400). The offline test set contains 1,000 images, with 500 per class.
+
+We train from scratch for 24 epochs of 200 updates using AdamW~\cite{loshchilov2019decoupled}, with a learning rate of $10^{-3}$, cosine decay to $3\times10^{-5}$, and weight decay of 0.02. For single-checkpoint selection, we score each epoch on a $3\times3$ patch grid using a native view and three deterministic resize and JPEG views. We choose the epoch with the highest minimum AUROC across the four views. For each inference scheme, we choose the threshold that maximizes the minimum balanced accuracy across five calibration views, breaking ties by mean balanced accuracy. After locking the model and threshold, we report accuracy, per-class recall, and AUROC on the native test images.
+
+All runs use seed 42. The image gate and quadrant weighting each use six standardized inputs, with one vector per image for the gate and one per quadrant for the weighting function. At test time, all three models use the same 16 patches. Fitting and threshold selection use the designated development splits.

@@ -1,0 +1,26 @@
+{
+  "epochs": [
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "decay": 0.75,
+  "fusion_weight": 0.5,
+  "fusion_member_scorer": "quadrant_mean",
+  "profiles": [
+    "native",
+    "gap1",
+    "gap2",
+    "gap3",
+    "codec_bridge"
+  ],
+  "parent_plan": "2a04daaf6ea3fffdc55f6da6886d9585aedc79ab7233df20117ea7c32f0a2933",
+  "prior_fusion_lock": "797a4495062d02a6ec6ae28881e25395b8e4fdc9fbcf1d1d46df1101cb9f1bef",
+  "code": "0bb8d13e2b2fcc0f718382219a4650c974e821f0c3b452a6c8caac0a8972bba7",
+  "test_accessed": false
+}

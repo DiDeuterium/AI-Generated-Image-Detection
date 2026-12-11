@@ -1,0 +1,21 @@
+{
+  "arm": "expanded_stem_paired_ranking",
+  "epoch": 24,
+  "scorer": "grid16",
+  "checkpoint": "expanded_stem_paired_ranking/expanded_stem_paired_ranking/epoch-24.pt",
+  "checkpoint_sha256": "e70bed60816aa8da56d73a5113be7c9d86b61ea0df15ba642ee9cbbb0c76c1d9",
+  "config_sha256": "2a04daaf6ea3fffdc55f6da6886d9585aedc79ab7233df20117ea7c32f0a2933",
+  "threshold": 0.6370881795883179,
+  "calibration_objective": {
+    "worst_profile_balanced_accuracy": 0.9675,
+    "mean_profile_balanced_accuracy": 0.974,
+    "by_profile": {
+      "native": 0.9675,
+      "gap1": 0.9724999999999999,
+      "gap2": 0.9824999999999999,
+      "gap3": 0.9775,
+      "codec_bridge": 0.97
+    }
+  },
+  "test_accessed": false
+}

@@ -1,0 +1,31 @@
+\subsection{Native-Scale Patch Detector}
+\label{sec:detector}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{fig/imagegen/patch_architecture.png}
+\caption{Architecture of the main and specialist models. The stem maps a 24-channel native-scale patch representation to 16 channels. Five residual blocks operate at $128\times128$, followed by four average-pooling stages that reduce the feature map to $64\times8\times8$. Uniform and attention-weighted pooling of the 248-D patch vectors contribute equally to the image vector. The statistics branch adds periodicity and chroma projections, and the local evidence head shifts the logits by $\pm\delta/2$.}
+\label{fig:arch}
+\end{figure*}
+
+\paragraph{Input and stem.}
+We form a 24-channel input from each $128\times128$ patch using normalized RGB, a local-mean residual, a normalized residual, a learned high-pass response, and six zero channels (Fig.~\ref{fig:arch}). A stride-1 $3\times3$ convolution maps the input to 16 channels, and five residual blocks operate at $128\times128$. Four subsequent residual stages use $2\times2$ average pooling and 24, 32, 48, and 64 channels, producing a $64\times8\times8$ feature map. This layout gives the early layers access to 1--2-pixel variations before pooling. Section~\ref{sec:arch} tests the placement of the first pooling layer.
+
+\paragraph{Patch representation.}
+We concatenate the spatial mean and standard deviation of each of the 64 channels (128 dimensions) with pairwise normalized correlations after a $1\times1$ projection to 16 channels (120 dimensions). The resulting 248-D patch vectors are pooled in two ways: a uniform mean and a weighted mean with weights from a $\mathrm{Linear}(248,1)$ layer and a softmax over patches. We average these two vectors to obtain the image representation.
+
+\paragraph{Statistics branch.}
+The statistics branch measures periodicity and chroma directly from the patches. The 6-D periodicity feature captures how horizontal and vertical brightness differences vary with parity and 8-pixel phase. The 8-D chroma feature summarizes chroma-to-brightness energy ratios and channel correlations using differences in two directions and at two gaps. We pool each feature group by taking its mean and standard deviation across patches, then project the resulting vectors with MLPs $12\to16\to248$ and $16\to16\to248$. We add both projections to the image vector.
+
+\paragraph{Local evidence.}
+We concatenate the 248-D patch vector with its 6-D periodicity feature and apply LayerNorm and a linear layer to obtain a patch score $m_k$. Let $\bar m$ be the mean patch score, $K$ the number of patches, and $T=0.5$. We aggregate the centered scores as
+\begin{equation}
+u = T\Big[\log\sum_{k=1}^{K}\exp\!\Big(\frac{m_k-\bar m}{T}\Big)-\log K\Big].
+\end{equation}
+The evidence term is zero when all patch scores are equal and emphasizes patches with above-average scores. A bounded learnable gain scales $\tanh(u)$ to produce $\delta$. We shift the two logits by $\delta/2$ and $-\delta/2$ before applying the softmax.
+
+\paragraph{Training objective.}
+The main model uses cross-entropy and a pairwise ranking loss. Let $d=z'_{\mathrm{gen}}-z'_{\mathrm{real}}$ denote the logit margin. The ranking term $\operatorname{softplus}(0.75-d_{\mathrm{fake}}+d_{\mathrm{real}})$ has weight 0.20 and encourages the generated image to exceed the real image's margin by 0.75. The specialist model also uses patch-level ranking (weight 0.08, margin 0.50) and cross-processing ranking (weight 0.10, margin 0.50).
+
+\paragraph{Frequency-relation auxiliary model.}
+The frequency-relation auxiliary model is a third detector that adds a score correction based on local Fourier relationships. It computes Fourier coefficients of the brightness residual and two chroma differences, normalizes their magnitudes at $a$, $b$, and $a+b$, and captures phase relations by multiplying the coefficients at $a$ and $b$ by the conjugate of the coefficient at $a+b$. An MLP maps these statistics to a bounded score correction. The model uses the conventional augmentation mixture and image- and patch-level ranking.

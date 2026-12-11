@@ -1,0 +1,34 @@
+\subsection{Architecture Ablation}
+\label{sec:arch}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Architecture ablation, with the main training recipe, post-hoc weight averaging, and the quadrant scorer.}
+\label{tab:arch}
+\begin{tabular}{lcccc}
+\toprule
+Configuration & Acc. & Real rec. & Fake rec. & $\Delta$ \\
+\midrule
+Full main model & \textbf{84.5\%} & \textbf{86.8\%} & 82.2\% & -- \\
+Early downsampling & 74.9\% & 72.8\% & 77.0\% & $-9.6$ \\
+No periodicity & 79.8\% & 76.8\% & 82.8\% & $-4.7$ \\
+No chroma & 79.3\% & 78.0\% & 80.6\% & $-5.2$ \\
+No statistics & 79.5\% & 81.2\% & 77.8\% & $-5.0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We vary the placement of the first pooling layer and the inputs from the statistics branch (Table~\ref{tab:arch}, Fig.~\ref{fig:ablation}(b)). Early downsampling moves the first average-pooling layer immediately after the entry convolution and preserves the channel widths and final feature size. The periodicity ablation removes both its image-level projection and its input to the local evidence head. The chroma ablation removes its image-level projection.
+
+Early downsampling reduces accuracy by 9.6 percentage points, from 84.5\% to 74.9\%, and lowers recall for both classes. This is the largest drop in the architecture ablation and supports processing several layers at native scale. One possible explanation is that earlier averaging weakens 1--2-pixel variations before the residual blocks can encode them.
+
+Removing periodicity lowers accuracy by 4.7 points, with the largest change in real recall ($-10.0$ points). Removing chroma lowers accuracy by 5.2 points and reduces recall for both classes. Removing both lowers accuracy by 5.0 points. The losses are non-additive under the tested training and evaluation recipe.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{fig/imagegen/ablation_accuracy.png}
+\caption{Accuracy of the ablation configurations. Dashed lines mark the full configuration in each panel. (a) Removing the native path yields the largest drop among the conventional-path removals. (b) Early downsampling lowers accuracy by 9.6 points. Removing periodicity and chroma lowers accuracy by 4.7 and 5.2 points separately and 5.0 points jointly.}
+\label{fig:ablation}
+\end{figure*}
