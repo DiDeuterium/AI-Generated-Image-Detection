@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="318" viewBox="0 0 480 318" role="img" aria-labelledby="title desc">
+<title id="title">Image-level adaptive fusion</title><desc id="desc">The main and specialist scores are fused with an image-dependent weight estimated by a logistic gate.</desc>
+<defs>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#265d83"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2b716c"/></marker>
+<marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#955425"/></marker>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#4b6174"/></marker>
+</defs>
+<rect x="0" y="0" width="480" height="318" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="18" y="14" width="15" height="15" rx="0.0" fill="#dceaf6" stroke="#cbd6de" stroke-width="0.8"/>
+<rect x="33" y="14" width="15" height="15" rx="0.0" fill="#dceaf6" stroke="#cbd6de" stroke-width="0.8"/>
+<rect x="48" y="14" width="15" height="15" rx="0.0" fill="#f7e6d5" stroke="#cbd6de" stroke-width="0.8"/>
+<rect x="63" y="14" width="15" height="15" rx="0.0" fill="#f7e6d5" stroke="#cbd6de" stroke-width="0.8"/>
+<rect x="18" y="29" width="15" height="15" rx="0.0" fill="#dceaf6" stroke="#cbd6de" stroke-width="0.8"/>
+<rect x="33" y="29" width="15" height="15" rx="0.0" fill="#dceaf6" stroke="#cbd6de" stroke-width="0.8"/>
+<rect x="48" y="29" width="15" height="15" rx="0.0" fill="#f7e6d5" stroke="#cbd6de" stroke-width="0.8"/>
+<rect x="63" y="29" width="15" height="15" rx="0.0" fill="#f7e6d5" stroke="#cbd6de" stroke-width="0.8"/>
+<rect x="18" y="44" width="15" height="15" rx="0.0" fill="#dcefe9" stroke="#cbd6de" stroke-width="0.8"/>
+<rect x="33" y="44" width="15" height="15" rx="0.0" fill="#dcefe9" stroke="#cbd6de" stroke-width="0.8"/>
+<rect x="48" y="44" width="15" height="15" rx="0.0" fill="#e9e1f0" stroke="#cbd6de" stroke-width="0.8"/>
+<rect x="63" y="44" width="15" height="15" rx="0.0" fill="#e9e1f0" stroke="#cbd6de" stroke-width="0.8"/>
+<rect x="18" y="59" width="15" height="15" rx="0.0" fill="#dcefe9" stroke="#cbd6de" stroke-width="0.8"/>
+<rect x="33" y="59" width="15" height="15" rx="0.0" fill="#dcefe9" stroke="#cbd6de" stroke-width="0.8"/>
+<rect x="48" y="59" width="15" height="15" rx="0.0" fill="#e9e1f0" stroke="#cbd6de" stroke-width="0.8"/>
+<rect x="63" y="59" width="15" height="15" rx="0.0" fill="#e9e1f0" stroke="#cbd6de" stroke-width="0.8"/>
+<path d="M48 14L48 74" fill="none" stroke="#265d83" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18 44L78 44" fill="none" stroke="#265d83" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="94" y="38" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#182e42" text-anchor="start">Native patch grid</text>
+<text x="94" y="64" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#4b6174" text-anchor="start">16 patches · four quadrants</text>
+<path d="M48 74V89H365" fill="none" stroke="#265d83" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M109 89V104" fill="none" stroke="#265d83" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M365 89V104" fill="none" stroke="#955425" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#orange)"/>
+<rect x="15" y="105" width="224" height="77" rx="9" fill="#eaf2f8" stroke="none" stroke-width="1"/>
+<text x="127.0" y="139.0" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#265d83" text-anchor="middle">Main score a</text>
+<text x="127.0" y="163.0" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4b6174" text-anchor="middle">½ joint + ½ quadrant mean</text>
+<rect x="254" y="105" width="211" height="77" rx="9" fill="#fcf1e7" stroke="none" stroke-width="1"/>
+<text x="359.5" y="139.0" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#955425" text-anchor="middle">Specialist score b</text>
+<text x="359.5" y="163.0" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#4b6174" text-anchor="middle">16 patches jointly</text>
+<path d="M109 182V216H133" fill="none" stroke="#265d83" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M365 182V216H347" fill="none" stroke="#955425" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#orange)"/>
+<rect x="134" y="192" width="212" height="65" rx="9" fill="#e8f4f1" stroke="none" stroke-width="1"/>
+<text x="240.0" y="220.0" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#2b716c" text-anchor="middle">Logistic gate</text>
+<text x="240.0" y="244.0" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400" fill="#4b6174" text-anchor="middle">Pixel stats + scores; w = 0.40p</text>
+<path d="M240 257L240 269" fill="none" stroke="#2b716c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<rect x="15" y="270" width="450" height="43" rx="9" fill="#265d83" stroke="none" stroke-width="1"/>
+<text x="240.0" y="299.0" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">Image score:  s = (1 − w)a + wb</text>
+</svg>

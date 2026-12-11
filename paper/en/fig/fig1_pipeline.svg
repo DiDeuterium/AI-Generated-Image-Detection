@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="277" viewBox="0 0 1000 277" role="img" aria-labelledby="title desc">
+<title id="title">Training augmentation</title><desc id="desc">Conventional three-way augmentation feeds all of the main batch and 13 pairs of the specialist batch. Three pairs use shared-size processing.</desc>
+<defs>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#265d83"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2b716c"/></marker>
+<marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#955425"/></marker>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#4b6174"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="277" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="20" y="25" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#265d83" text-anchor="start">INPUT</text>
+<text x="204" y="25" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#265d83" text-anchor="start">AUGMENTATION</text>
+<text x="594" y="25" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#265d83" text-anchor="start">PATCH SAMPLING</text>
+<text x="819" y="25" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#265d83" text-anchor="start">DETECTORS</text>
+<rect x="20" y="108" width="140" height="71" rx="9" fill="#f2f5f7" stroke="none" stroke-width="1"/>
+<text x="90.0" y="139.0" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#4b6174" text-anchor="middle">Image pairs</text>
+<text x="90.0" y="163.0" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4b6174" text-anchor="middle">Real / generated</text>
+<path d="M160 143H180V91H200" fill="none" stroke="#265d83" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M180 143V220H200" fill="none" stroke="#955425" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#orange)"/>
+<circle cx="180" cy="143" r="2.8" fill="#265d83"/>
+<rect x="201" y="43" width="311" height="115" rx="9" fill="#eaf2f8" stroke="none" stroke-width="1"/>
+<text x="218" y="71" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#265d83" text-anchor="start">Conventional paths</text>
+<text x="218" y="96" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#265d83" text-anchor="start">80%</text>
+<text x="270" y="96" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#4b6174" text-anchor="start">Resize → JPEG → resize</text>
+<text x="218" y="119" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#265d83" text-anchor="start">10%</text>
+<text x="270" y="119" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#4b6174" text-anchor="start">Keep native</text>
+<text x="218" y="142" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#265d83" text-anchor="start">10%</text>
+<text x="270" y="142" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#4b6174" text-anchor="start">Random resize and JPEG</text>
+<rect x="201" y="184" width="311" height="73" rx="9" fill="#fcf1e7" stroke="none" stroke-width="1"/>
+<text x="218" y="213" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#955425" text-anchor="start">Shared-size path</text>
+<text x="218" y="238" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#4b6174" text-anchor="start">368–400 px; JPEG quality 72–85</text>
+<path d="M512 91L595 91" fill="none" stroke="#265d83" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M547 91V196H595" fill="none" stroke="#265d83" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<circle cx="547" cy="91" r="2.8" fill="#265d83"/>
+<path d="M512 220L595 220" fill="none" stroke="#955425" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#orange)"/>
+<text x="554" y="183" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#265d83" text-anchor="start">13</text>
+<text x="554" y="213" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#955425" text-anchor="start">3</text>
+<text x="552" y="82" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#265d83" text-anchor="start">16</text>
+<rect x="596" y="54" width="167" height="74" rx="9" fill="#eaf2f8" stroke="none" stroke-width="1"/>
+<text x="679.5" y="86.5" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#265d83" text-anchor="middle">Flip and crop</text>
+<text x="679.5" y="110.5" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#4b6174" text-anchor="middle">4 × 128×128 patches</text>
+<rect x="596" y="176" width="167" height="79" rx="9" fill="#fcf1e7" stroke="none" stroke-width="1"/>
+<text x="679.5" y="211.0" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#955425" text-anchor="middle">Flip and crop</text>
+<text x="679.5" y="235.0" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#4b6174" text-anchor="middle">4 × 128×128 patches</text>
+<path d="M763 91L811 91" fill="none" stroke="#265d83" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M763 216L811 216" fill="none" stroke="#955425" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#orange)"/>
+<rect x="812" y="52" width="169" height="77" rx="9" fill="#eaf2f8" stroke="none" stroke-width="1"/>
+<text x="896.5" y="86.0" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#265d83" text-anchor="middle">Main model</text>
+<text x="896.5" y="110.0" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#4b6174" text-anchor="middle">16 pairs per batch</text>
+<rect x="812" y="175" width="169" height="81" rx="9" fill="#fcf1e7" stroke="none" stroke-width="1"/>
+<text x="896.5" y="211.0" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#955425" text-anchor="middle">Specialist</text>
+<text x="896.5" y="235.0" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#4b6174" text-anchor="middle">16 pairs per batch</text>
+</svg>

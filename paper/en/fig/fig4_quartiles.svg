@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="263" viewBox="0 0 1000 263" role="img" aria-labelledby="title desc">
+<title id="title">Train and test pixel statistics</title><desc id="desc">Four groups are compared by median and interquartile range. Markers distinguish real and generated images, and dashed lines show the neutral ratio of one.</desc>
+<defs>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#265d83"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2b716c"/></marker>
+<marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#955425"/></marker>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#4b6174"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="263" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="13" y="22" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#265d83" text-anchor="start">(a) Sharpness</text>
+<rect x="6" y="42" width="320" height="72" rx="5" fill="#f2f5f7" stroke="none" stroke-width="1"/>
+<rect x="6" y="122" width="320" height="72" rx="5" fill="#f4f8fb" stroke="none" stroke-width="1"/>
+<path d="M136 42L136 199" fill="none" stroke="#cbd6de" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="136.0" y="221" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4b6174" text-anchor="middle">0.00</text>
+<path d="M181.25 42L181.25 199" fill="none" stroke="#cbd6de" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="181.25" y="221" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4b6174" text-anchor="middle">0.02</text>
+<path d="M226.5 42L226.5 199" fill="none" stroke="#cbd6de" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="226.5" y="221" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4b6174" text-anchor="middle">0.04</text>
+<path d="M271.75 42L271.75 199" fill="none" stroke="#cbd6de" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="271.75" y="221" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4b6174" text-anchor="middle">0.06</text>
+<path d="M317 42L317 199" fill="none" stroke="#cbd6de" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="317.0" y="221" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4b6174" text-anchor="middle">0.08</text>
+<text x="14" y="70" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4b6174" text-anchor="start">Train · real</text>
+<path d="M194.619 65L300.141 65" fill="none" stroke="#265d83" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M194.619 61L194.619 69" fill="none" stroke="#265d83" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300.141 61L300.141 69" fill="none" stroke="#265d83" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="237.398" cy="65" r="4.4" fill="#265d83"/>
+<text x="14" y="99" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4b6174" text-anchor="start">Train · gen.</text>
+<path d="M157.93 94L283.499 94" fill="none" stroke="#955425" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M157.93 90L157.93 98" fill="none" stroke="#955425" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M283.499 90L283.499 98" fill="none" stroke="#955425" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="197.3312152092345" y="89.6" width="8.8" height="8.8" rx="1" fill="#955425" stroke="none" stroke-width="1"/>
+<text x="14" y="150" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4b6174" text-anchor="start">Test · real</text>
+<path d="M170.042 145L239.144 145" fill="none" stroke="#265d83" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M170.042 141L170.042 149" fill="none" stroke="#265d83" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M239.144 141L239.144 149" fill="none" stroke="#265d83" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="195.014" cy="145" r="4.4" fill="#265d83"/>
+<text x="14" y="179" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4b6174" text-anchor="start">Test · gen.</text>
+<path d="M187.969 174L249.696 174" fill="none" stroke="#955425" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M187.969 170L187.969 178" fill="none" stroke="#955425" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M249.696 170L249.696 178" fill="none" stroke="#955425" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="204.6950950877741" y="169.6" width="8.8" height="8.8" rx="1" fill="#955425" stroke="none" stroke-width="1"/>
+<path d="M136 200L317 200" fill="none" stroke="#cbd6de" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="346" y="22" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#265d83" text-anchor="start">(b) Odd/even ratio</text>
+<rect x="339" y="42" width="320" height="72" rx="5" fill="#f2f5f7" stroke="none" stroke-width="1"/>
+<rect x="339" y="122" width="320" height="72" rx="5" fill="#f4f8fb" stroke="none" stroke-width="1"/>
+<path d="M479.056 42L479.056 199" fill="none" stroke="#cbd6de" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="479.05555555555554" y="221" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4b6174" text-anchor="middle">1.00</text>
+<path d="M519.278 42L519.278 199" fill="none" stroke="#cbd6de" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="519.2777777777778" y="221" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4b6174" text-anchor="middle">1.04</text>
+<path d="M559.5 42L559.5 199" fill="none" stroke="#cbd6de" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="559.5000000000001" y="221" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4b6174" text-anchor="middle">1.08</text>
+<path d="M599.722 42L599.722 199" fill="none" stroke="#cbd6de" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="599.7222222222224" y="221" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4b6174" text-anchor="middle">1.12</text>
+<path d="M639.944 42L639.944 199" fill="none" stroke="#cbd6de" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="639.9444444444445" y="221" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4b6174" text-anchor="middle">1.16</text>
+<path d="M479.056 42L479.056 198" fill="none" stroke="#4b6174" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="347" y="70" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4b6174" text-anchor="start">Train · real</text>
+<path d="M481.138 65L486.887 65" fill="none" stroke="#265d83" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M481.138 61L481.138 69" fill="none" stroke="#265d83" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M486.887 61L486.887 69" fill="none" stroke="#265d83" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="483.307" cy="65" r="4.4" fill="#265d83"/>
+<text x="347" y="99" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4b6174" text-anchor="start">Train · gen.</text>
+<path d="M493.022 94L638.477 94" fill="none" stroke="#955425" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M493.022 90L493.022 98" fill="none" stroke="#955425" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M638.477 90L638.477 98" fill="none" stroke="#955425" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="516.3211812224515" y="89.6" width="8.8" height="8.8" rx="1" fill="#955425" stroke="none" stroke-width="1"/>
+<text x="347" y="150" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4b6174" text-anchor="start">Test · real</text>
+<path d="M481.455 145L488.341 145" fill="none" stroke="#265d83" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M481.455 141L481.455 149" fill="none" stroke="#265d83" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M488.341 141L488.341 149" fill="none" stroke="#265d83" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="484.249" cy="145" r="4.4" fill="#265d83"/>
+<text x="347" y="179" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4b6174" text-anchor="start">Test · gen.</text>
+<path d="M481.988 174L492.463 174" fill="none" stroke="#955425" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M481.988 170L481.988 178" fill="none" stroke="#955425" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M492.463 170L492.463 178" fill="none" stroke="#955425" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="481.2346013921121" y="169.6" width="8.8" height="8.8" rx="1" fill="#955425" stroke="none" stroke-width="1"/>
+<path d="M469 200L650 200" fill="none" stroke="#cbd6de" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="679" y="22" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#265d83" text-anchor="start">(c) 8-pixel grid ratio</text>
+<rect x="672" y="42" width="320" height="72" rx="5" fill="#f2f5f7" stroke="none" stroke-width="1"/>
+<rect x="672" y="122" width="320" height="72" rx="5" fill="#f4f8fb" stroke="none" stroke-width="1"/>
+<path d="M839.708 42L839.708 199" fill="none" stroke="#cbd6de" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="839.7083333333334" y="221" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4b6174" text-anchor="middle">1.00</text>
+<path d="M900.042 42L900.042 199" fill="none" stroke="#cbd6de" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="900.0416666666667" y="221" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4b6174" text-anchor="middle">1.04</text>
+<path d="M960.375 42L960.375 199" fill="none" stroke="#cbd6de" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="960.3750000000001" y="221" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4b6174" text-anchor="middle">1.08</text>
+<path d="M839.708 42L839.708 198" fill="none" stroke="#4b6174" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="680" y="70" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4b6174" text-anchor="start">Train · real</text>
+<path d="M825.535 65L858.369 65" fill="none" stroke="#265d83" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M825.535 61L825.535 69" fill="none" stroke="#265d83" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M858.369 61L858.369 69" fill="none" stroke="#265d83" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="841.838" cy="65" r="4.4" fill="#265d83"/>
+<text x="680" y="99" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4b6174" text-anchor="start">Train · gen.</text>
+<path d="M847.415 94L969.904 94" fill="none" stroke="#955425" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M847.415 90L847.415 98" fill="none" stroke="#955425" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M969.904 90L969.904 98" fill="none" stroke="#955425" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="891.0877184033394" y="89.6" width="8.8" height="8.8" rx="1" fill="#955425" stroke="none" stroke-width="1"/>
+<text x="680" y="150" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4b6174" text-anchor="start">Test · real</text>
+<path d="M825.021 145L865.774 145" fill="none" stroke="#265d83" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M825.021 141L825.021 149" fill="none" stroke="#265d83" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M865.774 141L865.774 149" fill="none" stroke="#265d83" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="845.429" cy="145" r="4.4" fill="#265d83"/>
+<text x="680" y="179" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4b6174" text-anchor="start">Test · gen.</text>
+<path d="M815.834 174L877.938 174" fill="none" stroke="#955425" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M815.834 170L815.834 178" fill="none" stroke="#955425" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M877.938 170L877.938 178" fill="none" stroke="#955425" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="840.5141155878704" y="169.6" width="8.8" height="8.8" rx="1" fill="#955425" stroke="none" stroke-width="1"/>
+<path d="M802 200L983 200" fill="none" stroke="#cbd6de" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18 245L44 245" fill="none" stroke="#265d83" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="31" cy="245" r="3.8" fill="#265d83"/>
+<text x="52" y="250" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4b6174" text-anchor="start">Real</text>
+<path d="M117 245L143 245" fill="none" stroke="#955425" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="126.2" y="241.2" width="7.6" height="7.6" rx="1" fill="#955425" stroke="none" stroke-width="1"/>
+<text x="151" y="250" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4b6174" text-anchor="start">Generated</text>
+<text x="277" y="250" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4b6174" text-anchor="start">Marker: median  ·  line: 25th–75th percentile  ·  dashed reference: ratio = 1</text>
+</svg>
