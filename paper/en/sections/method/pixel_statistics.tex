@@ -1,8 +1,8 @@
 \subsection{Pixel Statistics of Training and Test Images}
 
-We compute three whole-image pixel statistics: sharpness, the parity-column brightness ratio, and the 8-pixel grid-boundary ratio. Higher sharpness indicates stronger edges. Values near 1 indicate little contrast attributable to the corresponding 2-pixel or 8-pixel pattern. Table~\ref{tab:pixels} reports the group quartiles, and Fig.~\ref{fig:quartiles} visualizes them. The statistics branch in Sec.~\ref{sec:detector} is a separate set of periodicity and chroma features computed on individual patches.
+We compute three whole-image pixel statistics: sharpness, the parity-column brightness ratio, and the 8-pixel grid-boundary ratio. Higher sharpness indicates stronger edges. Ratios close to 1 indicate weak periodic patterns at the corresponding spatial scales (2 or 8 pixels). Table~\ref{tab:pixels} reports the group quartiles, and Fig.~\ref{fig:quartiles} visualizes them. The statistics branch in Sec.~\ref{sec:detector} is a separate set of periodicity and chroma features computed on individual patches.
 
-\begin{table*}[t]
+\begin{table*}[!t]
 \centering
 \small
 \setlength{\tabcolsep}{4pt}
@@ -19,13 +19,13 @@ Grid ratio & 1.0014 [0.9906, 1.0124] & 1.0370 [1.0051, 1.0863] & 1.0038 [0.9903,
 \end{tabular}
 \end{table*}
 
-Median sharpness is higher for real than generated images in training (0.0448 vs.\ 0.0291) and lower at test time (0.0261 vs.\ 0.0323). Both test medians are below the training real median. For the parity ratio, the middle 50\% of each training class is disjoint (real 75th percentile 1.0078; generated 25th percentile 1.0139). At test time, the interquartile ranges overlap and the medians are close (1.0052 vs.\ 1.0065). The median grid ratio for generated images falls from 1.0370 in training to 1.0035 at test time, close to the test real median of 1.0038.
-
-These shifts make the training-set ordering a poor guide to how these statistics separate the test classes. They motivate training across multiple processing conditions and preserving the native pixel grid in the early layers, a design tested in Sec.~\ref{sec:arch}.
-
-\begin{figure*}[t]
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=0.90\textwidth]{fig/imagegen/pixel_statistics.png}
+\includegraphics[width=\textwidth]{fig/figure2.pdf}
 \caption{Pixel statistics by split and class. Markers show medians, horizontal lines span the interquartile ranges, and dashed lines mark 1 in the ratio panels. The median sharpness ordering reverses, and the class gaps in the odd/even (parity) and 8-pixel grid ratios narrow at test time.}
 \label{fig:quartiles}
 \end{figure*}
+
+Median sharpness is higher for real than generated images in training (0.0448 vs.\ 0.0291) and lower at test time (0.0261 vs.\ 0.0323). Both test medians are below the training real median. For the parity ratio, the middle 50\% of each training class is disjoint (real 75th percentile 1.0078; generated 25th percentile 1.0139). At test time, the interquartile ranges overlap and the medians are close (1.0052 vs.\ 1.0065). The median grid ratio for generated images falls from 1.0370 in training to 1.0035 at test time, close to the test real median of 1.0038.
+
+These shifts suggest that features learned from the training data may fail to distinguish real from generated images at test time. To address this issue, we train the detector under multiple processing conditions and preserve the native pixel grid in the early layers. We evaluate this design in Sec.~\ref{sec:arch}.

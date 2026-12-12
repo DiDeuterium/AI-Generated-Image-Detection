@@ -3,15 +3,18 @@
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.90\textwidth]{fig/imagegen/patch_architecture.png}
+\includegraphics[width=0.90\textwidth]{fig/imagegen/patch_architecture_labeled.png}
 \caption{Architecture of the main and specialist models. The stem maps a 24-channel native-scale patch representation to 16 channels. Five residual blocks operate at $128\times128$, followed by four average-pooling stages that reduce the feature map to $64\times8\times8$. Uniform and attention-weighted pooling of the 248-D patch vectors contribute equally to the image vector. The statistics branch adds periodicity and chroma projections, and the local evidence head shifts the logits by $\pm\delta/2$.}
 \label{fig:arch}
 \end{figure*}
 
-\paragraph{Input and stem.}
-We form a 24-channel input from each $128\times128$ patch using normalized RGB, a local-mean residual, a normalized residual, a learned high-pass response, and six zero channels (Fig.~\ref{fig:arch}). A stride-1 $3\times3$ convolution maps the input to 16 channels, and five residual blocks operate at $128\times128$. Four subsequent residual stages use $2\times2$ average pooling and 24, 32, 48, and 64 channels, producing a $64\times8\times8$ feature map. This layout gives the early layers access to 1--2-pixel variations before pooling. Section~\ref{sec:arch} tests the placement of the first pooling layer.
+The main and specialist models share the architecture shown in Fig.~\ref{fig:arch}. We train them independently using different augmentation strategies and ranking losses. A third model captures local frequency relationships.
 
-\paragraph{Patch representation.}
+\subsubsection{Detector Architecture}
+
+\paragraph{Main branch.}
+We form a 24-channel input from each $128\times128$ patch using normalized RGB, a local-mean residual, a normalized residual, a learned high-pass response, and six zero channels. A stride-1 $3\times3$ convolution maps the input to 16 channels, and five residual blocks operate at $128\times128$. Four subsequent residual stages use $2\times2$ average pooling and 24, 32, 48, and 64 channels, producing a $64\times8\times8$ feature map. This layout gives the early layers access to 1--2-pixel variations before pooling. Section~\ref{sec:arch} tests the placement of the first pooling layer.
+
 We concatenate the spatial mean and standard deviation of each of the 64 channels (128 dimensions) with pairwise normalized correlations after a $1\times1$ projection to 16 channels (120 dimensions). The resulting 248-D patch vectors are pooled in two ways: a uniform mean and a weighted mean with weights from a $\mathrm{Linear}(248,1)$ layer and a softmax over patches. We average these two vectors to obtain the image representation.
 
 \paragraph{Statistics branch.}
@@ -24,8 +27,53 @@ u = T\Big[\log\sum_{k=1}^{K}\exp\!\Big(\frac{m_k-\bar m}{T}\Big)-\log K\Big].
 \end{equation}
 The evidence term is zero when all patch scores are equal and emphasizes patches with above-average scores. A bounded learnable gain scales $\tanh(u)$ to produce $\delta$. We shift the two logits by $\delta/2$ and $-\delta/2$ before applying the softmax.
 
-\paragraph{Training objective.}
-The main model uses cross-entropy and a pairwise ranking loss. Let $d=z'_{\mathrm{gen}}-z'_{\mathrm{real}}$ denote the logit margin. The ranking term $\operatorname{softplus}(0.75-d_{\mathrm{fake}}+d_{\mathrm{real}})$ has weight 0.20 and encourages the generated image to exceed the real image's margin by 0.75. The specialist model also uses patch-level ranking (weight 0.08, margin 0.50) and cross-processing ranking (weight 0.10, margin 0.50).
+\subsubsection{Training Objectives}
+\label{sec:training-objectives}
 
-\paragraph{Frequency-relation auxiliary model.}
-The frequency-relation auxiliary model is a third detector that adds a score correction based on local Fourier relationships. It computes Fourier coefficients of the brightness residual and two chroma differences, normalizes their magnitudes at $a$, $b$, and $a+b$, and captures phase relations by multiplying the coefficients at $a$ and $b$ by the conjugate of the coefficient at $a+b$. An MLP maps these statistics to a bounded score correction. The model uses the conventional augmentation mixture and image- and patch-level ranking.
+Each batch contains $B=16$ pairs of real and generated images $(r_i,g_i)$, with $K=4$ patches per image. Let $d(x)=z'_{\mathrm{gen}}(x)-z'_{\mathrm{real}}(x)$ be the logit difference after the local evidence adjustment. We write $p(x)=\sigma(d(x))$ for the probability that $x$ is generated.
+
+\paragraph{Main model.}
+The binary cross-entropy loss $\mathcal L_{\mathrm{CE}}$ penalizes each image individually when the model assigns a low probability to its true class:
+\begin{equation}
+\mathcal L_{\mathrm{CE}} =
+-\frac{1}{2B}\sum_{i=1}^B
+\big[\log(1-p(r_i))+\log p(g_i)\big].
+\end{equation}
+The image-level ranking loss $\mathcal L_{\mathrm{img}}$ compares the two images in each pair. It encourages the logit difference $d(g_i)$ for the generated image to exceed $d(r_i)$ for the real image by at least $0.75$. With $\ell_\gamma(t)=\log(1+\exp(\gamma-t))$ for margin $\gamma$, we define
+\begin{equation}
+\mathcal L_{\mathrm{img}} =
+\frac{1}{B}\sum_{i=1}^B \ell_{0.75}\big(d(g_i)-d(r_i)\big).
+\end{equation}
+The main model minimizes
+\begin{equation}
+\mathcal L_{\mathrm{main}} = \mathcal L_{\mathrm{CE}}+0.20\,\mathcal L_{\mathrm{img}}.
+\end{equation}
+
+\paragraph{Specialist model.}
+We add two ranking terms. The first compares the raw scores $m_k$ of patches at corresponding positions within each image pair:
+\begin{equation}
+\mathcal L_{\mathrm{patch}} =
+\frac{1}{BK}\sum_{i=1}^B\sum_{k=1}^K
+\ell_{0.50}\big(m_k(g_i)-m_k(r_i)\big).
+\end{equation}
+The second compares images across processing paths. Let $S$ and $C$ index the 3 shared-size pairs and 13 conventional pairs, respectively. For each $(i,j)\in S\times C$, we compare the generated image from each pair with the real image from the other:
+\begin{equation}
+\begin{aligned}
+\mathcal L_{\mathrm{cross}} =
+\frac{1}{2|S||C|}\sum_{i\in S}\sum_{j\in C}
+&\Big[\ell_{0.50}\big(d(g_i)-d(r_j)\big)\\
+&{}+\ell_{0.50}\big(d(g_j)-d(r_i)\big)\Big].
+\end{aligned}
+\end{equation}
+The specialist minimizes
+\begin{equation}
+\mathcal L_{\mathrm{spec}} = \mathcal L_{\mathrm{main}}
++0.08\,\mathcal L_{\mathrm{patch}}+0.10\,\mathcal L_{\mathrm{cross}}.
+\end{equation}
+
+\subsubsection{Frequency-Relation Auxiliary Model}
+
+The auxiliary model adds a score correction based on local Fourier relationships. It computes Fourier coefficients of the brightness residual and two chroma differences, normalizes their magnitudes at $a$, $b$, and $a+b$, and captures phase relations by multiplying the coefficients at $a$ and $b$ by the conjugate of the coefficient at $a+b$. An MLP maps these statistics to a bounded score correction. We train this model with the conventional augmentation mixture and minimize
+\begin{equation}
+\mathcal L_{\mathrm{aux}} = \mathcal L_{\mathrm{main}}+0.08\,\mathcal L_{\mathrm{patch}}.
+\end{equation}
