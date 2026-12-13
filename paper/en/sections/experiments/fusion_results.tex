@@ -3,39 +3,39 @@
 \begin{table}[t]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{4pt}
-\caption{Fusion results on the same 1,000 offline test images, with a separately locked threshold for each scheme.}
+\setlength{\tabcolsep}{3pt}
+\caption{Fusion on the same 1,000 offline test images. Each threshold $\tau$ was calibrated separately and fixed before testing. Values of $\tau$ are rounded to four decimal places.}
 \label{tab:fusion}
-\begin{tabular}{lcccc}
+\begin{tabular}{@{}lccccc@{}}
 \toprule
-Scheme & Acc. & Real rec. & Fake rec. & AUROC \\
+Scheme & $\tau$ & Acc. & Real rec. & Fake rec. & AUROC \\
 \midrule
-Main model & 84.5\% & 86.8\% & 82.2\% & 0.9193 \\
-Image-level fusion & 85.2\% & 88.2\% & 82.2\% & 0.9116 \\
-+ quadrant reweighting & \textbf{85.9\%} & \textbf{89.2\%} & \textbf{82.6\%} & 0.9121 \\
+Main model & 0.6827 & 84.5\% & 86.8\% & 82.2\% & \textbf{0.9193} \\
+Stage 1 & 0.7006 & 85.2\% & 88.2\% & 82.2\% & 0.9116 \\
+Stage 2 & 0.7355 & \textbf{85.9\%} & \textbf{89.2\%} & \textbf{82.6\%} & 0.9121 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The main model, specialist model, and frequency-relation auxiliary model reach 84.5\%, 77.9\%, and 83.5\% on their own, respectively. The latter two use the 16-block scorer (Table~\ref{tab:members}). Table~\ref{tab:fusion} reports the two fusion stages on the same images.
+Among the standalone models (Table~\ref{tab:members}), the main model has the highest accuracy and AUROC. The frequency-relation auxiliary model has the highest generated recall (90.2\%) but the lowest real recall (76.8\%). These differences motivate testing whether fusion improves accuracy.
 
-Image-level fusion raises accuracy from 84.5\% to 85.2\%. The net gain of seven correct predictions comes from higher real recall (86.8\% to 88.2\%), with generated recall holding at 82.2\%. Quadrant reweighting adds another seven correct predictions, with real recall up 1.0 point and generated recall up 0.4 points. At its locked threshold, the final pipeline correctly classifies 859 of 1,000 images, 14 more than the main model. These gains reflect each scoring rule together with its calibrated threshold.
+Stage~1 combines the main and specialist scores at the image level (Table~\ref{tab:fusion}). Accuracy rises from 84.5\% to 85.2\%, a net gain of seven correct predictions, all in the real class. Stage~2 adds auxiliary predictions and learned quadrant weights together. At its own calibrated threshold, it yields a further net gain of five real and two generated images classified correctly.
 
-AUROC falls from 0.9193 for the main model to 0.9116 after image-level fusion and rises to 0.9121 after quadrant reweighting. The final pipeline therefore improves classification accuracy at the locked operating point while yielding a lower overall ranking metric than the main model.
+The final pipeline correctly classifies 859 of 1,000 images, 14 more than the main model. Accuracy improves by 1.4 percentage points at the respective operating points, while AUROC falls from 0.9193 to 0.9121.
 
 \begin{table}[t]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{4pt}
-\caption{Standalone performance of the three models. Each model uses its own locked threshold.}
+\setlength{\tabcolsep}{2.5pt}
+\caption{Standalone results at independently calibrated thresholds. The main model uses the quadrant scorer, and the specialist and auxiliary models use the 16-block scorer.}
 \label{tab:members}
-\begin{tabular}{llcc}
+\begin{tabular}{@{}lccccc@{}}
 \toprule
-Member & Weights & Scorer & Acc. \\
+Member & Epochs & Acc. & Real rec. & Fake rec. & AUROC \\
 \midrule
-Main & EMA, epochs 17--24 & quadrant & 84.5\% \\
-Specialist & single selected epoch & 16-block & 77.9\% \\
-Auxiliary & single selected epoch & 16-block & 83.5\% \\
+Main & EMA 17--24 & \textbf{84.5\%} & \textbf{86.8\%} & 82.2\% & \textbf{0.9193} \\
+Specialist & 24 & 77.9\% & 80.6\% & 75.2\% & 0.8465 \\
+Auxiliary & 22 & 83.5\% & 76.8\% & \textbf{90.2\%} & 0.9138 \\
 \bottomrule
 \end{tabular}
 \end{table}
