@@ -1,10 +1,13 @@
 \section{Related Work}
 
-\paragraph{Spectral and neighbor-pixel traces.}
-Frank et al.\ use spectral artifacts in GAN images for detection~\cite{frank2020leveraging}. Tan et al.\ link generator upsampling to relationships between neighboring pixels and use those relationships as detection features~\cite{tan2024rethinking}. Chen et al.\ classify whole images using noise patterns in low-texture patches~\cite{chen2024patch}. These studies motivate our use of local evidence, whose class separation can vary across processing conditions.
+\paragraph{Traces of synthesis.}
+Frank et al.\ classify GAN images from spectral artifacts~\cite{frank2020leveraging}. Tan et al.\ trace part of this signature to upsampling and detect generated images from relations between neighboring pixels~\cite{tan2024rethinking}. Chen et al.\ ask whether one low-texture patch suffices, using local noise patterns rather than global semantics~\cite{chen2024patch}. All of them exploit fine spatial or spectral detail, which is what resizing and compression modify first.
 
-\paragraph{Processing bias and shortcut learning.}
-Grommelt et al.\ show that JPEG compression and image size can correlate with the class label and provide cues for detection~\cite{grommelt2025fake}. This is a form of shortcut learning, in which a classifier uses signals that predict the training labels but may fail on the intended task~\cite{geirhos2020shortcut}. Sundara Rajan et al.\ align image size, aspect ratio, and semantic content across classes to reduce these dependencies~\cite{rajan2025aligned}. GenImage evaluates robustness to low resolution, blur, and compression~\cite{zhu2023genimage}.
+\paragraph{Generalization and degradation.}
+Wang et al.\ find that a detector trained on one GAN transfers to others and identify the perturbations that break it~\cite{wang2020cnn}. Ojha et al.\ read features from a pretrained encoder instead of training end to end~\cite{ojha2023towards}; Corvi et al.\ characterize the fingerprints of diffusion models and how far they carry across checkpoints~\cite{corvi2023detection}. GenImage reports accuracy under low resolution, blur, and JPEG compression~\cite{zhu2023genimage}. These studies vary the generator or the degradation and report the drop; we fix one benchmark and ask which part of the pipeline absorbs the difference between its splits.
 
-\paragraph{Position of this work.}
-We measure pixel-statistic shifts across the existing training and test splits, then evaluate augmentation, patch encoding, and fusion on the same benchmark. Our focus is how to combine evidence across patches and models under this shift.
+\paragraph{Processing bias.}
+Grommelt et al.\ show that JPEG compression and image size can correlate with the class label, so that a detector may learn the pipeline rather than the generator~\cite{grommelt2025fake}; shortcut learning is the general phenomenon~\cite{geirhos2020shortcut}. Sundara Rajan et al.\ align size, aspect ratio, and content across classes~\cite{rajan2025aligned}. Our mixture keeps paired sampling and varies the processing of each pair instead, and the ablation measures what each path contributes.
+
+\paragraph{Position.}
+We introduce neither a new artifact family nor a new backbone. The evidence is an ablation of augmentation paths, one of pooling placement and statistics inputs, and a two-stage fusion whose thresholds are locked before test. Since the fusion stages raise accuracy at their own operating points while AUROC stays roughly flat, we report both.
