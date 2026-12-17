@@ -1,34 +1,37 @@
-\subsection{Architecture Ablation}
+\subsubsection{Network Architecture}
 \label{sec:arch}
 
 \begin{table}[t]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{4pt}
-\caption{Architecture ablation, with the main training recipe, EMA weights, and the quadrant scorer. $\Delta$ denotes the accuracy change from the full model in percentage points.}
+\setlength{\tabcolsep}{3pt}
+\caption{Main detector ablations. Accuracy is in percent. Each $\Delta$ is the change in percentage points from the full main model on the same split. All variants use EMA weights and the quadrant scorer.}
 \label{tab:arch}
-\begin{tabular}{lcccc}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-Configuration & Acc. & Real rec. & Fake rec. & $\Delta$ Acc. (pp) \\
+Configuration & ID Acc. & OOD Acc. & $\Delta$ ID & $\Delta$ OOD \\
 \midrule
-Full main model & \textbf{84.5\%} & \textbf{86.8\%} & 82.2\% & -- \\
-Early downsampling & 74.9\% & 72.8\% & 77.0\% & $-9.6$ \\
-No periodicity & 79.8\% & 76.8\% & \textbf{82.8\%} & $-4.7$ \\
-No chroma & 79.3\% & 78.0\% & 80.6\% & $-5.2$ \\
-No statistics & 79.5\% & 81.2\% & 77.8\% & $-5.0$ \\
+Full main model & 96.00 & \textbf{84.5} & -- & -- \\
+RGB-only CNN input & 82.50 & 61.1 & $-13.50$ & $-23.4$ \\
+Early downsampling & 93.75 & 74.9 & $-2.25$ & $-9.6$ \\
+No channel correlation & \textbf{96.25} & 80.9 & $+0.25$ & $-3.6$ \\
+No attention pooling & 94.50 & 83.0 & $-1.50$ & $-1.5$ \\
+No local evidence & 96.00 & 80.9 & $0.00$ & $-3.6$ \\
+No periodicity & 95.00 & 79.8 & $-1.00$ & $-4.7$ \\
+No chroma & 94.50 & 79.3 & $-1.50$ & $-5.2$ \\
+No pixel statistics & 95.50 & 79.5 & $-0.50$ & $-5.0$ \\
 \bottomrule
 \end{tabular}
 \end{table}
+\input{sections/experiments/processing_figure}
 
-We vary the placement of the first pooling layer and the inputs from the statistics branch (Table~\ref{tab:arch}, Fig.~\ref{fig:ablation}(b)). Early downsampling moves the first average-pooling layer immediately after the entry convolution and preserves the channel widths and final feature size. The periodicity ablation removes both its image-level projection and its input to the local evidence head. The chroma ablation removes its image-level projection.
+We measure how changes to the patch encoder, patch aggregation, and classification head affect ID and OOD accuracy (Table~\ref{tab:arch}).
 
-Early downsampling produces the largest accuracy drop (84.5\% to 74.9\%, $-9.6$ percentage points). Real and generated recall fall by 14.0 and 5.2 points, respectively. These results favor delaying pooling in this encoder. Early averaging may attenuate fine-scale variations before the residual blocks can encode them.
+\paragraph{Residual inputs and delayed pooling.}
+For RGB-only input, we zero the residual and high-pass channels but keep the statistics branch. OOD accuracy falls from 84.5\% to 61.1\%, while real-image recall rises from 86.8\% to 90.4\%. Generated-image recall falls from 82.2\% to 31.8\%. Moving the first pooling layer immediately after the input convolution reduces OOD accuracy by 9.6 points, compared with 2.25 points on ID images. These results support extracting local variations explicitly and preserving them through the early layers.
 
-Removing periodicity lowers real recall by 10.0 points but raises generated recall by 0.6 points. Removing chroma lowers both. Accuracy is 79.3\% with periodicity alone, 79.8\% with chroma alone, and 79.5\% with neither. Each feature group thus shows a larger gain in the presence of the other under this training recipe.
+\paragraph{Patch aggregation and local evidence.}
+Removing channel correlations raises ID accuracy by 0.25 points, while disabling the local logit correction leaves it unchanged. Both variants lose 3.6 points on OOD images. In contrast, replacing attention pooling with uniform pooling costs 1.5 points on each split.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.90\textwidth]{fig/imagegen/ablation_accuracy.png}
-\caption{Offline test accuracy for (a) augmentation and (b) architecture ablations. Dashed lines mark the respective baselines of 84.4\% and 84.5\%.}
-\label{fig:ablation}
-\end{figure*}
+\paragraph{Explicit pixel statistics.}
+Removing periodicity from both branches costs 4.7 OOD points, and removing chroma costs 5.2. Removing both reduces OOD accuracy by 5.0 points but ID accuracy by only 0.5 points.

@@ -1,0 +1,60 @@
+\input{trace_style}
+% Quartiles from fqm/transfer73_20261205/presentation_pixel_stats_8216.out
+\newcommand{\quartiles}[6]{
+ \pgfmathsetmacro{\lo}{109-81*(#2-\ymin)/\spanval}
+ \pgfmathsetmacro{\hi}{109-81*(#4-\ymin)/\spanval}
+ \pgfmathsetmacro{\med}{109-81*(#3-\ymin)/\spanval}
+ \draw[#5!68,line width=1.25bp] (#1,\lo)--(#1,\hi);
+ \draw[#5!75,line width=.8bp] (#1-3,\lo)--(#1+3,\lo) (#1-3,\hi)--(#1+3,\hi);
+ \coordinate (#6) at (#1,\med);}
+\newcommand{\plotbase}[5]{
+ \panel{7}{8}{navy}{#1}{#2}
+ \def\ymin{#3}\def\spanval{#4}
+ \foreach \t [count=\k from 0] in {#5}{
+ \draw[hair!65,line width=.45bp] (27,109-20.25*\k)--(161,109-20.25*\k);
+ \node[anchor=east,text=wire] at (23,109-20.25*\k) {\t};}
+ \node[font=\md] at (49,120) {Train};
+ \node[font=\md] at (139,120) {Test};}
+\newcommand{\connect}{
+ \draw[navy,line width=1.35bp] (r1)--(r2);
+ \draw[rust,line width=1.35bp,dash pattern=on 4bp off 2bp] (f1)--(f2);
+ \foreach \i in {1,2}{
+ \filldraw[fill=navy,draw=white,line width=.6bp] (r\i) circle (2.7bp);
+ \filldraw[fill=rust,draw=white,line width=.6bp] (f\i) ++(0,-3.4)--++(3.4,3.4)--++(-3.4,3.4)--++(-3.4,-3.4)--cycle;}}
+\begin{document}
+\begin{tracefig}{146}
+\plotbase{a}{Sharpness}{0}{.08}{0.00,0.02,0.04,0.06,0.08}
+\quartiles{43}{.02591}{.04482}{.07255}{navy}{r1}
+\quartiles{55}{.00969}{.02905}{.06519}{rust}{f1}
+\quartiles{133}{.01505}{.02608}{.04559}{navy}{r2}
+\quartiles{145}{.02297}{.03231}{.05025}{rust}{f2}
+\connect
+\begin{scope}[shift={(177,0)}]
+\plotbase{b}{Parity ratio}{1}{.16}{1.00,1.04,1.08,1.12,1.16}
+\draw[wire,dashed] (27,109)--(161,109);
+\quartiles{43}{1.00207}{1.00423}{1.00779}{navy}{r1}
+\quartiles{55}{1.01389}{1.04144}{1.15854}{rust}{f1}
+\quartiles{133}{1.00239}{1.00517}{1.00923}{navy}{r2}
+\quartiles{145}{1.00292}{1.00654}{1.01333}{rust}{f2}
+\connect
+\end{scope}
+\begin{scope}[shift={(354,0)}]
+\plotbase{c}{8-pixel grid ratio}{.96}{.16}{0.96,1.00,1.04,1.08,1.12}
+\draw[wire,dashed] (27,88.75)--(161,88.75);
+\quartiles{43}{.99060}{1.00141}{1.01237}{navy}{r1}
+\quartiles{55}{1.00511}{1.03698}{1.08632}{rust}{f1}
+\quartiles{133}{.99026}{1.00379}{1.01728}{navy}{r2}
+\quartiles{145}{.98417}{1.00345}{1.02535}{rust}{f2}
+\connect
+\end{scope}
+\draw[navy,line width=1.3bp] (93,139)--(109,139);\fill[navy] (101,139) circle (2.5bp);
+\node[anchor=west] at (114,139) {Real};
+\draw[rust,dashed,line width=1.3bp] (151,139)--(167,139);
+\fill[rust] (159,136)--(162,139)--(159,142)--(156,139)--cycle;
+\node[anchor=west] at (172,139) {Generated};
+\draw[wire] (242,134)--(242,144) (239,134)--(245,134) (239,144)--(245,144);
+\node[anchor=west] at (251,139) {25th--75th percentile};
+\draw[wire,dashed] (355,139)--(375,139);
+\node[anchor=west] at (380,139) {Ratio = 1};
+\end{tracefig}
+\end{document}

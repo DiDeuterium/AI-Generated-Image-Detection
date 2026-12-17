@@ -1,0 +1,126 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,booktabs,graphicx,times}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\thetable}{S\arabic{table}}
+\makeatletter
+\let\rawinput\@@input
+\makeatother
+\begin{document}
+\begin{center}
+{\LARGE\bfseries TRACE: Supplementary Material}\\[5pt]
+Qiming Fan \quad Dongchen Di \quad Qiyu Liu\\Fudan University
+\end{center}
+\appendix
+\section{Pixel statistics across splits}
+Table~\ref{tab:pixels} gives the values underlying Figure 2. For luminance $Y=0.299R+0.587G+0.114B$, we compute the mean absolute four-neighbor Laplacian over interior pixels. We normalize sharpness to the unit intensity range. For the two ratios we average absolute differences between horizontally adjacent pixels, grouping them by column parity or by whether they cross an 8-pixel boundary. These descriptive statistics use native pixels before augmentation.
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Median [25th, 75th percentile] for 3,200 images per training class and 500 per test class.}
+\label{tab:pixels}
+\begin{tabular}{lcccc}
+\toprule
+Statistic & Train real & Train generated & Test real & Test generated \\
+\midrule
+Sharpness & 0.0448 [0.0259, 0.0725] & 0.0291 [0.0097, 0.0652] & 0.0261 [0.0150, 0.0456] & 0.0323 [0.0230, 0.0503] \\
+Parity ratio & 1.0042 [1.0021, 1.0078] & 1.0414 [1.0139, 1.1585] & 1.0052 [1.0024, 1.0092] & 1.0065 [1.0029, 1.0133] \\
+Grid ratio & 1.0014 [0.9906, 1.0124] & 1.0370 [1.0051, 1.0863] & 1.0038 [0.9903, 1.0173] & 1.0035 [0.9842, 1.0253] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Paired augmentation}
+\textbf{Conventional pairs.} With probability 0.8 we resize each $512\times512$ image using Lanczos interpolation, apply JPEG compression at a shared quality of 71--81 with 4:2:0 subsampling and restore the original size. The intermediate side length depends on the training source group. The four real-image groups use 333--430, 108--284, 801--1200, or an equal mixture of 329--430 and 461--550 pixels. The four generated-image groups use 128, 256, 400--512, or 1024 pixels.
+
+With probability 0.1 we retain the original pixels. Otherwise we apply resizing and JPEG compression in either order with equal probability. Both images share the scale (0.55--1.25), interpolation (bilinear, bicubic or Lanczos), JPEG quality (65--95) and subsampling (4:4:4 or 4:2:0).
+
+\textbf{Specialist batches.} Three of the 16 pairs share a side length of 368--400 pixels and a JPEG quality of 72--85 within each pair. The other 13 follow the conventional probabilities. All models use four $128\times128$ crops per image.
+
+\section{Network implementation}
+\textbf{Patch encoder.} We subtract a $3\times3$ neighborhood mean from each RGB channel. We concatenate centered RGB, the residual, its locally normalized version and learned high-pass responses. Six zero channels complete the 24-channel input. A stride-1 convolution and five residual blocks preserve the $128\times128$ resolution. Four stages with $2\times2$ average pooling and 24, 32, 48 and 64 channels yield a $64\times8\times8$ feature map.
+
+\textbf{Aggregation.} A $1\times1$ convolution projects each map to 16 channels for the 120 pairwise correlations. We append these to the 128 channel means and standard deviations. A linear layer scores each 248-dimensional patch vector and a softmax across patches gives attention weights. We average the attention-weighted and uniform means.
+
+\textbf{Pixel features.} Six periodicity features measure how horizontal and vertical luminance differences vary with parity and 8-pixel phase. Eight chroma features capture chroma-to-luminance energy ratios and channel correlations at two offsets in both directions. For each group we concatenate means and standard deviations across patches and apply an MLP ($12\to16\to248$ and $16\to16\to248$, respectively).
+\newpage
+\textbf{Local evidence.} We concatenate each patch vector with its six periodicity features and apply LayerNorm and a linear layer to obtain $m_k$. For $K$ patches with mean score $\bar m$ and $T=0.5$, the correction is
+\[
+u=T\left[\log\sum_{k=1}^K\exp\left((m_k-\bar m)/T\right)-\log K\right],
+\qquad \delta=\tanh(g)\tanh(u).
+\]
+We learn $g$ and shift the real and generated logits by $-\delta/2$ and $+\delta/2$. Equal patch scores give zero correction.
+
+\textbf{Frequency relations.} The auxiliary branch uses $16\times16$ windows of luminance and chroma residuals ($R-G$ and $B-G$ for chroma). For frequency coordinates $a$ and $b$, we compute $F(a)F(b)\overline{F(a+b)}$, where $F$ denotes a Fourier coefficient divided by its magnitude plus 0.015. An MLP maps pooled statistics of these products to a bounded logit correction.
+
+\section{Model selection and adaptive inference}
+\textbf{Checkpoint selection.} We exponentially average main model weights over epochs 17--24 with decay 0.75 and recompute BatchNorm statistics. For single checkpoints we use a $3\times3$ grid on the original image and three deterministic resize--JPEG views at quality 75. We break ties in minimum AUROC by mean AUROC.
+
+\textbf{Image gate.} The six inputs are log sharpness, parity and 8-pixel phase statistics, the main and specialist scores $a,b$, and the standard deviation of main predictions across quadrants. Logistic regression distinguishes five conventional views from two views at 384 pixels and JPEG quality 74 or 86. We compare caps of 0, 0.15, 0.25 and 0.40 on the specialist weight using four folds on the 800 selection images.
+
+\textbf{Regional weights.} For each quadrant we concatenate the three pixel statistics with $|a_j-b_j|$, $|a_j-c_j|$ and $|p_j-0.5|$, using Algorithm 1's notation. We standardize these features and clip them to $[-5,5]$. We fit $\beta$ by penalized logistic loss, giving 65\% of the weight to conventional views and 35\% to four additional conditions. These are resizing to 448 pixels with JPEG quality 82, resizing to 384 pixels with and without JPEG quality 77, and JPEG quality 77 at 512 pixels. We compare $\lambda\in\{0,0.30,0.60,1\}$ by cross-validation.
+
+\textbf{Calibration.} We add a fifth view to the four checkpoint selection views, choosing JPEG quality deterministically per image from $\{69,73,79,83\}$. We break ties in minimum balanced accuracy by mean balanced accuracy. Evaluation uses a $4\times4$ grid and the same threshold across both splits.
+\section{Additional results}
+\input{sections/members}
+\begin{table}[h]
+\centering\small
+\caption{Median test statistics by ground truth and final TRACE decision.}
+\begin{tabular}{llrrrr}
+\toprule
+Ground truth & Prediction & Count & Sharpness & Parity ratio & Grid ratio\\
+\midrule
+Real & Real & 446 & 0.0240 & 1.0049 & 1.0032\\
+Real & Generated & 54 & 0.0370 & 1.0069 & 1.0134\\
+Generated & Generated & 413 & 0.0330 & 1.0065 & 1.0045\\
+Generated & Real & 87 & 0.0291 & 1.0060 & 0.9997\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Controlled image processing}
+We evaluate all 16 conditions on the same 400 ID images (200 per class). Table~\ref{tab:sweep} gives the values in Figure 6. We round each intermediate side length to the nearest pixel. We use Lanczos interpolation for both resizing steps and JPEG with 4:2:0 chroma subsampling. A dash indicates no added compression. At full scale the five JPEG settings isolate the effect of compression. The 100\% endpoint of Figure 6(c) reuses the quality-75 result.
+
+\begin{table}[h]
+\centering\small
+\caption{Accuracy (\%) at each detector's fixed threshold. The first three models use averaged weights and quadrant scoring. The final two use patch ranking, a single checkpoint and joint scoring of 16 patches.}
+\label{tab:sweep}
+\begin{tabular}{rrr rrr rr}
+\toprule
+\multicolumn{3}{c}{Processing} & \multicolumn{3}{c}{Architecture} & \multicolumn{2}{c}{Augmentation}\\
+\cmidrule(lr){1-3}\cmidrule(lr){4-6}\cmidrule(lr){7-8}
+Scale (\%) & Side (px) & Quality & Main & RGB only & Early pooling & Conventional & No native\\
+\midrule
+\rawinput sections/sweep_rows.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Full TRACE under matched processing.}
+We also evaluate the complete three-model system at its fixed threshold of 0.7355 (rounded). The four modified views also appeared in quadrant weight fitting on a separate split.
+\begin{table}[h]
+\centering\small
+\caption{Full TRACE on the ID evaluation split. Each resized image returns to 512 pixels per side after processing.}
+\begin{tabular}{lrrrr}
+\toprule
+Processing & Acc. (\%) & Real recall (\%) & Generated recall (\%) & AUROC\\
+\midrule
+Original & 96.00 & 93.5 & 98.5 & 0.9926\\
+JPEG Q77 & 80.00 & 88.5 & 71.5 & 0.9194\\
+384 px & 70.75 & 96.5 & 45.0 & 0.9517\\
+384 px + JPEG Q77 & 57.50 & 97.5 & 17.5 & 0.8980\\
+448 px + JPEG Q82 & 77.00 & 92.0 & 62.0 & 0.9185\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Fixed fusion controls.}
+We use the same main score $a$ and specialist score $b$ as in Stage 1 and replace the gate with a constant $w$. We evaluate $w=0.20$ (half the gate's maximum) and $w=0.50$ (equal weights). Each mixture $(1-w)a+wb$ uses the five-view calibration procedure above. Compared with the 80/20 mixture, adaptive fusion corrects 16 errors and introduces six on the 1,000 OOD images. Compared with equal weighting, it corrects 36 errors and introduces nine.
+
+\textbf{Changes by class.}
+Relative to the main detector, Stage 1 corrects eight real-image errors and introduces one. It corrects four generated-image errors and introduces four. Relative to Stage 1, Stage 2 corrects six errors in each class and introduces one real-image error and four generated-image errors.
+\end{document}

@@ -1,25 +1,27 @@
 \section{Introduction}
 
-Generative models leave traces that detectors can read: upsampling imposes periodic structure on neighboring pixels, and the spectrum differs from that of a camera capture. Detectors built on these traces transfer across generators well enough that the problem has appeared close to solved~\cite{wang2020cnn}. The traces do not survive handling. Images are resized, cropped, and recompressed before they are shared, and both operations low-pass the signal, mixing the 1--2-pixel evidence that detectors rely on.
+AI-generated image detectors can exploit subtle patterns in neighboring pixels~\cite{wang2020cnn,tan2024rethinking}. However, resizing and JPEG compression can alter these patterns. How reliable are these cues when processing conditions change?
 
-On the benchmark we study, the consequence is not a uniform loss of signal. The training and test splits differ in how their images were produced and post-processed, and the whole-image statistics of the two classes move in opposite directions (Table~\ref{tab:pixels}). Real images are sharper than generated ones in training (median $0.0448$ vs.\ $0.0291$) and less sharp at test time ($0.0261$ vs.\ $0.0323$). The parity-column ratio separates the training classes almost completely (real 75th percentile $1.0078$, generated 25th percentile $1.0139$) but overlaps at test (medians $1.0052$ and $1.0065$), and the 8-pixel grid ratio of generated images falls from $1.0370$ to $1.0035$, level with the real median of $1.0038$. A rule as simple as ``sharper means real'', which a network can pick up from a few hundred examples, is therefore inverted rather than merely weakened. Figure~\ref{fig:method_overview}(a) plots the reversal and the collapsed gaps.
+We study out-of-distribution (OOD) generalization on a benchmark where the distribution of pixel statistics shifts within each class between training and test (Fig.~\ref{fig:quartiles}). Real images are typically sharper than generated images in training but less sharp at test time. For two measures of periodicity, the gaps between the class medians nearly vanish at test time.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{fig/method_overview_dataset.pdf}
-\caption{Method overview. (a) Median sharpness reverses its class ordering at test time, and the parity and grid gaps narrow. (b) Three augmentation paths produce native-scale patches from training pairs for the main model. (c) Five residual blocks precede downsampling, and patch statistics supplement learned features. (d) A gate fuses two scores for the same image, then a separate correction uses quadrant scores from all three models.}
+\includegraphics[width=\textwidth]{fig/trace_overview.pdf}
+\caption{\textbf{Overview of TRACE.} (a) Median sharpness reverses its class ordering, while the absolute gaps between class medians shrink for both periodicity ratios. We compute gaps before rounding. (b) Each training pair shares an augmentation path. (c) Five residual blocks preserve native resolution before pooling. (d) A gate combines the main and specialist predictions. All three models contribute to the regional correction.}
 \label{fig:method_overview}
 \end{figure*}
 
-These statistics are diagnostic, not causal: we cannot say which cue the trained network uses, and Section~4 does not settle it. They do impose a constraint---a detector can gain accuracy from one processing condition and lose it under another---so we design against that failure mode rather than patch individual cues.
+We propose \textbf{TRACE} (Training Residual Architectures with Complementary Evidence) to learn from fine detail across processing conditions (Fig.~\ref{fig:method_overview}). We apply the same augmentation strategy to real and generated images in each training pair. We either keep both images in their original form or apply resizing and JPEG compression in a fixed or random order.
 
-If the sign of a cue depends on the pipeline that produced an image, a detector that has seen only one pipeline has nothing to fall back on. Each batch therefore mixes three processing paths, and real and generated images enter as a pair that shares one path, so both classes pass through all three. Pooling is a low-pass filter that would erase the 1--2-pixel evidence before the residual blocks see it, so the early layers stay on the native grid and explicit periodicity and chroma statistics enter the image representation as well.
+To preserve fine detail during training, five residual blocks process each patch at native resolution before pooling. We also combine the learned features with periodicity and chroma statistics.
 
-Processing strength also varies across and within images, so neither a single global rule nor a single model is enough. A gate gives part of the score to a specialist model trained on pairs with matched processing, and a second stage scores the four quadrants of the image and weights them by local evidence. The two stages classify 859 of the 1{,}000 offline test images, against 845 for the main model alone, with all thresholds locked before test.
+At inference, a gate assigns more weight to a specialist when an image shows signs of heavy processing. Within each quadrant, TRACE combines the main and specialist predictions with a third prediction based on local frequency relationships. Learned quadrant weights then refine the image score.
 
-Our contributions are:
+On 1,000 test images, accuracy rises from 84.5\% to 85.2\% after image-level fusion and to 85.9\% after quadrant reweighting, each at a threshold fixed before testing.
+
+\paragraph{Our contributions.}
 \begin{itemize}
-\item \textbf{A measured train--test shift in pixel statistics.} Three whole-image statistics, summarized by medians and interquartile ranges, show that one cue reverses its class ordering and the class gap of two narrows to almost zero between the splits (Table~\ref{tab:pixels}, Fig.~\ref{fig:quartiles}).
-\item \textbf{A recipe for processed images, with the cost of each choice measured.} Removing the native processing path costs 9.1 points, removing either of the other two costs 6.0 or 7.1, and moving the first pooling stage earlier costs 9.6, the three largest drops we observe.
-\item \textbf{Two-stage adaptive inference.} An image-level gate that shifts weight toward a specialist model, followed by quadrant-level reweighting, raising accuracy from 84.5\% to 85.2\% and then 85.9\% at separately locked thresholds.
+\item \textbf{Train--test shift.} We quantify differences between the training and test sets in median sharpness and two measures of pixel periodicity for real and generated images.
+\item \textbf{Data augmentation and network design.} We combine paired data augmentation with a residual encoder that delays pooling to preserve fine detail. We evaluate each design choice through ablations and compare the effects of architectural changes on in-distribution (ID) and OOD accuracy.
+\item \textbf{Two-stage adaptive inference.} We fuse model predictions based on estimated processing strength, then reweight the four image quadrants using local evidence.
 \end{itemize}

@@ -1,0 +1,82 @@
+\input{trace_style}
+\newcommand{\cube}[4]{\begin{scope}[shift={(#1,#2)},draw=navy,line width=.45bp]
+\draw[fill=navy!38] (0,-#3/2)--++(3,-2.4)--++(#4,0)--++(-3,2.4)--cycle;
+\draw[fill=navy!57] (#4,-#3/2)--++(3,-2.4)--++(0,#3)--++(-3,2.4)--cycle;
+\draw[fill=navy!16] (0,-#3/2) rectangle ++(#4,#3);\end{scope}}
+\begin{document}
+\begin{tracefig}{185}
+% Class statistics from Table 1
+\panel{7}{8}{navy}{a}{Distribution shift}
+\draw[hair] (136,1)--(136,182) (325,1)--(325,48) (325,60)--(325,93) (147,99)--(521,99);
+\node[anchor=west,font=\md\bfseries] at (2,28) {Median sharpness};
+\draw[hair] (24,38)--(24,82)--(129,82);
+\foreach \y/\tick in {41/.045,61/.035,81/.025}{
+ \node[anchor=east,text=wire] at (21,\y) {0\tick};
+ \draw[hair!55] (24,\y)--(129,\y);}
+\draw[navy,line width=1.35bp] (35,41.4)--(116,78.8);
+\draw[rust,dashed,line width=1.35bp] (35,72.8)--(116,66.4);
+\foreach \x/\y in {35/41.4,116/78.8}{\fill[navy] (\x,\y) circle (2.2bp);}
+\foreach \x/\y in {35/72.8,116/66.4}{\fill[rust] (\x,\y-2.8)--++(2.8,2.8)--++(-2.8,2.8)--++(-2.8,-2.8)--cycle;}
+\node at (35,90) {Train};\node at (116,90) {Test};
+\node[text=navy,anchor=west] at (44,38) {Real};
+\node[text=rust,anchor=east] at (123,51) {Generated};
+\node[anchor=west,font=\md\bfseries] at (2,110) {Gap in class medians};
+\foreach \y/\lbl/\v/\u/\gap/\testgap in {130/Parity/65/2.41/0.0372/0.0014,163/Grid/62.13/.60/0.0356/0.0003}{
+ \node[anchor=west] at (2,\y+4) {\lbl};
+ \fill[navy] (31,\y-4) rectangle ++(\v,6);
+ \fill[teal] (31,\y+5) rectangle ++(\u,6);
+ \node[anchor=east,text=navy] at (128,\y-1) {\gap};
+ \node[anchor=east,text=teal] at (128,\y+8) {\testgap};
+ \node[anchor=west,text=teal] at (38,\y+8) {Test};
+ \node[anchor=west,text=white,font=\sffamily\fontsize{6.5}{7}\selectfont] at (38,\y-1) {Train};}
+% Paired augmentation
+\panel{154}{8}{navy}{b}{Paired augmentation}
+\photo{148}{23}{26}{\realpic}\photo{148}{59}{26}{\fakepic}
+\draw[pathline] (176,36)--(181,36)--(181,72)--(176,72);
+\arr{181}{193}{54}
+\foreach \y/\t in {31/{Resize $\to$ JPEG},54/Native,77/{Random order}}{
+\block{230}{\y}{72}{navy}{\t}
+\draw[pathline] (266,\y)--(273,\y);}
+\draw[pathline] (189,31)--(189,77) (189,31)--(193,31) (189,77)--(193,77) (273,31)--(273,77);
+\arr{273}{284}{54}
+\foreach \i in {2,1,0}{\draw[fill=white,draw=hair] (286+2*\i,42-2*\i) rectangle ++(24,24);}
+\begin{scope}\clip (286,42) rectangle ++(24,24);
+\node[anchor=north west] at (286-96*.06,42-96*.16) {\includegraphics[width=96bp]{\realpic}};\end{scope}
+\node at (299,76) {Patches};
+% Encoder
+\panel{343}{8}{navy}{c}{Native-scale detector}
+\arr{313}{338}{54}
+\foreach \x in {340,350,360,370,380}{\cube{\x}{54}{25}{5}}
+\node at (365,29) {$128\times128$};
+\node at (365,78) {5 residual blocks};
+\arr{389}{400}{54}
+\cube{402}{54}{19}{6}\cube{414}{54}{15}{7}\cube{427}{54}{11}{8}\cube{441}{54}{8}{10}
+\node at (428,29) {Downsampling};
+\node at (428,78) {4 stages};
+\arr{456}{468}{54}
+\block{495}{54}{51}{violet}{Image vector}
+\draw[flow] (330,54)--(330,91)--(495,91)--(495,62);
+\node[fill=white,text=teal,inner xsep=4bp] at (412,91) {Pixel statistics};
+% Inference
+\panel{154}{111}{teal}{d}{Two-stage adaptive inference in TRACE}
+\photo{148}{130}{47}{\fakepic}
+\foreach \i in {1,2,3}{\draw[white,line width=.45bp] (148+11.75*\i,130)--++(0,47) (148,130+11.75*\i)--++(47,0);}
+\foreach \y/\col/\txt in {132/navy/Main,153/rust/Specialist,174/violet/Auxiliary}{
+ \draw[flow] (196,153)--(203,153)--(203,\y)--(211,\y);
+ \block{237}{\y}{50}{\col}{\txt}}
+\draw[flow] (262,132)--(277,132)--(277,139)--(286,139);
+\draw[flow] (262,153)--(277,153)--(277,147)--(286,147);
+\block{323}{143}{72}{navy}{Image-level gate}
+\arr{359}{390}{143}
+\node at (375,134) {Score};
+\draw[flow] (262,174)--(425,174)--(425,155);
+\draw[pathline,preaction={draw=white,line width=3bp}] (269,132)--(269,171);
+\draw[flow] (269,168)--(269,174)--(285,174);
+\draw[pathline] (274,153)--(274,174);
+\foreach \x/\y in {269/132,274/153,269/174,274/174}{\fill[wire] (\x,\y) circle (1.1bp);}
+\block{336}{174}{97}{violet}{Three-model mixture}
+\block{425}{143}{68}{teal}{Quadrant\\reweighting}
+\arr{460}{476}{143}
+\node[font=\md\bfseries] at (499,143) {Final\\score};
+\end{tracefig}
+\end{document}

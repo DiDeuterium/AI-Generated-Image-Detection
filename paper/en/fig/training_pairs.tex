@@ -1,0 +1,101 @@
+% From paper/en/fig run pdflatex training_pairs.tex
+% Coordinates in PDF points, with the origin at the top left.
+\documentclass{article}
+\usepackage{tikz,helvet}
+\pagestyle{empty}
+\definecolor{ink}{HTML}{192D46}
+\definecolor{muted}{HTML}{475D72}
+\definecolor{rulegray}{HTML}{C5D2DF}
+\definecolor{blueink}{HTML}{245994}
+\definecolor{orangeink}{HTML}{A9490C}
+\definecolor{pairblue}{HTML}{5184BC}
+\definecolor{pairgold}{HTML}{F1A151}
+\newcommand{\realpic}{method_overview_samples/real_train_4258.png}
+\newcommand{\fakepic}{method_overview_samples/generated_train_4576.png}
+\newcommand{\headfont}{\sffamily\bfseries\fontsize{10}{11}\selectfont}
+\newcommand{\smallfont}{\sffamily\fontsize{7.6}{9}\selectfont}
+\newcommand{\photo}[4]{\node[anchor=north west] at (#1,#2) {\includegraphics[width=#3bp]{#4}};}
+\newcommand{\flow}[3]{%
+  \draw[muted,line width=.85bp] (#1,#3)--(#2-3,#3);
+  \fill[muted] (#2,#3)--(#2-4,#3-2.25)--(#2-4,#3+2.25)--cycle;}
+% Each native patch spans 128/512 of the side. Use the same normalized
+% coordinates for its white outline and its enlarged thumbnail.
+\newcommand{\patch}[5]{%
+  \draw[white,line width=.6bp] (235+#1*44,\rowtop+#2*44) rectangle ++(11,11);
+  \begin{scope}
+    \clip (293+#3*23,\rowtop+#4*23) rectangle ++(21,21);
+    \photo{293+#3*23-84*#1}{\rowtop+#4*23-84*#2}{84}{#5}
+  \end{scope}}
+\newcommand{\batchrow}[2]{%
+  \foreach \i in {1,...,16}{
+    \ifnum\i>#2
+      \fill[pairgold] (352+10*\i,#1) rectangle ++(8,18);
+      \draw[orangeink,line width=.5bp] (352+10*\i,#1+14)--++(8,-10);
+    \else
+      \fill[pairblue] (352+10*\i,#1) rectangle ++(8,18);
+    \fi}}
+\begin{document}
+\pdfpagewidth=522bp
+\pdfpageheight=148bp
+\hoffset=-1in
+\voffset=-1in
+\shipout\hbox{%
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=0pt,outer sep=0pt,text=ink,font=\sffamily\fontsize{8.5}{10}\selectfont},leftlabel/.style={anchor=west}]
+\path[use as bounding box] (0,0) rectangle (522,148);
+\node[leftlabel,font=\headfont] at (2,7) {(a) Paired data augmentation};
+\node[leftlabel,font=\headfont] at (362,7) {(b) Batch composition};
+\draw[rulegray] (349,1)--(349,145);
+\node[font=\smallfont] at (24,26) {Real};
+\photo{2}{33}{44}{\realpic}
+\node[font=\smallfont] at (24,91) {Generated};
+\photo{2}{98}{44}{\fakepic}
+\draw[muted,line width=.7bp] (48,55)--(53,55)--(53,120)--(48,120);
+\flow{53}{64}{87}
+% Three alternative conventional paths; bar lengths show sampling probabilities.
+\fill[pairblue] (71,24) rectangle ++(7,7);
+\node[leftlabel,text=blueink,font=\sffamily\fontsize{8.6}{10}\selectfont\bfseries] at (83,27.5) {Conventional paths};
+\foreach \y/\pct/\desc in {46/80/{Resize $\to$ JPEG $\to$ resize},65/10/{Keep native},84/10/{Resize + JPEG, random order}}{
+  \fill[rulegray!45] (71,\y-2) rectangle ++(19,4);
+  \fill[pairblue] (71,\y-2) rectangle ++(.19*\pct,4);
+  \node[anchor=east,font=\smallfont\bfseries,text=blueink] at (110,\y) {\pct\%};
+  \node[leftlabel,font=\smallfont] at (115,\y) {\desc};}
+\fill[pairgold] (71,104) rectangle ++(7,7);
+\draw[orangeink,line width=.5bp] (71,111)--++(7,-7);
+\node[leftlabel,text=orangeink,font=\sffamily\fontsize{8.6}{10}\selectfont\bfseries] at (83,107.5) {Shared-size path};
+\node[leftlabel,font=\smallfont,text=muted] at (71,125) {Side length};
+\node[leftlabel,font=\smallfont,text=muted] at (145,125) {JPEG quality};
+\node[leftlabel,font=\smallfont\bfseries] at (71,137) {368--400 px};
+\node[leftlabel,font=\smallfont\bfseries] at (145,137) {72--85};
+\draw[muted,line width=.7bp] (219,60)--(223,60)--(223,123)--(219,123);
+\flow{223}{233}{87}
+\node[font=\smallfont] at (257,26) {Flip and crop};
+\node[font=\smallfont] at (315,26) {4 patches};
+\def\rowtop{33}
+\photo{235}{33}{44}{\realpic}
+\patch{.06}{.16}{0}{0}{\realpic}
+\patch{.48}{.32}{1}{0}{\realpic}
+\patch{.11}{.52}{0}{1}{\realpic}
+\patch{.69}{.59}{1}{1}{\realpic}
+\flow{281}{291}{55}
+\def\rowtop{98}
+\photo{235}{98}{44}{\fakepic}
+\patch{.16}{.26}{0}{0}{\fakepic}
+\patch{.48}{.32}{1}{0}{\fakepic}
+\patch{.11}{.52}{0}{1}{\fakepic}
+\patch{.69}{.59}{1}{1}{\fakepic}
+\flow{281}{291}{120}
+\node[font=\smallfont,text=muted] at (286,87) {$128\times128$ pixels per patch};
+% One rectangle per pair. Hatching distinguishes the shared-size pairs in print.
+\node[leftlabel,font=\sffamily\fontsize{8.6}{10}\selectfont\bfseries] at (362,33) {Main model};
+\node[anchor=east,font=\smallfont,text=blueink] at (520,33) {16 conventional};
+\batchrow{42}{16}
+\node[leftlabel,font=\sffamily\fontsize{8.6}{10}\selectfont\bfseries] at (362,82) {Specialist};
+\node[anchor=east,font=\smallfont] at (520,82) {\textcolor{blueink}{13 conventional} + \textcolor{orangeink}{3 shared-size}};
+\batchrow{91}{13}
+\fill[pairblue] (362,131) rectangle ++(8,8);
+\node[leftlabel,font=\smallfont] at (374,135) {Conventional};
+\fill[pairgold] (448,131) rectangle ++(8,8);
+\draw[orangeink,line width=.5bp] (448,139)--++(8,-8);
+\node[leftlabel,font=\smallfont] at (460,135) {Shared-size};
+\end{tikzpicture}}
+\end{document}

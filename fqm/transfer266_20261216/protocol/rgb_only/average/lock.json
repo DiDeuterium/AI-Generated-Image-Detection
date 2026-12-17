@@ -1,0 +1,29 @@
+{
+  "arm": "rgb_only",
+  "plan_sha256": "f6dfe48972c8bf75525d8b3e828284cb6736cebc042c8ef0095552e35ecb75da",
+  "weights_sha256": "e5ce118d9fea744d308ca9c98b32ddee58c528e9a8b2ebaf3eae48c189724285",
+  "source_checkpoints": {
+    "17": "622d2a87ae5c7499be33cf08394c5ced82f262dd221058c793714a0fb236216f",
+    "18": "f80280b16a9e29e8aa960002bb7b45088996b4adbc346f2a994e57b876253814",
+    "19": "4263fba172bf497cc956c842b16c594245c233358152b2ca0f2562c37773e4dc",
+    "20": "0260a1a7dbb2c7dca9ee3fae63104e8886ee8f85d127160a31c319b3f931b006",
+    "21": "c8f950e094501c90cbad9a107e4107996118efc224dfdedff633d7f8fd187612",
+    "22": "f291099f97e2a5bb336a3f52d0a372760eee8c0094992d86735c9541f3500999",
+    "23": "a48a438d44ed24316aaaac62b196d80cac188ff04199094aa49516fb5e2be803",
+    "24": "4dc0a03eabfc85d702a76cc538afd7244c68fdfd5a68f6d9442be03c3b27199a"
+  },
+  "scorer": "quadrant_mean",
+  "threshold": 0.391706645488739,
+  "calibration_objective": {
+    "worst_profile_balanced_accuracy": 0.87,
+    "mean_profile_balanced_accuracy": 0.8734999999999999,
+    "by_profile": {
+      "native": 0.8725,
+      "gap1": 0.87,
+      "gap2": 0.8775,
+      "gap3": 0.875,
+      "codec_bridge": 0.8725
+    }
+  },
+  "test_accessed": false
+}

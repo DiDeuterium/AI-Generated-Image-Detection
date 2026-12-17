@@ -1,0 +1,27 @@
+% Run pdflatex from paper/en/fig. All dimensions in PDF points.
+\documentclass{article}
+\usepackage{tikz,helvet,amsmath}
+\pagestyle{empty}
+\definecolor{ink}{HTML}{192D46}
+\definecolor{wire}{HTML}{516A81}
+\definecolor{hair}{HTML}{CCD9E5}
+\definecolor{navy}{HTML}{265F9E}
+\definecolor{teal}{HTML}{08776E}
+\definecolor{rust}{HTML}{B75413}
+\definecolor{violet}{HTML}{66569F}
+\newcommand{\sm}{\sffamily\fontsize{7.6}{8.7}\selectfont}
+\newcommand{\md}{\sffamily\fontsize{8.4}{9.6}\selectfont}
+\newcommand{\hd}{\sffamily\bfseries\fontsize{9.5}{11}\selectfont}
+\newcommand{\realpic}{method_overview_samples/real_train_4258.png}
+\newcommand{\fakepic}{method_overview_samples/generated_train_4576.png}
+\newcommand{\photo}[4]{\node[anchor=north west] at (#1,#2) {\includegraphics[width=#3bp]{#4}};}
+\newcommand{\arr}[3]{\draw[flow] (#1,#3)--(#2,#3);}
+\newcommand{\block}[5]{\node[fill=#4!9,text=#4,rounded corners=2bp,minimum height=15bp,minimum width=#3bp,font=\sm\bfseries] at (#1,#2) {#5};}
+\newcommand{\panel}[5]{\fill[#3,rounded corners=2bp] (#1-6,#2-6) rectangle ++(12,12);
+\node[text=white,font=\hd] at (#1,#2-.6) {#4};
+\node[anchor=west,font=\hd] at (#1+10,#2) {#5};}
+\newenvironment{tracefig}[1]{\pdfpagewidth=522bp\pdfpageheight=#1bp
+\hoffset=-1in\voffset=-1in
+\setbox0=\hbox\bgroup\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={font=\sm,inner sep=0pt,outer sep=0pt,text=ink,align=center},flow/.style={draw=wire,->,>=latex,line width=.76bp},pathline/.style={draw=wire,line width=.72bp}]
+\path[use as bounding box] (0,0) rectangle (522,#1);
+\begin{pgfinterruptboundingbox}}{\end{pgfinterruptboundingbox}\end{tikzpicture}\egroup\shipout\box0}

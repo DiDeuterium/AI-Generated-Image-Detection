@@ -1,0 +1,20 @@
+{
+  "0.2": {
+    "n": 1000,
+    "accuracy": 0.842,
+    "real_recall": 0.894,
+    "fake_recall": 0.79,
+    "auroc": 0.908264,
+    "threshold": 0.7198456525802612,
+    "predicted_fake": 448
+  },
+  "0.5": {
+    "n": 1000,
+    "accuracy": 0.825,
+    "real_recall": 0.88,
+    "fake_recall": 0.77,
+    "auroc": 0.898388,
+    "threshold": 0.7389431595802307,
+    "predicted_fake": 445
+  }
+}

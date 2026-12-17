@@ -1,6 +1,6 @@
 \section{Method}
 
-Figure~\ref{fig:method_overview} summarizes our approach. We first measure how pixel statistics shift between training and test. This motivates a mixture of augmentation paths, a native-scale detector with delayed downsampling, and two-stage inference that adapts image-level fusion and reweights quadrant evidence.
+Figure~\ref{fig:method_overview} outlines TRACE. We first examine how pixel statistics change between training and test~(\ref{sec:pixel-shift}). We then describe how we vary processing during training~(\ref{sec:augmentation}), preserve fine detail in the encoder~(\ref{sec:detector}), and combine predictions across models and image regions~(\ref{sec:fusion}).
 
 \input{sections/method/pixel_statistics}
 \input{sections/method/data_augmentation}

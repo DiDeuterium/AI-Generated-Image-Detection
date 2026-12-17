@@ -1,7 +1,7 @@
-\subsection{Data Splits and Evaluation Protocol}
+\subsection{Experimental Setup}
 
-The training set contains 6,400 images, with 3,200 per class. We split the 1,600 development images into disjoint sets for checkpoint selection and fusion fitting (800), threshold calibration (400), and post-lock review of in-domain performance (400). The offline test set contains 1,000 images, with 500 per class.
+We split the benchmark's original 8,000 training images into a training set of 6,400 images (3,200 per class) and a development set of 1,600 images (800 per class). Of the latter, we use 800 for checkpoint selection and fusion fitting, 400 for threshold calibration, and the remaining 400 for in-distribution (ID) evaluation. For out-of-distribution (OOD) evaluation, we use the 1,000 test images (500 per class) from the same benchmark.
 
-We train each model from scratch with seed 42 for 24 epochs of 200 updates each. We use AdamW~\cite{loshchilov2019decoupled} with weight decay 0.02 and cosine learning-rate decay from $10^{-3}$ to $3\times10^{-5}$.
+We train each model from scratch for 24 epochs of 200 updates each. We use AdamW~\cite{loshchilov2019decoupled} with weight decay 0.02 and cosine learning-rate decay from $10^{-3}$ to $3\times10^{-5}$.
 
-For single-checkpoint models, we evaluate each epoch on a $3\times3$ patch grid using the native image and three deterministic resize--JPEG variants at quality 75. We select the epoch with the highest minimum AUROC across these four views, breaking ties by mean AUROC. Calibration adds a fifth resize--JPEG view with quality chosen deterministically per image from $\{69,73,79,83\}$. For each scheme, we maximize the minimum balanced accuracy across the five views, breaking ties first by mean balanced accuracy. After fixing the models and thresholds, we evaluate all schemes on native test images using the same $4\times4$ patch grid.
+We average the main model's weights exponentially over epochs 17--24. For other models, we select the checkpoint with the highest worst-case AUROC across four processing conditions. Four-fold cross-validation on the selection split gives a maximum specialist weight of 0.40 and $\lambda=1$. For each configuration, we select a threshold that maximizes the minimum balanced accuracy over five calibration views. We keep this threshold fixed across ID and OOD evaluation.

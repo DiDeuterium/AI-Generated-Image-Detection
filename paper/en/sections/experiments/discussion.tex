@@ -1,13 +1,10 @@
-\subsection{Discussion}
+\subsection{Analysis of Adaptive Inference}
 
-\paragraph{Generalization across splits.}
-The median sharpness ordering reverses and the class gaps in parity and grid ratios narrow at test time (Table~\ref{tab:pixels}, Fig.~\ref{fig:quartiles}). At the same fixed threshold, the final pipeline achieves 96.0\% accuracy on the 400 native review images and 85.9\% on the offline test set. Generated recall falls from 98.5\% to 82.6\%, while real recall falls from 93.5\% to 89.2\%. The experiments do not isolate how much each statistical shift contributes to this gap.
 
-\paragraph{Interpreting fusion gains.}
-The 40\% cap applies to the specialist's image-level weight in Stage~1. In Stage~2, the specialist also receives 20\% of each regional mixture before the centered logit correction. The comparison combines changes in scoring and threshold calibration. It leaves the separate contributions of the auxiliary model and learned quadrant weights unresolved.
+\paragraph{Does the gate help?}
+Both fixed mixtures improve real-image recall over the main detector but miss more generated images (Table~\ref{tab:fusion}). The gate preserves generated-image recall at 82.2\% while raising real-image recall by 1.4 points. It outperforms equal weighting by 2.7 accuracy points and the 80/20 mixture by 1.0 point.
 
-\paragraph{Scope.}
-All runs use one split and one seed. The stability of the seven-image net gain at each stage remains uncertain. Repeated runs and paired analyses of per-image predictions could assess this variability.
+\paragraph{Which errors change?}
+Each stage corrects 12 errors and introduces five. All seven net gains in Stage 1 come from real images. Stage 2 adds five correct real and two correct generated predictions. These gains include threshold changes, and Stage 2 introduces the auxiliary model and regional weights together.
 
-\paragraph{Cost.}
-The main and specialist models each score all 16 patches jointly and the four quadrants separately. The auxiliary model scores only the quadrants. This totals 80 patch evaluations per image across the three models, compared with 32 for the main model alone. Fusion also requires pixel statistics, gating, and quadrant weighting.
+TRACE evaluates 80 patches per image across the three models, compared with 32 for the main detector alone.

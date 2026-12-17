@@ -1,41 +1,24 @@
-\subsection{From Three Models to the Final Decision}
-
+\subsection{Main Results}
 \begin{table}[t]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{3pt}
-\caption{Fusion on the same 1,000 offline test images. Each threshold $\tau$ was calibrated separately and fixed before testing. Values of $\tau$ are rounded to four decimal places.}
+\setlength{\tabcolsep}{2.5pt}
+\caption{OOD results on 1,000 images. Fixed mixtures list the main and specialist weights in that order. Each scheme uses its own threshold $\tau$ fitted on the calibration split.}
 \label{tab:fusion}
 \begin{tabular}{@{}lccccc@{}}
 \toprule
 Scheme & $\tau$ & Acc. & Real rec. & Fake rec. & AUROC \\
 \midrule
-Main model & 0.6827 & 84.5\% & 86.8\% & 82.2\% & \textbf{0.9193} \\
-Stage 1 & 0.7006 & 85.2\% & 88.2\% & 82.2\% & 0.9116 \\
-Stage 2 & 0.7355 & \textbf{85.9\%} & \textbf{89.2\%} & \textbf{82.6\%} & 0.9121 \\
+Main detector & 0.6827 & 84.5\% & 86.8\% & 82.2\% & \textbf{0.9193} \\
+Uniform (50/50) & 0.7389 & 82.5\% & 88.0\% & 77.0\% & 0.8984 \\
+Fixed (80/20) & 0.7198 & 84.2\% & \textbf{89.4\%} & 79.0\% & 0.9083 \\
+Adaptive (Stage 1) & 0.7006 & 85.2\% & 88.2\% & 82.2\% & 0.9116 \\
+TRACE (Stage 2) & 0.7355 & \textbf{85.9\%} & 89.2\% & \textbf{82.6\%} & 0.9121 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Among the standalone models (Table~\ref{tab:members}), the main model has the highest accuracy and AUROC. The frequency-relation auxiliary model has the highest generated recall (90.2\%) but the lowest real recall (76.8\%). These differences motivate testing whether fusion improves accuracy.
+The main detector achieves 84.5\% OOD accuracy (Table~\ref{tab:fusion}). Adapting the specialist weight to each image raises accuracy to 85.2\%. Quadrant reweighting with the auxiliary detector brings it to 85.9\%, a net gain of 14 correct predictions. AUROC declines from 0.9193 to 0.9121, so the accuracy gain at the calibrated thresholds does not extend to overall ranking.
 
-Stage~1 combines the main and specialist scores at the image level (Table~\ref{tab:fusion}). Accuracy rises from 84.5\% to 85.2\%, a net gain of seven correct predictions, all in the real class. Stage~2 adds auxiliary predictions and learned quadrant weights together. At its own calibrated threshold, it yields a further net gain of five real and two generated images classified correctly.
-
-The final pipeline correctly classifies 859 of 1,000 images, 14 more than the main model. Accuracy improves by 1.4 percentage points at the respective operating points, while AUROC falls from 0.9193 to 0.9121.
-
-\begin{table}[t]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{2.5pt}
-\caption{Standalone results at independently calibrated thresholds. The main model uses the quadrant scorer, and the specialist and auxiliary models use the 16-block scorer.}
-\label{tab:members}
-\begin{tabular}{@{}lccccc@{}}
-\toprule
-Member & Epochs & Acc. & Real rec. & Fake rec. & AUROC \\
-\midrule
-Main & EMA 17--24 & \textbf{84.5\%} & \textbf{86.8\%} & 82.2\% & \textbf{0.9193} \\
-Specialist & 24 & 77.9\% & 80.6\% & 75.2\% & 0.8465 \\
-Auxiliary & 22 & 83.5\% & 76.8\% & \textbf{90.2\%} & 0.9138 \\
-\bottomrule
-\end{tabular}
-\end{table}
+\paragraph{Where does performance drop?}
+At the same threshold, TRACE achieves 96.0\% ID accuracy. Generated-image recall falls from 98.5\% on ID images to 82.6\% on OOD images, a 15.9-point drop. Real-image recall falls by 4.3 points, from 93.5\% to 89.2\%.

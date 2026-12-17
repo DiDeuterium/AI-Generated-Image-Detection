@@ -1,0 +1,44 @@
+\subsection{Robustness to Image Processing}
+
+We evaluate each detector's sensitivity to JPEG compression and resizing on 400 ID images. In Fig.~\ref{fig:processing}, we process both classes identically and keep each detector's threshold fixed. We resize images with Lanczos interpolation and restore them to $512\times512$. In panel (c), we apply JPEG compression at the intermediate size.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\caption{\textbf{Threshold recalibration for the main detector.} We report median generated-class scores by true class, accuracy (\%) with the original threshold (Fixed) or a condition-specific threshold (Matched), and AUROC. The last row adds JPEG compression at quality 75.}
+\label{tab:scale}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Median score} & \multicolumn{2}{c}{Accuracy (\%)} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Scale & Real & Generated & Fixed & Matched & AUROC \\
+\midrule
+100\% & 0.00129 & 0.99299 & 96.00 & 96.00 & 0.9930 \\
+90\% & 0.00306 & 0.97313 & 94.00 & 94.50 & 0.9891 \\
+80\% & 0.00362 & 0.88518 & 87.00 & 94.50 & 0.9867 \\
+70\% & 0.00023 & 0.04557 & 59.00 & 82.75 & 0.9129 \\
+60\% & 0.00049 & 0.00688 & 58.50 & 70.75 & 0.8456 \\
+50\% & 0.99853 & 0.99937 & 51.00 & 61.50 & 0.6392 \\
+\midrule
+50\% + JPEG & 0.99930 & 0.99931 & 49.75 & 50.25 & 0.5080 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{sections/experiments/cases_figure}
+
+\paragraph{JPEG compression.}
+The main detector outperforms the RGB-only variant at every JPEG quality tested. Its advantage grows from 13.5 points on the original images to 17.5 points at quality 50. At that quality, the RGB-only variant labels 373 of 400 images as generated, misclassifying 86.5\% of real images. The main detector misclassifies only 13.5\% of real images but misses 38.0\% of generated images. The effect of retaining native training pairs also depends on the evaluation setting. Removing them costs 9.1 points on the OOD benchmark (Table~\ref{tab:aug}) yet improves accuracy at all five JPEG qualities.
+
+\paragraph{Resizing reverses the accuracy ordering.}
+At 70\% scale, the RGB-only variant achieves 81.0\% accuracy, compared with 72.25\% for early downsampling and 59.0\% for the main detector. Yet the RGB-only variant has the lowest AUROC of the three (0.8953, versus 0.9657 and 0.9129, respectively). The main detector still ranks most generated images above real ones. Its scores for all 200 generated images decrease relative to their original values, and only 37 exceed the fixed threshold of 0.6827.
+
+
+\paragraph{How much can recalibration recover?}
+We apply each condition to the separate 400-image calibration split and select the threshold that maximizes balanced accuracy for that condition. We then apply it to the unchanged evaluation scores (Table~\ref{tab:scale}). This diagnostic assumes that the processing condition is known.
+
+At 70\% scale, lowering the threshold from 0.6827 to 0.00344 raises generated-image recall from 18.5\% to 80.0\%, while real-image recall falls from 99.5\% to 85.5\%. Accuracy rises by 23.75 points to 82.75\%. Thus, a substantial part of the drop at this scale comes from applying the original threshold to shifted scores.
+
+\paragraph{Limits of recalibration.}
+At 50\% scale, the scores shift in the opposite direction. The main detector labels 394 of 400 images as generated. Recalibration raises accuracy to 61.5\%, but AUROC has fallen to 0.6392. Adding JPEG compression at quality 75 reduces AUROC to 0.5080. Even with a matched threshold, accuracy reaches only 50.25\%. The detector can barely distinguish the two classes under this combination.

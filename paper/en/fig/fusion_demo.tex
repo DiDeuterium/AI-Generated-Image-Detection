@@ -1,0 +1,65 @@
+\input{trace_style}
+% TRACE, generated_train_4576: native evaluation with transfer241_20261210.
+\newcommand{\matrixcell}[5]{
+  \fill[teal!#4] (#1,#2) rectangle ++(32,17);
+  \node[font=\md\bfseries,text=#5] at (#1+16,#2+8.5) {#3};}
+\begin{document}
+\begin{tracefig}{181}
+\panel{7}{8}{navy}{a}{Image-level fusion}
+\panel{254}{8}{teal}{b}{Quadrant reweighting}
+\draw[hair] (237,1)--(237,142);
+\photo{3}{25}{73}{\fakepic}
+\foreach \i in {1,2,3}{\draw[white,line width=.55bp] (3+18.25*\i,25)--++(0,73) (3,25+18.25*\i)--++(73,0);}
+\node at (39.5,107) {$4\times4$ patch grid};
+\draw[flow] (77,61.5)--(87,61.5)--(87,34)--(98,34);
+\draw[flow] (87,61.5)--(87,63)--(98,63);
+\block{131}{34}{64}{navy}{Main}
+\block{131}{63}{64}{rust}{Specialist}
+\node[anchor=west] at (169,34) {$a=0.9472$};
+\node[anchor=west] at (169,63) {$b=0.7849$};
+\draw[pathline] (212,34)--(220,34)--(220,79)--(200,79) (212,63)--(220,63);
+\fill[wire] (220,63) circle(1.25bp);
+\draw[flow] (200,79)--(200,89);
+\node[anchor=west,text=wire] at (108,80) {Scores and local variation};
+\block{161}{98}{124}{teal}{Logistic gate \quad $w=0.4p$}
+\draw[flow] (39,113)--(39,124)--(92,124)--(92,98)--(98,98);
+\node[anchor=west,text=wire] at (32,133) {Pixel statistics};
+\node at (161,119) {Specialist weight $w=0.0085$};
+\node at (161,135) {$s=(1-w)a+wb$};
+\draw[flow] (161,141)--(161,152);
+% Stage 2
+\photo{251}{25}{73}{\fakepic}
+\draw[white,line width=1.3bp] (287.5,25)--++(0,73) (251,61.5)--++(73,0);
+\foreach \x/\y/\j in {258/32/1,295/32/2,258/69/3,295/69/4}{
+ \fill[ink,opacity=.78,rounded corners=1bp] (\x-5,\y-5) rectangle ++(11,10);
+ \node[text=white] at (\x+.5,\y) {$Q_{\j}$};}
+\node at (287,107) {Four quadrants};
+\node[font=\md\bfseries] at (431,26) {Model weights in each quadrant};
+\foreach \x/\w/\col/\v in {345/94.6/navy/55,439.6/34.4/rust/20,474/43/violet/25}{
+ \fill[\col] (\x,35) rectangle ++(\w,14);
+ \node[text=white,font=\sm\bfseries] at (\x+\w/2,42) {\v\%};}
+\node[text=navy] at (392,56) {Main};
+\node[text=rust] at (456,56) {Specialist};
+\node[text=violet] at (496,56) {Auxiliary};
+\arr{325}{343}{42}
+\node[font=\sm\bfseries] at (382,75) {Regional logits $q_j$};
+\node[font=\sm\bfseries] at (480,75) {Learned weights $\alpha_j$};
+\foreach \x/\y/\v in {349/83/2.600,383/83/2.003,349/102/2.044,383/102/1.826}{
+ \fill[navy!8] (\x,\y) rectangle ++(32,17);
+ \node at (\x+16,\y+8.5) {\v};}
+\matrixcell{447}{83}{0.272}{79}{white}
+\matrixcell{481}{83}{0.197}{12}{ink}
+\matrixcell{447}{102}{0.247}{42}{ink}
+\matrixcell{481}{102}{0.284}{98}{white}
+\draw[flow] (382,120)--(382,126)--(418,126)--(418,132);
+\draw[flow] (480,120)--(480,126)--(444,126)--(444,132);
+\node at (431,139) {$\Delta=\sum_j\alpha_jq_j-\frac14\sum_j q_j=+0.0071$};
+\draw[flow] (431,146)--(431,152);
+% Continuous score path
+\fill[navy!9,rounded corners=3bp] (3,153) rectangle (223,178);
+\node[font=\md\bfseries,text=navy] at (113,165) {Image score \quad $s=0.9458$};
+\arr{224}{251}{165}
+\fill[teal!9,rounded corners=3bp] (252,153) rectangle (519,178);
+\node[font=\md\bfseries,text=teal] at (385,165) {Final score \quad $\sigma(\operatorname{logit}(s)+\lambda\Delta)=0.9462$};
+\end{tracefig}
+\end{document}

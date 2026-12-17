@@ -1,10 +1,10 @@
-\subsection{Augmentation Ablation}
+\subsubsection{Data Augmentation}
 
 \begin{table*}[t]
 \centering
 \small
 \setlength{\tabcolsep}{4pt}
-\caption{Augmentation ablation. All runs use the same backbone, $\mathcal L_{\mathrm{main}}+0.08\mathcal L_{\mathrm{patch}}$ as the base loss, one selected checkpoint, the 16-block scorer, and independently calibrated thresholds. Removing a conventional path renormalizes the other two probabilities. For shared-size runs, the conventional probabilities apply to the remaining 13 pairs.}
+\caption{OOD accuracy and recall by augmentation strategy. Removing a path renormalizes the other probabilities. With three shared-size pairs, these probabilities apply to the remaining 13 pairs.}
 \label{tab:aug}
 \begin{tabular}{lcccccccc}
 \toprule
@@ -20,8 +20,10 @@ Full specialist & 80\% & 10\% & 10\% & 3/16 & on & 77.9\% & 80.6\% & 75.2\% \\
 \end{tabular}
 \end{table*}
 
-The full conventional mixture achieves the highest accuracy in Table~\ref{tab:aug} and Fig.~\ref{fig:ablation}(a). Removing the native path and redistributing its probability produces the largest drop (84.4\% to 75.3\%). Real recall falls by 18.0 percentage points and generated recall by just 0.2 points. At the respective thresholds, this amounts to 90 more real images classified as generated. Removing resize-then-compress or the random path reduces recall for both classes.
+We ablate the three conventional augmentation paths one at a time and evaluate shared-size augmentation with and without cross-processing ranking (Table~\ref{tab:aug}).
 
-Replacing three conventional pairs with shared-size pairs reduces accuracy to 77.2\% and generated recall to 72.8\%. This comparison changes the pairing constraint and both the resize and JPEG quality ranges. Within this configuration, cross-processing ranking raises accuracy and generated recall by 0.7 and 2.4 points, respectively, while lowering real recall by 1.0 point.
+The native path accounts for only 10\% of pairs, yet removing it causes the largest OOD accuracy drop, from 84.4\% to 75.3\%. Recall drops by 18.0 points for real images and only 0.2 for generated images. Removing either of the other two paths reduces recall for both classes.
 
-The 84.4\% baseline here includes patch ranking. The 84.5\% main model in Tables~\ref{tab:arch} and~\ref{tab:fusion} uses $\mathcal L_{\mathrm{main}}$ alone, EMA weights, and the quadrant scorer.
+Shared-size augmentation changes both the pairing constraint and the resize and JPEG ranges. Accuracy falls to 77.2\%. Cross-processing ranking recovers 0.7 points, raising generated-image recall by 2.4 points and lowering real-image recall by 1.0 point.
+
+All runs share a backbone and use patch ranking, one checkpoint, joint scoring of 16 patches, and separate thresholds. This gives an 84.4\% baseline. The 84.5\% main detector instead uses $\mathcal L_{\mathrm{main}}$ alone, EMA weights, and quadrant scoring.

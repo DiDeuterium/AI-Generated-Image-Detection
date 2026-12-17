@@ -1,4 +1,4 @@
-% CVPR-style paper: Pixel-Statistics Shift between Training and Test
+% TRACE
 \documentclass[10pt,twocolumn,letterpaper]{article}
 
 \usepackage{cvpr}
@@ -15,7 +15,10 @@
 \def\confName{CVPR}
 \def\confYear{2027}
 
-\title{Pixel-Statistics Shift between Training and Test\\in AI-Generated Image Detection}
+\newcommand{\traceinitial}[1]{{\fontsize{16}{17}\selectfont #1}}
+\hypersetup{pdftitle={TRACE: Training Residual Architectures with Complementary Evidence for AI-Generated Image Detection}}
+\title{TRACE: \traceinitial{T}raining \traceinitial{R}esidual \traceinitial{A}rchitectures with\\
+\traceinitial{C}omplementary \traceinitial{E}vidence for AI-Generated Image Detection}
 
 \author{Qiming Fan \quad Dongchen Di \quad Qiyu Liu\\
 Fudan University}
@@ -35,4 +38,20 @@ Fudan University}
 \bibliography{main}
 }
 
+\clearpage
+\onecolumn
+\pagestyle{empty}
+\pdfbookmark[1]{Supplementary Material}{app.trace}
+% Include the standalone supplement at its original page size.
+\pdfximage{supplement.pdf}
+\edef\supplementpages{\the\pdflastximagepages}
+\newcount\supplementpage
+\supplementpage=1
+\loop
+  \AddToHookNext{shipout/background}{%
+    \put(0,-\paperheight){\includegraphics[page=\the\supplementpage,width=\paperwidth]{supplement.pdf}}}
+  \null\clearpage
+  \advance\supplementpage by 1
+\ifnum\supplementpage<\numexpr\supplementpages+1\relax
+\repeat
 \end{document}
