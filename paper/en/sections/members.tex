@@ -1,12 +1,12 @@
-\begin{table}[h]
+\begin{table}[ht]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}
-\caption{Standalone results at independently calibrated thresholds. The main model uses the quadrant scorer, and the specialist and auxiliary models use the 16-block scorer.}
+\caption{Standalone OOD results at separately calibrated thresholds. The main detector combines full-grid and quadrant predictions. The specialist and auxiliary detectors jointly score all 16 patches.}
 \label{tab:members}
 \begin{tabular}{@{}lccccc@{}}
 \toprule
-Member & Epochs & Acc. & Real rec. & Fake rec. & AUROC \\
+Member & Checkpoint & Acc. & Real rec. & Gen. rec. & AUROC \\
 \midrule
 Main & EMA 17--24 & \textbf{84.5\%} & \textbf{86.8\%} & 82.2\% & \textbf{0.9193} \\
 Specialist & 24 & 77.9\% & 80.6\% & 75.2\% & 0.8465 \\

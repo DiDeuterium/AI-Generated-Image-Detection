@@ -1,8 +1,10 @@
 \section{Introduction}
 
-AI-generated image detectors can exploit subtle patterns in neighboring pixels~\cite{wang2020cnn,tan2024rethinking}. However, resizing and JPEG compression can alter these patterns. How reliable are these cues when processing conditions change?
+AI-generated image detectors can exploit subtle patterns in neighboring pixels~\cite{wang2020cnn,tan2024rethinking}. Resizing and JPEG compression can alter these patterns and introduce artifacts of their own. When processing conditions differ systematically between real and generated images, a detector may learn to associate these artifacts with class labels~\cite{grommelt2025fake,geirhos2020shortcut}. Such associations may break down when processing conditions change at test time.
 
-We study out-of-distribution (OOD) generalization on a benchmark where the distribution of pixel statistics shifts within each class between training and test (Fig.~\ref{fig:quartiles}). Real images are typically sharper than generated images in training but less sharp at test time. For two measures of periodicity, the gaps between the class medians nearly vanish at test time.
+We study out-of-distribution (OOD) generalization on a benchmark where pixel statistics shift between training and test (Fig.~\ref{fig:quartiles}). Real images have higher median sharpness than generated images in training, but this ordering reverses at test time. For two measures of pixel periodicity, the parity ratio and the grid ratio, the gaps between class medians nearly vanish at test time.
+
+Even when two classes have similar medians for an image-level statistic, they may differ in how the underlying patterns vary across patches. This motivates us to examine whether local pixel patterns can complement image-level statistics under the observed shift.
 
 \begin{figure*}[t]
 \centering
@@ -11,17 +13,13 @@ We study out-of-distribution (OOD) generalization on a benchmark where the distr
 \label{fig:method_overview}
 \end{figure*}
 
-We propose \textbf{TRACE} (Training Residual Architectures with Complementary Evidence) to learn from fine detail across processing conditions (Fig.~\ref{fig:method_overview}). We apply the same augmentation strategy to real and generated images in each training pair. We either keep both images in their original form or apply resizing and JPEG compression in a fixed or random order.
+Figure~\ref{fig:method_overview} outlines our approach, \textbf{TRACE} (Training Residual Architectures with Complementary Evidence). To expose both classes to similar processing, we sample one augmentation path per real/generated pair. We preserve fine detail by augmenting RGB with residual and high-pass features and delaying pooling until after five residual blocks. We combine learned patch features with explicit periodicity and chroma statistics.
 
-To preserve fine detail during training, five residual blocks process each patch at native resolution before pooling. We also combine the learned features with periodicity and chroma statistics.
-
-At inference, a gate assigns more weight to a specialist when an image shows signs of heavy processing. Within each quadrant, TRACE combines the main and specialist predictions with a third prediction based on local frequency relationships. Learned quadrant weights then refine the image score.
-
-On 1,000 test images, accuracy rises from 84.5\% to 85.2\% after image-level fusion and to 85.9\% after quadrant reweighting, each at a threshold fixed before testing.
+At inference, a gate gives the specialist more weight on images that appear heavily processed. TRACE then reweights local predictions from three detectors across four quadrants. With separately calibrated thresholds, the main detector achieves 84.5\% accuracy on 1,000 OOD images, image-level fusion reaches 85.2\%, and the full system achieves 85.9\%.
 
 \paragraph{Our contributions.}
 \begin{itemize}
-\item \textbf{Train--test shift.} We quantify differences between the training and test sets in median sharpness and two measures of pixel periodicity for real and generated images.
-\item \textbf{Data augmentation and network design.} We combine paired data augmentation with a residual encoder that delays pooling to preserve fine detail. We evaluate each design choice through ablations and compare the effects of architectural changes on in-distribution (ID) and OOD accuracy.
-\item \textbf{Two-stage adaptive inference.} We fuse model predictions based on estimated processing strength, then reweight the four image quadrants using local evidence.
+\item \textbf{Train--test distribution shift.} We show that the ordering of median sharpness between real and generated images reverses from training to test, while the class gaps in two measures of pixel periodicity nearly disappear.
+\item \textbf{Data augmentation and network design.} We combine paired augmentation with a native-scale residual detector. Our ablations show that removing residual and high-pass inputs or pooling earlier causes larger accuracy losses on OOD images than on in-distribution (ID) images.
+\item \textbf{Two-stage adaptive inference.} We adapt the relative weights of the main and specialist detectors to each image and use local evidence from three detectors to reweight the four quadrants.
 \end{itemize}

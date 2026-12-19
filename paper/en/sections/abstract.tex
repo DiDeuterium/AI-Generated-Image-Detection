@@ -1,7 +1,7 @@
 \begin{abstract}
-We study out-of-distribution (OOD) generalization in AI-generated image detection when pixel statistics shift between training and test. On our benchmark, real images are sharper than generated images in the training set, but the ordering reverses in the test set. For both measures of pixel periodicity, the gap between the class medians nearly vanishes at test time.
-We propose TRACE to address this shift. We train on pairs of real and generated images. Each pair follows one of three paths: no resizing or recompression, resizing followed by JPEG compression, or both operations in random order.
-Our encoder preserves the original patch resolution through five residual blocks and combines learned features with explicit periodicity and chroma statistics.
-At inference, TRACE gives more weight to a specialist model when it detects signs of heavy processing. It then refines the combined prediction using local evidence from each of four image quadrants.
-On 1,000 test images, TRACE achieves 85.9\% accuracy, 1.4 percentage points above the main detector. In separate ablations of the main detector, removing residual and high-pass inputs reduces accuracy by 23.4 percentage points, while moving the first pooling layer earlier reduces it by 9.6 points.
+We study out-of-distribution (OOD) generalization in AI-generated image detection when pixel statistics shift between training and test. On our benchmark, real images have higher median sharpness than generated images in training, but the ordering reverses at test time. The gaps between class medians also nearly vanish for two measures of pixel periodicity.
+We propose TRACE, which pairs real and generated images during training. We vary resizing and JPEG compression settings across pairs while retaining a fraction of the original images.
+TRACE augments RGB inputs with residual and high-pass features and delays downsampling until after five residual blocks. It combines learned patch features with explicit periodicity and chroma statistics.
+At inference, TRACE adjusts the weight of a specialist detector according to the estimated processing strength and refines the fused prediction by reweighting the four image quadrants.
+On 1,000 OOD test images, TRACE achieves 85.9\% accuracy, 1.4 percentage points above the main detector. In separate ablations of the main detector, removing residual and high-pass inputs reduces OOD accuracy by 23.4 percentage points, while earlier downsampling reduces it by 9.6 points.
 \end{abstract}

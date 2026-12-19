@@ -18,7 +18,7 @@ TRACE (Stage 2) & 0.7355 & \textbf{85.9\%} & 89.2\% & \textbf{82.6\%} & 0.9121 \
 \end{tabular}
 \end{table}
 
-The main detector achieves 84.5\% OOD accuracy (Table~\ref{tab:fusion}). Adapting the specialist weight to each image raises accuracy to 85.2\%. Quadrant reweighting with the auxiliary detector brings it to 85.9\%, a net gain of 14 correct predictions. AUROC declines from 0.9193 to 0.9121, so the accuracy gain at the calibrated thresholds does not extend to overall ranking.
+The main detector leads the standalone models at 84.5\% OOD accuracy (Table~E.1). Adaptive fusion raises accuracy to 85.2\% (Table~\ref{tab:fusion}). Quadrant reweighting with the auxiliary detector brings it to 85.9\%, a net gain of 14 correct predictions. AUROC declines from 0.9193 to 0.9121, so the accuracy gain at the calibrated thresholds does not extend to overall ranking.
 
 \paragraph{Where does performance drop?}
 At the same threshold, TRACE achieves 96.0\% ID accuracy. Generated-image recall falls from 98.5\% on ID images to 82.6\% on OOD images, a 15.9-point drop. Real-image recall falls by 4.3 points, from 93.5\% to 89.2\%.

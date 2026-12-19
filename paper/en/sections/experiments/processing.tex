@@ -1,6 +1,6 @@
 \subsection{Robustness to Image Processing}
 
-We evaluate each detector's sensitivity to JPEG compression and resizing on 400 ID images. In Fig.~\ref{fig:processing}, we process both classes identically and keep each detector's threshold fixed. We resize images with Lanczos interpolation and restore them to $512\times512$. In panel (c), we apply JPEG compression at the intermediate size.
+We test JPEG compression and resizing on 400 ID images, processing both classes identically at fixed detector thresholds (Fig.~\ref{fig:processing}, Table~F.1). Table~F.2 reports results for full TRACE under selected conditions. We resize images with Lanczos interpolation and restore them to $512\times512$. In panel (c), we apply JPEG compression at the intermediate size.
 
 \begin{table}[t]
 \centering
@@ -29,7 +29,7 @@ Scale & Real & Generated & Fixed & Matched & AUROC \\
 \input{sections/experiments/cases_figure}
 
 \paragraph{JPEG compression.}
-The main detector outperforms the RGB-only variant at every JPEG quality tested. Its advantage grows from 13.5 points on the original images to 17.5 points at quality 50. At that quality, the RGB-only variant labels 373 of 400 images as generated, misclassifying 86.5\% of real images. The main detector misclassifies only 13.5\% of real images but misses 38.0\% of generated images. The effect of retaining native training pairs also depends on the evaluation setting. Removing them costs 9.1 points on the OOD benchmark (Table~\ref{tab:aug}) yet improves accuracy at all five JPEG qualities.
+The main detector outperforms the RGB-only variant at every JPEG quality tested. Its advantage grows from 13.5 points on the original images to 17.5 points at quality 50. At that quality, the RGB-only variant labels 373 of 400 images as generated, misclassifying 86.5\% of real images. The main detector misclassifies only 13.5\% of real images but misses 38.0\% of generated images. The effect of retaining native training pairs also depends on the evaluation setting. Removing them costs 9.1 points on the OOD benchmark (Table~\ref{tab:aug}) yet improves accuracy at all five JPEG qualities. However, AUROC decreases at all five JPEG qualities. At quality 50, removing native pairs raises accuracy from 69.50\% to 75.75\% while reducing AUROC from 0.8804 to 0.8428. This divergence suggests that higher accuracy at each model's fixed threshold need not imply better class separation.
 
 \paragraph{Resizing reverses the accuracy ordering.}
 At 70\% scale, the RGB-only variant achieves 81.0\% accuracy, compared with 72.25\% for early downsampling and 59.0\% for the main detector. Yet the RGB-only variant has the lowest AUROC of the three (0.8953, versus 0.9657 and 0.9129, respectively). The main detector still ranks most generated images above real ones. Its scores for all 200 generated images decrease relative to their original values, and only 37 exceed the fixed threshold of 0.6827.

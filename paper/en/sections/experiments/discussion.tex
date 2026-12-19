@@ -5,6 +5,6 @@
 Both fixed mixtures improve real-image recall over the main detector but miss more generated images (Table~\ref{tab:fusion}). The gate preserves generated-image recall at 82.2\% while raising real-image recall by 1.4 points. It outperforms equal weighting by 2.7 accuracy points and the 80/20 mixture by 1.0 point.
 
 \paragraph{Which errors change?}
-Each stage corrects 12 errors and introduces five. All seven net gains in Stage 1 come from real images. Stage 2 adds five correct real and two correct generated predictions. These gains include threshold changes, and Stage 2 introduces the auxiliary model and regional weights together.
+Each stage corrects 12 errors and introduces five (Table~G.1). All seven net gains in Stage 1 come from real images. Stage 2 adds five correct real and two correct generated predictions. These gains include threshold changes, and Stage 2 introduces the auxiliary model and regional weights together.
 
 TRACE evaluates 80 patches per image across the three models, compared with 32 for the main detector alone.

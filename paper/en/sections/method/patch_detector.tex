@@ -9,16 +9,16 @@
 \end{figure*}
 
 \subsubsection{Network Architecture}
-The three detectors share the architecture in Fig.~\ref{fig:arch}. Their training objectives differ, and the auxiliary detector also uses local frequency information.
+Given $K$ native-resolution $128\times128$ patches from an image, the detector extracts features from each patch, aggregates them into an image representation, and predicts logits for the real and generated classes (Fig.~\ref{fig:arch}). The three detectors share this base architecture, with an additional frequency branch in the auxiliary detector (see Appendix~C for implementation details).
 
 \paragraph{Patch encoder.}
-Pooling can attenuate intensity changes spanning just one or two pixels. We therefore augment RGB with local residuals, normalized residuals and learned high-pass responses, and delay pooling until after five residual blocks.
+Pooling can attenuate intensity changes spanning just one or two pixels. We therefore augment RGB with local residuals, normalized residuals, and learned high-pass responses, and delay pooling until after five residual blocks.
 
 \paragraph{Patch aggregation.}
-Channel means and standard deviations describe individual filter responses. Pairwise correlations capture which filters respond together. We combine uniform and attention pooling so that every patch contributes even when attention concentrates on a small region.
+Channel means and standard deviations describe individual filter responses. Pairwise correlations capture which filters respond together. We average the uniform and attention-weighted means of the patch features so that every patch contributes even when attention concentrates on a small region.
 
 \paragraph{Classification head.}
-We add projected periodicity and chroma statistics to the pooled features. A separate linear head scores each patch from its normalized features and periodicity statistics. We aggregate the scores $m_k$ with centered LogSumExp ($T=0.5$) and apply a bounded correction to the image logits. This lets a strong local response influence the decision even when the pooled response is weak.
+We complement the learned features with patch-level statistics that capture two- and eight-pixel periodicity, relative chroma energy, and channel correlations. We project these statistics into the image feature space and add them to the pooled representation before classification. A separate linear head assigns each patch a score $m_k$ based on its features and periodicity statistics. We aggregate these scores with centered LogSumExp ($T=0.5$) and apply a bounded correction to the image logits. This allows a strong local response to influence the decision even when the pooled response is weak.
 
 \subsubsection{Training Objectives}
 \label{sec:training-objectives}
@@ -32,7 +32,7 @@ For $B=16$ pairs $(r_i,g_i)$ and $K=4$ patches per image, let $d(x)=z'_{\mathrm{
 -\frac{1}{2B}\sum_{i=1}^B
 \big[\log(1-p(r_i))+\log p(g_i)\big].
 \end{equation}
-We encourage the generated image to outscore its real counterpart by a margin of $0.75$. With $\ell_\gamma(t)=\log(1+\exp(\gamma-t))$, the ranking loss is
+While cross-entropy supervises each image independently, the ranking loss compares the two images within each training pair. We encourage the generated image to outscore its real counterpart by a margin of $0.75$. With $\ell_\gamma(t)=\log(1+\exp(\gamma-t))$, the ranking loss is
 \begin{equation}
 \mathcal L_{\mathrm{img}} =
 \frac{1}{B}\sum_{i=1}^B \ell_{0.75}\big(d(g_i)-d(r_i)\big).
@@ -43,13 +43,13 @@ The main model minimizes
 \end{equation}
 
 \paragraph{Specialist model.}
-We add two ranking terms. The first compares the raw scores $m_k$ of patches at corresponding positions within each image pair:
+We add two ranking terms. The first directly supervises the local evidence branch by comparing the scores $m_k$ of patches at corresponding positions within each image pair:
 \begin{equation}
 \mathcal L_{\mathrm{patch}} =
 \frac{1}{BK}\sum_{i=1}^B\sum_{k=1}^K
 \ell_{0.50}\big(m_k(g_i)-m_k(r_i)\big).
 \end{equation}
-The second compares each of the three shared-size pairs ($S$) with each of the 13 conventional pairs ($C$), ranking generated images above real images in both directions:
+The second encourages consistent rankings across processing conditions. Let $S$ and $C$ denote the index sets of the three shared-size pairs and 13 conventional pairs, respectively. We rank generated images from each set above real images from the other:
 \begin{equation}
 \begin{aligned}
 \mathcal L_{\mathrm{cross}} =
@@ -65,7 +65,7 @@ The specialist minimizes
 \end{equation}
 
 \paragraph{Auxiliary model.}
-The auxiliary detector uses phase relationships in $16\times16$ windows of luminance and chroma residuals to adjust its logits. It uses conventional augmentation and minimizes
+The auxiliary detector supplements spatial features with local frequency information. It computes phase relationships among Fourier coefficients in $16\times16$ windows of luminance and chroma residuals and uses them to adjust the image logits. It follows the conventional augmentation paths and minimizes
 \begin{equation}
 \mathcal L_{\mathrm{aux}} = \mathcal L_{\mathrm{main}}+0.08\,\mathcal L_{\mathrm{patch}}.
 \end{equation}

@@ -1,19 +1,23 @@
 \subsection{Characterizing the Train--Test Distribution Shift}
 \label{sec:pixel-shift}
 
-We measure sharpness and the strength of periodic grid artifacts at native resolution. Sharpness captures edge detail through the mean absolute four-neighbor Laplacian of luminance scaled to $[0,1]$. To detect grid artifacts, we ask whether absolute luminance differences between adjacent columns are systematically larger at regularly spaced positions.
+We compute three image-level statistics on 6,400 training images and 1,000 test images at native resolution before augmentation. To measure sharpness, we normalize luminance to $[0,1]$ and compute the mean absolute value of its four-neighbor Laplacian. To characterize pixel periodicity, we examine how absolute luminance differences between horizontally adjacent pixels vary with column position.
 
 \paragraph{Parity ratio (2 pixels).}
-Upsampling can introduce periodic patterns in neighboring pixels~\cite{tan2024rethinking}. To detect a pattern that repeats every two pixels, we average the differences separately for column pairs starting at odd and even positions. The parity ratio divides the larger mean by the smaller.
+Upsampling can introduce periodic patterns in neighboring pixels~\cite{tan2024rethinking}. We compute the mean absolute luminance difference separately for adjacent pixel pairs starting at even and odd columns. The parity ratio is the larger of the two means divided by the smaller.
 
 \paragraph{Grid ratio (8 pixels).}
-JPEG compression processes $8\times8$ blocks separately, which can leave small luminance discontinuities at block boundaries. The grid ratio divides the mean difference across these boundaries by the mean within blocks. For both ratios, values near 1 indicate a weak grid pattern at the corresponding scale.
+JPEG compression operates on $8\times8$ blocks and can introduce luminance discontinuities at block boundaries. We define the grid ratio as the mean absolute luminance difference across these boundaries divided by the corresponding mean within blocks. For both ratios, a value close to 1 indicates that the two groups of pixel pairs have similar mean absolute luminance differences.
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{fig/shift_plot.pdf}
-\caption{\textbf{Pixel statistics across splits.} Lines connect class medians. Vertical bars span the 25th to 75th percentiles. (a) Real images have higher median sharpness in training and lower median sharpness at test time. (b--c) The class medians converge near 1, the dashed reference for weak grid artifacts. Each panel uses its own vertical scale.}
+\caption{\textbf{Pixel statistics in the training and test sets.} Lines connect class medians across splits, and vertical bars show the interquartile range. (a) The ordering of median sharpness reverses between training and test. (b--c) The class medians converge near the dashed reference line at 1. Each panel uses a different vertical scale.}
 \label{fig:quartiles}
 \end{figure*}
 
-Figure~\ref{fig:quartiles} shows why these cues can mislead a detector. In training, median luminance changes at 8-pixel boundaries exceed those within blocks by 3.7\% for generated images and only 0.14\% for real images. At test time, the excess is about 0.4\% for both classes. The parity gap also narrows, and the ordering of median sharpness reverses.
+Figure~\ref{fig:quartiles} and Table~A.1 show how these shifts vary by class. Median sharpness decreases from 0.0448 to 0.0261 for real images and increases from 0.0291 to 0.0323 for generated images, reversing the class ordering.
+
+The changes in periodicity are more pronounced for generated images. Their median parity ratio falls from 1.0414 to 1.0065, and their median grid ratio falls from 1.0370 to 1.0035. Both ratios remain close to 1 for real images. Using unrounded medians, we find that the absolute gaps between classes shrink by 96.3\% for the parity ratio and 99.0\% for the grid ratio.
+
+These shifts suggest that individual image-level statistics may be unreliable as standalone detection cues. We therefore vary processing conditions during training and combine local pixel statistics with learned patch features.

@@ -1,27 +1,22 @@
 \subsection{Adaptive Inference and Fusion}
 \label{sec:fusion}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{fig/fusion_demo.pdf}
-\caption{\textbf{Two-stage inference on a generated training image.} (a) The gate assigns the specialist a weight of $0.0085$, yielding an image score of $0.9458$. (b) Each quadrant uses the same model weights. The two matrices show the regional logits and learned weights in their spatial positions. With $\lambda=1$, the correction raises the score to $0.9462$. All values are rounded model outputs for this example.}
-\label{fig:inference}
-\end{figure*}
-
-Algorithm~\ref{alg:infer} combines predictions at two scales (Fig.~\ref{fig:inference}). The main detector $M$, specialist $S$ and auxiliary detector $A$ return generated-class probabilities for sets of native $128\times128$ patches.
+At inference, we divide each image into a $4\times4$ grid of native-resolution $128\times128$ patches and group them into four quadrants. TRACE first combines the main and specialist predictions at the image level, then refines the fused score using local evidence from all three detectors (see Fig.~D.1 in the supplement). In Algorithm~\ref{alg:infer}, $M$, $S$, and $A$ denote the main, specialist, and auxiliary detectors, respectively. Each returns a generated-class probability for a given set of patches.
 
 \paragraph{Image-level fusion.}
-The main score $a$ averages a joint prediction on all 16 patches and the mean prediction across four quadrants. The specialist scores the full grid jointly. A logistic gate estimates the probability $p$ of strong processing from pixel statistics, model scores and regional variation. We train it to distinguish conventional views from images resized to 384 pixels and compressed at JPEG quality 74 or 86. The specialist receives weight $0.40p$.
+The main score $a$ averages the joint prediction on all 16 patches and the mean of the four quadrant predictions. The specialist produces a joint score $b$ from all 16 patches. To adapt the specialist's contribution to each image, we train a logistic gate using pixel statistics, both model scores, and the standard deviation of the main detector's quadrant scores. The gate distinguishes conventional views from strongly processed views that we create by resizing images to $384\times384$ pixels and compressing them at JPEG quality 74 or 86. Given the gate's predicted probability $p$ of strong processing, we assign the specialist a weight of $0.40p$.
 
 \paragraph{Quadrant reweighting.}
-We combine all three predictions within each quadrant. A shared linear function of local pixel statistics, confidence and model disagreement assigns a weight to each region via softmax. We adjust the fused image logit by the difference between the weighted and uniform means of the regional logits. Uniform weights or identical regional logits leave the image score unchanged. We fix $\lambda$ on selection images and $\tau$ on calibration images.
+Within each quadrant, we combine the three detector probabilities using fixed model weights. We fit a shared linear function on the selection split to score each quadrant based on local pixel statistics, prediction confidence, and disagreement among detectors. A softmax across quadrants converts these scores into regional weights.
+
+We adjust the fused image logit by the difference between the weighted and uniform means of the regional logits. This correction isolates the effect of regional reweighting and vanishes when the weights are uniform or the regional logits are identical. We select the correction scale $\lambda$ by cross-validation on the selection split and determine the decision threshold $\tau$ on the calibration split (Appendix~D).
 
 \begin{algorithm}[t]
 \caption{Two-stage inference for one image.}
 \label{alg:infer}
 \begin{algorithmic}[1]
 \Require Image $x$, models $M,S,A$, gate $g$, weights $\beta$, scale $\lambda$, threshold $\tau$
-\State Sample 16 patches $P$ from $x$ and group them into $Q_1,\ldots,Q_4$
+\State Extract a $4\times4$ patch grid $P$ from $x$ and partition it into quadrants $Q_1,\ldots,Q_4$
 \State $a_j\gets M(Q_j)$ for $j=1,\ldots,4$
 \State $a\gets \tfrac12(M(P)+\tfrac14\sum_j a_j)$, \quad $b\gets S(P)$
 \State $p\gets g(\text{pixel statistics of }P,a,b,\operatorname{std}_j a_j)$

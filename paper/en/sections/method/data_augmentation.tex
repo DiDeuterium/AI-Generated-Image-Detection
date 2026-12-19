@@ -1,18 +1,19 @@
 \subsection{Data Augmentation}
 \label{sec:augmentation}
 
-To expose both classes to the same types of processing, we sample one augmentation path per real/generated pair (Fig.~\ref{fig:pipeline}). Each batch contains 16 pairs. After processing, we independently apply horizontal and vertical flips with probability 0.5 each and crop four $128\times128$ patches per image.
+To expose both classes to the same types of processing, we use a common augmentation path for both images in each real/generated pair (Fig.~\ref{fig:pipeline}). Each batch contains 16 pairs. Appendix~B gives the sampling parameters.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig/training_pairs.pdf}
-\caption{Training data for TRACE. (a) Both images in a pair undergo the same type of augmentation. White boxes mark four example crops on native training images. (b) The specialist replaces three conventional pairs per batch with pairs that share the same resize dimensions and JPEG quality.}
+\caption{\textbf{Paired data augmentation in TRACE.} (a) Both images in a pair follow the same augmentation path. White boxes illustrate four example $128\times128$ crops per image. (b) The main detector uses 16 conventional pairs per batch. The specialist uses 13 conventional pairs and three shared-size pairs with matched intermediate dimensions and JPEG quality.}
 \label{fig:pipeline}
 \end{figure*}
 
-
-\paragraph{Conventional path.}
-For 80\% of pairs, we resize both images, compress them at the same JPEG quality, and restore their original dimensions. We sample intermediate image sizes from predefined ranges for real and generated images. We retain 10\% of pairs in their original form to preserve native pixel relationships. For the remaining 10\%, we randomize the order of resizing and compression and share all settings within each pair.
+\paragraph{Conventional paths.}
+With probability 0.8, we resize each image according to its source group, apply JPEG compression at a shared quality, and restore the original dimensions. We retain native pixels with probability 0.1. Otherwise, we apply resizing and compression in random order, sharing the order and all settings within each pair.
 
 \paragraph{Shared-size path.}
-For three of its 16 pairs, the specialist uses the same intermediate size and JPEG quality for both classes. These pairs require the detector to distinguish images processed under matched conditions.
+The conventional resize--JPEG path allows different intermediate sizes within a pair. To match processing conditions, the specialist uses a common intermediate size and JPEG quality for three pairs per batch (Fig.~\ref{fig:pipeline}). The other 13 follow the conventional probabilities.
+
+Across all paths, paired images share flip decisions and four random $128\times128$ crop locations. We sample horizontal and vertical flips independently with probability 0.5 each.
